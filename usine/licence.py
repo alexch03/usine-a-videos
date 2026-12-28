@@ -1,5 +1,5 @@
 """Le partage gratuit / payant de l'usine, en une règle : l'usine est gratuite pour toujours, avec « Fait avec Kibernai » à la fin de chaque vidéo. Une clé enlève la signature.
-Trois marches : gratuit (vidéos illimitées, signature) ; un pack 10 (dix vidéos sans signature, plusieurs packs s'additionnent) ; L'usine + (sans signature et sans limite, sa propre signature, les séries, les voix +).
+Les marches : gratuit (vidéos illimitées, signature) ; un pack 10 (dix vidéos sans signature, plusieurs packs s'additionnent) ; L'usine +, une fois ou au mois (sans signature et sans limite, sa propre signature, les séries). La clé au mois porte sa date de fin et se renouvelle seule.
 Une clé est signée (Ed25519) par le Worker de vente ; on la vérifie ici, hors ligne, avec la clé publique de usine/cle-publique.txt.
 Ce que ça empêche : l'usage courant sans payer. Ce que ça n'empêche pas : quelqu'un qui lit ce code (il est lisible) et le modifie. C'est voulu : pas de réseau, pas de compte, pas de surveillance. Rien ne bloque jamais le travail."""
 import base64, hashlib, json, os, subprocess, sys, time
@@ -70,7 +70,8 @@ def verifier(texte: str) -> dict:
     if not ed25519_ok(k, (PREFIXE + "." + p).encode(), sig): raise ValueError("Cette clé n'est pas valable (modifiée ou copiée en partie).")
     try: d = json.loads(contenu)
     except ValueError: raise ValueError("Cette clé est abîmée : recopiez-la en entier.")
-    if not isinstance(d, dict) or d.get("v") != 1 or d.get("plan") not in ("usine", "savoir", "pack"): raise ValueError("Cette clé vient d'une autre version : mettez l'usine à jour.")
+    if not isinstance(d, dict) or d.get("v") != 1 or d.get("plan") not in ("usine", "savoir", "pack", "mois"): raise ValueError("Cette clé vient d'une autre version : mettez l'usine à jour.")
+    if d["plan"] == "mois" and not isinstance(d.get("x"), int): raise ValueError("Cette clé est abîmée : recopiez-la en entier.")
     if d["plan"] == "pack" and not (isinstance(d.get("q"), int) and 1 <= d["q"] <= 1000): raise ValueError("Cette clé est abîmée : recopiez-la en entier.")
     return d
 
@@ -88,12 +89,13 @@ def cles_actives() -> list:
     for t in lignes:
         try: d = verifier(t)
         except ValueError: continue
+        if d["plan"] == "mois" and d["x"] < time.time(): continue              # abonnement fini : la clé ne compte plus, l'usine redevient gratuite
         if d["id"] not in vues: vues.add(d["id"]); rendu.append(d)
     return rendu
 def chez_nous() -> bool:
     """Notre propre copie (elle contient le dossier de vente, jamais livré) : ni limite ni signature. Les essais, eux, passent par USINE_LICENCE_DIR."""
     return (ICI.parent / "vente/reglages.json").exists() and not os.environ.get("USINE_LICENCE_DIR")
-def plus() -> bool: return chez_nous() or any(d["plan"] in ("usine", "savoir") for d in cles_actives())
+def plus() -> bool: return chez_nous() or any(d["plan"] in ("usine", "savoir", "mois") for d in cles_actives())
 def quota() -> int: return sum(d["q"] for d in cles_actives() if d["plan"] == "pack")
 def _sans() -> list: return _lire(FICHIER_ETAT, {}).get("sans_signature", [])
 def vente_ouverte() -> bool:
@@ -129,6 +131,21 @@ def attendre(ref: str) -> dict:
         except (ValueError, KeyError): return dict(etat="attente")
     return dict(etat=x.get("etat") or "attente")
 def retirer(): FICHIER_CLE.unlink(missing_ok=True)
+def rafraichir():
+    """Au mois seulement : dans les huit jours avant l'échéance (ou après), on redemande la clé du mois suivant. C'est le seul appel fait seul, il n'envoie que la clé. Pas de réseau : on garde l'ancienne et on réessaiera."""
+    import urllib.request, urllib.parse
+    if not FICHIER_CLE.exists(): return
+    lignes = FICHIER_CLE.read_text(encoding="utf-8").split(); neuf = []
+    for t in lignes:
+        try: d = verifier(t)
+        except ValueError: neuf.append(t); continue
+        if d["plan"] == "mois" and d["x"] - time.time() < 8 * 86400:
+            try:
+                with urllib.request.urlopen(ACHAT_URL.rstrip("/") + "/api/renouveler?cle=" + urllib.parse.quote(t), timeout=10) as r: x = json.load(r)
+                if x.get("etat") == "pret" and verifier(x["licence"])["id"] == d["id"]: t = x["licence"]
+            except (OSError, ValueError, KeyError): pass
+        if t not in neuf: neuf.append(t)
+    if neuf != lignes: _ecrire(FICHIER_CLE, "\n".join(neuf))
 
 def exiger_plus(raison: str):
     if not plus() and vente_ouverte(): raise Plus(raison, {"serie": "Les séries sont dans L'usine +. Votre vidéo, elle, reste gratuite.", "voix": "Cette voix est dans L'usine +. Les voix gratuites restent à votre disposition.", "signature": "Votre propre signature est dans L'usine +."}[raison])

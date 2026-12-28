@@ -58,6 +58,41 @@ def mots(dit):
     return L
 
 
+def voix_des_scenes(d, F):
+    """Les voix dites scène par scène (voix/<numéro>.wav et .json) mises bout à bout : voix.wav et voix.json, avec les mêmes instants que dans l'usine."""
+    L = []
+    for s in F.get("scenes", []):
+        w, j = d / f"voix/{s.get('vid')}.wav", d / f"voix/{s.get('vid')}.json"
+        if not (w.exists() and j.exists()):
+            return False
+        x = json.loads(j.read_text(encoding="utf-8"))
+        if len(x.get("mots", [])) != len(mots(s.get("dit", ""))):
+            return False
+        L.append((w, x, mots(s["dit"])))
+    if not L:
+        return False
+    import numpy as np
+    from scipy.io import wavfile
+    from scipy.signal import resample_poly
+    t, W, env, son48 = .12, [], [], np.zeros(int(48000 * (sum(x["duree"] + .16 for _, x, _ in L) + 1.2)), np.float32)
+    for w, x, m in L:
+        W += [[m[k], round(t + a, 3), round(t + b, 3)] for k, (_, a, b) in enumerate(x["mots"])]
+        k0 = round(t / .03)
+        env += [0] * (k0 + len(x["env"]) - len(env))
+        env[k0:k0 + len(x["env"])] = x["env"]
+        sr, y = wavfile.read(w)
+        y = y.astype(np.float32) / (np.iinfo(y.dtype).max if y.dtype.kind == "i" else 1)
+        y = y.mean(1) if y.ndim > 1 else y
+        y = y if sr == 48000 else resample_poly(y, 48000 // np.gcd(48000, sr), sr // np.gcd(48000, sr)).astype(np.float32)
+        k = int(t * 48000)
+        y = y[:max(0, len(son48) - k)]
+        son48[k:k + len(y)] += y
+        t += x["duree"] + .16
+    wavfile.write(d / "voix.wav", 48000, son48)
+    (d / "voix.json").write_text(json.dumps(dict(mots=W, env=env, duree=round(t, 3)), ensure_ascii=False), encoding="utf-8")
+    return True
+
+
 def ecrire_donnees(nom):
     """film.js : tout ce que la page doit savoir (le film, la liste des images, la voix calée)."""
     d, F = dossier(nom), lire(nom)
@@ -67,9 +102,12 @@ def ecrire_donnees(nom):
     suites = {p.name: [f"{p.name}/{q.name}" for q in sorted(p.iterdir()) if q.suffix.lower() in IMAGES] for p in sorted(im.iterdir()) if p.is_dir()}
     photos = {p.stem: p.name for p in sorted(im.iterdir()) if p.suffix.lower() in IMAGES}
     v = d / "voix.json"
+    textes = [m for s in F.get("scenes", []) for m in mots(s.get("dit", ""))]
+    bonne = lambda: v.exists() and (d / "voix.wav").exists() and [m for m, _, _ in json.loads(v.read_text(encoding="utf-8"))["mots"]] == textes
+    if not bonne():                              # les phrases déjà dites par l'usine servent, même si le film n'a jamais été ouvert dans la page
+        voix_des_scenes(d, F)
     voix = json.loads(v.read_text(encoding="utf-8")) if v.exists() else None
     if voix:
-        textes = [m for s in F.get("scenes", []) for m in mots(s.get("dit", ""))]
         if [m for m, _, _ in voix["mots"]] != textes:
             print("⚠ Le texte a changé depuis l'enregistrement : la voix est ignorée. Relisez-le, puis relancez « voix ».")
             voix = None
@@ -519,6 +557,8 @@ def film(a):
     if abs(dur - N / IPS) > .15:
         avis.append(f"durée {dur:.1f} s au lieu de {N / IPS:.1f} s")
     print(f"✓ films/{a.nom}/sortie/{sortie.name}  ({dur:.1f} s, {niveau:.1f} LUFS, fait en {time.time() - t0:.0f} s)")
+    if not v and F.get("voix"):
+        avis.append("cette vidéo n'a PAS de voix : elle devait en avoir une. Ouvrez-la dans l'usine et relancez la voix")
     if not v:
         print("· Sans voix : les mots sont calés sur une vitesse de lecture moyenne.")
     dire(avis)

@@ -448,6 +448,7 @@ def lancer(ouvrir=True):
         try: s = http.server.ThreadingHTTPServer(("127.0.0.1", port), H); break
         except OSError: continue
     port = PORT_REEL = s.server_address[1]; (ICI / "tmp").mkdir(exist_ok=True); "USINE_PORT" in os.environ or (ICI / "tmp/port").write_text(str(port)); print(f"✓ L'usine tourne : http://localhost:{port}", flush=True)
+    threading.Thread(target=licence.rafraichir, daemon=True).start()
     if ouvrir: webbrowser.open(f"http://localhost:{port}")
     try: s.serve_forever()
     except KeyboardInterrupt: pass

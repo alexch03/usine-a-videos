@@ -1,1 +1,2 @@
-# Clé publique de vente (32 octets en hexadécimal). Vide : aucune clé ne se vérifie.
+987628ea36d0049d5b840f92d771bbdc93d50fa5dd734156b1bb629e47395a5f
+# Clé publique de vente (32 octets en hexadécimal). Vide : aucune clé ne se vérifie et rien ne se vend.
