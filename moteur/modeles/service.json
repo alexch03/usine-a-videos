@@ -1,0 +1,14 @@
+{
+  "marque": "atelier",
+  "initiale": "A",
+  "titre": "{{titre}}",
+  "langue": "fr",
+  "couleurs": { "accent": "#FFC629" },
+  "scenes": [
+    {"type": "messages", "nom": "la demande", "dit": "Un message, un vendredi soir. On répond tout de suite. Et le rendez-vous est pris.", "qui": "Un client", "temps": [{"de": "eux", "ecrit": "Bonjour, vous êtes libre samedi ?"}, {"sur": "répond", "de": "nous", "ecrit": "Oui, à dix heures. Je vous réserve ?"}, {"sur": "Et", "de": "eux", "ecrit": "Parfait, merci !"}]},
+    {"type": "texte", "nom": "la promesse", "dit": "Pas d’attente. Pas de formulaire.", "temps": [{"ecrit": ["PAS", "D’ATTENTE."], "fond": "accent"}, {"sur": "formulaire", "ecrit": ["PAS DE", "FORMULAIRE."], "fond": "papier"}]},
+    {"type": "liste", "nom": "comment", "dit": "Comment ça marche ? Vous écrivez. On fixe l’heure ensemble. On vient, avec le matériel.", "temps": [{"ecrit": "C’EST SIMPLE"}, {"sur": "écrivez", "ecrit": "Vous écrivez"}, {"sur": "fixe", "ecrit": "On fixe l’heure"}, {"sur": "vient", "ecrit": "On vient"}]},
+    {"type": "contraste", "nom": "le reste", "dit": "Vous n’avez rien à préparer. Juste à nous ouvrir la porte.", "temps": [{"ecrit": "TOUT PRÉPARER"}, {"sur": "Juste", "ecrit": "OUVRIR."}]},
+    {"type": "appel", "nom": "l’appel", "dit": "Écrivez-moi {{mot}}, je vous réponds.", "ecrit": ["On s’en", "occupe ?"], "verbe": "Écrivez", "mot": "{{mot}}"}
+  ]
+}

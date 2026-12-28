@@ -1,0 +1,1 @@
+# Clé publique de vente (32 octets en hexadécimal). Vide : aucune clé ne se vérifie.

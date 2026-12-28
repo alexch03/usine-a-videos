@@ -1,0 +1,14 @@
+{
+  "marque": "atelier",
+  "initiale": "A",
+  "titre": "{{titre}}",
+  "langue": "fr",
+  "couleurs": { "accent": "#FFC629" },
+  "scenes": [
+    {"type": "texte", "nom": "la question", "dit": "Vos photos de produit ne donnent pas envie ?", "temps": [{"ecrit": ["PAS", "ENVIE ?"]}]},
+    {"type": "contraste", "nom": "la vraie cause", "dit": "Ce n’est pas le téléphone. C’est la lumière.", "temps": [{"ecrit": "LE TÉLÉPHONE"}, {"sur": "lumière", "ecrit": "LA LUMIÈRE."}]},
+    {"type": "liste", "nom": "les gestes", "dit": "Trois gestes. Une fenêtre sur le côté. Un fond uni. Et un objectif propre.", "temps": [{"ecrit": "3 GESTES"}, {"sur": "fenêtre", "ecrit": "Une fenêtre de côté"}, {"sur": "fond", "ecrit": "Un fond uni"}, {"sur": "objectif", "ecrit": "L’objectif essuyé"}]},
+    {"type": "comparaison", "nom": "le résultat", "dit": "Avant, on passe. Après, on s’arrête.", "temps": [{"ecrit": "AVANT", "lignes": ["Lampe au plafond", "Fond chargé"]}, {"sur": "Après", "ecrit": "APRÈS", "lignes": ["Lumière de côté", "Fond uni"]}]},
+    {"type": "appel", "nom": "l’appel", "dit": "Écrivez-moi {{mot}}, je vous envoie la liste.", "ecrit": ["La liste", "complète"], "verbe": "Écrivez", "mot": "{{mot}}"}
+  ]
+}

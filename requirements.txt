@@ -1,0 +1,7 @@
+numpy
+scipy
+soundfile
+Pillow
+playwright
+faster-whisper
+tokenizers<1

@@ -1,0 +1,264 @@
+[
+ {
+  "id": "voyage",
+  "nom": "Le voyage",
+  "ligne": "On entre dans l’objet, on ressort, tout se referme",
+  "but": "j’aime, abonnés",
+  "objets": "montre, enceinte, camera, rose",
+  "preuve": "Construite sur un reel de démonstration décortiqué le 28.12.2026 : 99 600 vues et 1 730 commentaires en six heures, pour un compte de 1 987 abonnés. Un seul cas.",
+  "etapes": [
+   [
+    "detail",
+    "Une phrase vraie et étonnante sur l’objet, huit mots au plus."
+   ],
+   [
+    "voyage",
+    "Une courte phrase d’ouverture, puis trois choses que l’on découvre en entrant, de l’extérieur vers le cœur, deux à quatre mots chacune."
+   ],
+   [
+    "sortie",
+    "Ce que ça donne une fois refermé, en deux ou trois morceaux très courts."
+   ],
+   [
+    "defile",
+    "Trois autres cas concrets, un objet chacun, puis « même recette » dit à votre façon."
+   ],
+   [
+    "ecroule",
+    "L’idée fausse, puis la vraie. Deux phrases courtes."
+   ],
+   [
+    "essaim",
+    "D’où l’on part, où l’on arrive. Une phrase."
+   ],
+   [
+    "appel",
+    "« Commentez MOT », puis ce que la personne reçoit."
+   ]
+  ]
+ },
+ {
+  "id": "dedans",
+  "nom": "Ce qu’il y a dedans",
+  "ligne": "Un objet de tous les jours, ouvert pièce par pièce",
+  "but": "j’aime",
+  "objets": "burger, parfum, enceinte, montre, rose, ou l’objet du sujet décrit en couches",
+  "preuve": "Nos mesures sur un compte de science : les objets ouverts en 3D ont eu 20 à 25 j’aime pour 1 000 comptes, contre 11 en temps normal. Deux vidéos, donc une piste.",
+  "etapes": [
+   [
+    "detail",
+    "L’objet que tout le monde a chez soi, et ce que personne n’a regardé dessus."
+   ],
+   [
+    "eclate",
+    "Il s’ouvre : trois ou quatre pièces nommées, chacune avec ce qu’elle fait, trois mots."
+   ],
+   [
+    "frappe",
+    "La pièce la plus surprenante, et pourquoi. Une ou deux phrases."
+   ],
+   [
+    "assemble",
+    "Tout se remonte : comment les pièces travaillent ensemble."
+   ],
+   [
+    "orbite",
+    "Où on retrouve la même idée dans la vie de la personne."
+   ],
+   [
+    "appel",
+    "« Commentez MOT », puis ce que la personne reçoit."
+   ]
+  ]
+ },
+ {
+  "id": "tension",
+  "nom": "Vous croyez savoir",
+  "ligne": "Deux fausses pistes, puis un indice étrange, sans la réponse",
+  "but": "messages, visites",
+  "objets": "l’objet qui intrigue, horloge, cadenas, ampoule",
+  "preuve": "Dix expériences (Metcalfe et al., 2022) : se tromper alors qu’on était sûr augmente la curiosité ; deviner juste la fait tomber. Questions de culture générale, pas des vidéos.",
+  "etapes": [
+   [
+    "detail",
+    "Une situation vécue, déjà commencée. « Vous… ». Aucune présentation."
+   ],
+   [
+    "frappe",
+    "Ce que la personne se dit aussitôt, la réponse évidente."
+   ],
+   [
+    "ecroule",
+    "« Non. » puis une raison logique qui tue cette réponse."
+   ],
+   [
+    "defile",
+    "Une deuxième piste, plus maligne, avec deux vrais indices."
+   ],
+   [
+    "contraste",
+    "Cette piste-là est fausse aussi. L’idée barrée, puis ce qui reste."
+   ],
+   [
+    "orbite",
+    "L’indice le plus étrange, vrai et précis. Ne donnez pas la réponse."
+   ],
+   [
+    "appel",
+    "« Commentez MOT », la réponse arrive en message."
+   ]
+  ]
+ },
+ {
+  "id": "pari",
+  "nom": "Le pari",
+  "ligne": "On fait deviner, on montre pourquoi, on révèle à la fin",
+  "but": "temps regardé, commentaires",
+  "objets": "l’objet du sujet, horloge, ampoule, piece",
+  "preuve": "Prédire une réponse augmente la curiosité et la mémoire (Brod et Breitwieser, 2019). Sur nos 39 reels, le « devine » en deux temps a fait neuf fois un reel normal : une seule vidéo.",
+  "etapes": [
+   [
+    "detail",
+    "La situation, puis la question. La personne croit presque savoir."
+   ],
+   [
+    "defile",
+    "Les deux réponses possibles, un objet chacune."
+   ],
+   [
+    "frappe",
+    "Une demi-réponse qui déçoit : « presque », « sauf que »."
+   ],
+   [
+    "eclate",
+    "Le mécanisme, montré pièce par pièce pendant qu’elle attend."
+   ],
+   [
+    "essaim",
+    "La révélation, une seule image, une phrase."
+   ],
+   [
+    "orbite",
+    "Ce qu’elle peut en faire dès ce soir."
+   ],
+   [
+    "appel",
+    "« Commentez MOT », puis ce que la personne reçoit."
+   ]
+  ]
+ },
+ {
+  "id": "erreur",
+  "nom": "L’erreur de tout le monde",
+  "ligne": "Le mauvais geste tombe en morceaux, le bon le remplace",
+  "but": "envois à un ami",
+  "objets": "l’objet du métier, ciseaux, seche, cadenas, burger",
+  "preuve": "Sur notre compte de science, les sujets « danger avec sa parade » ont été envoyés 2,7 à 3,8 fois pour 1 000 comptes, contre 0,3 en temps normal. Deux vidéos, donc une piste.",
+  "etapes": [
+   [
+    "detail",
+    "Le geste que tout le monde fait, sans juger la personne."
+   ],
+   [
+    "ecroule",
+    "Ce geste, puis ce qu’il faut faire à la place. Deux phrases."
+   ],
+   [
+    "eclate",
+    "Pourquoi : deux ou trois causes, une pièce chacune."
+   ],
+   [
+    "defile",
+    "Les gestes justes, trois au plus, un objet chacun."
+   ],
+   [
+    "essaim",
+    "Avant, après. Une phrase."
+   ],
+   [
+    "frappe",
+    "La phrase à retenir."
+   ],
+   [
+    "appel",
+    "« Commentez MOT », puis ce que la personne reçoit."
+   ]
+  ]
+ },
+ {
+  "id": "garder",
+  "nom": "À garder",
+  "ligne": "Trois choses utiles ce soir, puis la liste",
+  "but": "enregistrements",
+  "objets": "livre, ampoule, clap, l’objet du métier",
+  "preuve": "Nos vidéos utiles à la maison ont été enregistrées 3,6 à 3,7 fois pour 1 000 comptes, contre 1,9 en temps normal. Deux vidéos, donc une piste.",
+  "etapes": [
+   [
+    "frappe",
+    "La promesse, concrète et modeste : ce que l’on saura faire."
+   ],
+   [
+    "detail",
+    "La première chose, avec le geste exact."
+   ],
+   [
+    "defile",
+    "La deuxième chose, un objet par mot important."
+   ],
+   [
+    "assemble",
+    "La troisième, la moins connue."
+   ],
+   [
+    "liste",
+    "Les trois en une ligne chacune, pour la capture d’écran."
+   ],
+   [
+    "orbite",
+    "Quand s’en servir."
+   ],
+   [
+    "appel",
+    "« Commentez MOT », puis ce que la personne reçoit."
+   ]
+  ]
+ },
+ {
+  "id": "avantapres",
+  "nom": "Avant, après",
+  "ligne": "Deux façons de faire, côte à côte",
+  "but": "commentaires",
+  "objets": "l’objet du sujet, horloge, bulle, telephone",
+  "preuve": "Le reel étudié le 21.12.2026 qui ouvre sur un mauvais et un bon exemple avait 524 000 vues et 13 547 commentaires. Un seul cas.",
+  "etapes": [
+   [
+    "detail",
+    "La gêne, précise, que la personne reconnaît."
+   ],
+   [
+    "comparaison",
+    "Avant, puis après. Deux phrases qui se répondent."
+   ],
+   [
+    "eclate",
+    "Ce qui a changé, deux à quatre points, une pièce chacun."
+   ],
+   [
+    "ecroule",
+    "L’excuse qu’on se donne, puis la vérité."
+   ],
+   [
+    "essaim",
+    "Le point de départ devient le résultat."
+   ],
+   [
+    "frappe",
+    "La phrase qui résume."
+   ],
+   [
+    "appel",
+    "« Commentez MOT », puis ce que la personne reçoit."
+   ]
+  ]
+ }
+]

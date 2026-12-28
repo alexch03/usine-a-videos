@@ -1,0 +1,80 @@
+"""Le connecteur : Claude (Desktop ou Code) pilote l'usine. Il ouvre la page, pose les scènes une à une, regarde le résultat, corrige, exporte.
+Rien à installer de plus : Python seul. Claude lance ce fichier, qui parle à l'application sur cet ordinateur."""
+import json, os, subprocess, sys, time, urllib.error, urllib.request
+from pathlib import Path
+ICI = Path(__file__).resolve().parent; T = dict(type="string"); LT = dict(type="array", items=T)
+OUTILS = [
+    dict(name="mode_emploi", description="À lire en premier, une fois : comment écrire une bonne vidéo courte, tous les types de scènes et leur format, les objets 3D fournis.", inputSchema=dict(type="object", properties={})),
+    dict(name="nouvelle_video", description="Ouvre l'éditeur dans le navigateur et commence une vidéo. Donner « photos » (chemins de fichiers, le produit d'abord) OU « heros » (l'objet 3D du film : un nom fourni, ou un objet que vous décrivez dans « objets3d »).", inputSchema=dict(type="object", required=["sujet"], properties=dict(sujet=T, titre=T, marque=T, couleur=dict(type="string", description="#RRGGBB, vive"), objet=T, photos=LT, voix=dict(type="string", description="une voix de cet ordinateur (liste dans mode_emploi) ; sans rien, la plus vive"), heros=T, objets3d=dict(type="object", description="vos propres objets 3D, pièce par pièce ; format dans mode_emploi"), couvertures=dict(type="array", items=T, description="avec l'objet telephone : dix titres de vidéos de la chaîne")))),
+    dict(name="scene", description="Pose une scène dans l'éditeur, sous les yeux de la personne ; la voix la dit aussitôt. Sans « numero » : la suivante. Avec « numero » : remplace celle-là. Rend les défauts à corriger. Une scène par appel, dans l'ordre ; la dernière est de type « appel ».", inputSchema=dict(type="object", required=["scene"], properties=dict(numero=dict(type="integer", minimum=1), scene=dict(type="object", description="type, nom, dit, temps… (voir mode_emploi)")))),
+    dict(name="terminer", description="Quand toutes les scènes sont posées : attend les voix, fabrique la musique et les bruits, lance la lecture. Rend la durée et les défauts restants.", inputSchema=dict(type="object", properties={})),
+    dict(name="regarder", description="Rend une planche : une image par scène, de gauche à droite et de haut en bas. À regarder avant d'exporter : texte coupé, mot mal écrit, image hors sujet.", inputSchema=dict(type="object", properties={})),
+    dict(name="textes", description="Garde la légende Instagram et le message privé pour ceux qui commentent ; la personne les retrouve sous « Partager ».", inputSchema=dict(type="object", required=["legende", "reponse"], properties=dict(legende=T, reponse=T))),
+    dict(name="exporter", description="Fabrique le fichier MP4 vertical 1080 x 1920. Rend son chemin. Environ une minute.", inputSchema=dict(type="object", properties={})),
+    dict(name="mes_videos", description="Les vidéos déjà faites, la plus récente d'abord.", inputSchema=dict(type="object", properties={})),
+    dict(name="ouvrir_video", description="Rouvre une vidéo dans l'éditeur pour la retoucher. Rend ses scènes.", inputSchema=dict(type="object", required=["nom"], properties=dict(nom=T)))]
+QUOI = dict(mode_emploi="guide", nouvelle_video="nouveau", scene="scene", terminer="terminer", regarder="regarder", textes="textes", exporter="exporter", mes_videos="liste", ouvrir_video="ouvrir")
+CONSIGNE = "L'usine à vidéos fabrique des vidéos courtes montées, avec voix, sur l'ordinateur de la personne. Marche à suivre : mode_emploi, nouvelle_video, une scene par appel (9 à 11), terminer, regarder, corriger avec scene + numero, textes, puis exporter. Écrivez vous-même le texte et les scènes. Pour une série : recommencez avec un autre sujet. N'inventez ni chiffre, ni avis, ni promesse de revenu."
+
+
+def appelle(chemin, d=None, delai=300):
+    port = os.environ.get("USINE_PORT") or ((ICI / "tmp/port").read_text().strip() if (ICI / "tmp/port").exists() else "4870")
+    return json.load(urllib.request.urlopen(urllib.request.Request(f"http://127.0.0.1:{port}{chemin}", None if d is None else json.dumps(d).encode(), {"Content-Type": "application/json"}), timeout=delai))
+
+
+def allume():
+    """L'application, déjà ouverte ou lancée maintenant."""
+    def vivante():
+        try: e = appelle("/api/etat", delai=3); return e.get("usine") and e.get("dossier") == str(ICI)      # la nôtre, pas celle d'un autre dossier
+        except Exception: return False
+    if vivante(): return
+    (ICI / "tmp").mkdir(exist_ok=True); j = open(ICI / "tmp/journal.txt", "w", encoding="utf-8"); k = dict(creationflags=0x00000008 | 0x00000200) if os.name == "nt" else dict(start_new_session=True)
+    subprocess.Popen([os.environ.get("USINE_PYTHON") or next((str(p) for p in (ICI.parent / ".venv/Scripts/python.exe", ICI.parent / ".venv/bin/python") if p.exists()), sys.executable), "-X", "utf8", str(ICI / "serveur.py"), "--muet"], stdin=subprocess.DEVNULL, stdout=j, stderr=j, **k)
+    for _ in range(120):
+        time.sleep(.5)
+        if vivante(): return
+    raise RuntimeError("L'usine ne démarre pas. Regardez usine/tmp/journal.txt.")
+
+
+def fait(nom, a):
+    allume()
+    try: r = appelle("/api/pilote", dict(a or {}, quoi=QUOI[nom]))
+    except urllib.error.HTTPError as x: raise RuntimeError(json.load(x).get("erreur", str(x)))
+    if nom == "mode_emploi": return [dict(type="text", text=r["texte"])]
+    if nom == "regarder": t, b = r["image"].split(",", 1); return [dict(type="image", data=b, mimeType=t[5:].split(";")[0])]
+    return [dict(type="text", text=json.dumps(r, ensure_ascii=False))]
+
+
+def tout(a):
+    """Une vidéo entière d'un coup : le film, ses scènes une à une sous les yeux de la personne, la voix, la planche, la légende. Rend ce qui reste à corriger."""
+    lit = lambda n, d=None: json.loads(fait(n, d)[0]["text"])
+    F = {k: v for k, v in a.items() if k not in ("scenes", "legende", "reponse")}; r = lit("nouvelle_video", F); print("la page est ouverte :", r.get("nom", ""), flush=True)
+    for i, s in enumerate(a["scenes"], 1): x = lit("scene", dict(scene=s)); print(f"scène {i} sur {len(a['scenes'])}", x.get("a_corriger") or "", flush=True)
+    if a.get("legende"): lit("textes", dict(legende=a["legende"], reponse=a.get("reponse", "")))
+    return lit("terminer")
+
+
+def repond(m):
+    q = m.get("method")
+    if q == "initialize": return dict(protocolVersion=m["params"].get("protocolVersion", "2025-06-18"), capabilities=dict(tools={}), serverInfo=dict(name="usine-a-videos", version="1.0.0"), instructions=CONSIGNE)
+    if q == "tools/list": return dict(tools=OUTILS)
+    if q == "ping": return {}
+    if q == "tools/call":
+        try: return dict(content=fait(m["params"]["name"], m["params"].get("arguments")))
+        except Exception as x: return dict(isError=True, content=[dict(type="text", text=str(x))])
+    raise LookupError(q)
+
+
+def ecoute():
+    import io
+    e, s = io.TextIOWrapper(sys.stdin.buffer, encoding="utf-8"), io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8", newline="\n")
+    for l in e:
+        if not l.strip(): continue
+        m = json.loads(l)
+        if "id" not in m: continue
+        try: r = dict(result=repond(m))
+        except LookupError as x: r = dict(error=dict(code=-32601, message=f"inconnu : {x}"))
+        s.write(json.dumps(dict(jsonrpc="2.0", id=m["id"], **r), ensure_ascii=False) + "\n"); s.flush()
+
+
+if __name__ == "__main__": ecoute()

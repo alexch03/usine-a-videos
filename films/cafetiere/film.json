@@ -1,0 +1,30 @@
+{
+  "marque": "atelier",
+  "initiale": "K",
+  "titre": "cafetiere_reel",
+  "langue": "fr",
+  "couleurs": { "accent": "#FFC629", "lueur": "#E29616", "nuit": "#130C06", "papier": "#FBF7EC" },
+  "scenes": [
+    { "type": "gros_plan", "nom": "tout le monde", "dit": "Tout le monde veut des agents IA.",
+      "temps": [
+        { "image": "macro1", "ecrit": ["TOUT LE", "MONDE"] },
+        { "sur": "veut", "image": "macro2", "ecrit": "VEUT", "place": "milieu" },
+        { "sur": "des", "image": "hero", "ecrit": "DES AGENTS.", "place": "bas" } ] },
+    { "type": "contraste", "nom": "l’atelier", "dit": "Moi, je construis l'atelier où ils travaillent.",
+      "temps": [ { "image": "eclate", "ecrit": "PLUS D’AGENTS" }, { "sur": "atelier", "ecrit": "UN ATELIER." } ] },
+    { "type": "carte", "nom": "cette vidéo", "dit": "Prenez cette vidéo.", "etiquette": "images/cafetiere/" },
+    { "type": "planche", "nom": "les images", "dit": "Les images du produit.", "ecrit": "LES IMAGES" },
+    { "type": "ambiance", "nom": "direction artistique", "dit": "La direction artistique.", "ecrit": ["LA DIRECTION", "ARTISTIQUE"] },
+    { "type": "mouvement", "nom": "l’animation", "dit": "L'animation.", "ecrit": "L’ANIMATION" },
+    { "type": "controle", "nom": "contrôle qualité", "dit": "Le contrôle qualité.", "ecrit": "LE CONTRÔLE", "image": "couleurs:1", "faux": "jaune trop pâle", "juste": "jaune corrigé" },
+    { "type": "dossiers", "nom": "les dossiers", "dit": "Chaque étape a son dossier, et ses règles écrites.", "dossier": "atelier/",
+      "temps": [ {}, { "sur": "règles" } ],
+      "etages": ["contexte/", "images/", "voix/", "mouvement/", "contrôle/"], "ouvre": 3,
+      "fiche": { "nom": "mouvement/MOTION.md", "lignes": ["# Motion", "1. Lire le contexte d’abord.", "2. Le résultat en premier.", "3. Une coupe = un mot.", "4. Même objet, même lumière.", "5. Une image d’essai par plan.", "6. Rien d’immobile 2 secondes.", "", "## Corrections", "- Laque pâle : vue standard.", "- Métal noir : réflecteur en bas."] } },
+    { "type": "suite", "nom": "nouveau produit", "dit": "Nouveau produit ? Même atelier.",
+      "temps": [ { "image": "hero", "ecrit": "NOUVEAU PRODUIT." }, { "apres": 0.5, "image": "lampe" }, { "sur": "même", "image": "enceinte", "ecrit": "MÊME ATELIER." } ] },
+    { "type": "couleurs", "nom": "recommencer", "dit": "Réussir une fois, c'est bien. Pouvoir recommencer, c'est mieux.",
+      "temps": [ { "image": "eclate", "ecrit": "RÉUSSIR." }, { "sur": "pouvoir", "ecrit": "RECOMMENCER." }, { "sur": "c'est#2", "ecrit": "C’EST MIEUX." } ] },
+    { "type": "appel", "nom": "commentez", "dit": "Commentez ATELIER, je vous envoie mes fichiers.", "ecrit": "L’atelier complet.", "verbe": "Commentez", "mot": "ATELIER" }
+  ]
+}

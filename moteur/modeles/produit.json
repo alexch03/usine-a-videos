@@ -1,0 +1,18 @@
+{
+  "marque": "atelier",
+  "initiale": "A",
+  "titre": "{{titre}}",
+  "langue": "fr",
+  "couleurs": { "accent": "#FFC629" },
+  "scenes": [
+    { "type": "gros_plan", "nom": "le produit", "dit": "Regardez ça de près.",
+      "temps": [ { "image": "macro1", "ecrit": "REGARDEZ" }, { "sur": "près", "image": "hero", "ecrit": "DE PRÈS.", "place": "bas" } ] },
+    { "type": "contraste", "nom": "la différence", "dit": "Pas un produit de plus. Le bon, celui qu'on garde.",
+      "temps": [ { "image": "eclate", "ecrit": "UN DE PLUS" }, { "sur": "bon", "ecrit": "LE BON." } ] },
+    { "type": "planche", "nom": "les détails", "dit": "Chaque détail compte.", "ecrit": "LES DÉTAILS" },
+    { "type": "mouvement", "nom": "la forme", "dit": "D'abord un croquis. Puis l'objet.", "ecrit": "LA FORME" },
+    { "type": "couleurs", "nom": "les couleurs", "dit": "Une couleur ? Ou toutes les autres. À vous de choisir.",
+      "temps": [ { "image": "hero", "ecrit": "UNE COULEUR ?" }, { "sur": "toutes", "ecrit": "OU TOUTES." }, { "sur": "vous", "ecrit": "À VOUS." } ] },
+    { "type": "appel", "nom": "l’appel", "dit": "Écrivez-moi {{mot}}, je vous réponds.", "ecrit": "Le vôtre ?", "verbe": "Écrivez", "mot": "{{mot}}" }
+  ]
+}

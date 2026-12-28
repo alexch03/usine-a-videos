@@ -1,0 +1,132 @@
+[
+ {
+  "id": "conteur",
+  "nom": "Conteur",
+  "sexe": "H",
+  "caractere": "grave, documentaire",
+  "moteur": "base"
+ },
+ {
+  "id": "elle",
+  "nom": "Elle",
+  "sexe": "F",
+  "caractere": "douce, posée",
+  "moteur": "base"
+ },
+ {
+  "id": "ines",
+  "nom": "Inès",
+  "sexe": "F",
+  "caractere": "pote complice, vive, spontanée",
+  "fichier_reference": "refs/ines_ref.wav",
+  "texte_reference": "Stop ! Regarde ça deux secondes. Ton téléphone sait déjà ce que tu vas acheter demain. Non, sérieux ! Trois astuces, très rapides. Un, coupe les notifications. Deux, vide ton cache. Trois, change ce réglage caché. Tu veux le guide gratuit ? Abonne-toi, et écris GUIDE en commentaire !",
+  "licence_modele": "Apache-2.0",
+  "lien_licence": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "licence_voix": "voix inventée par description (VoiceDesign) : aucune personne réelle, libre de droits",
+  "moteur": "qwen"
+ },
+ {
+  "id": "tom",
+  "nom": "Tom",
+  "sexe": "H",
+  "caractere": "charismatique, accrocheur, chaleureux",
+  "fichier_reference": "refs/tom_ref.wav",
+  "texte_reference": "Stop ! Regarde ça deux secondes. Ton téléphone sait déjà ce que tu vas acheter demain. Non, sérieux ! Trois astuces, très rapides. Un, coupe les notifications. Deux, vide ton cache. Trois, change ce réglage caché. Tu veux le guide gratuit ? Abonne-toi, et écris GUIDE en commentaire !",
+  "licence_modele": "Apache-2.0",
+  "lien_licence": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "licence_voix": "voix inventée par description (VoiceDesign) : aucune personne réelle, libre de droits",
+  "moteur": "qwen"
+ },
+ {
+  "id": "theo",
+  "nom": "Théo",
+  "sexe": "H",
+  "caractere": "cool, naturel, complice",
+  "fichier_reference": "refs/theo_ref.wav",
+  "texte_reference": "Stop ! Regarde ça deux secondes. Ton téléphone sait déjà ce que tu vas acheter demain. Non, sérieux ! Trois astuces, très rapides. Un, coupe les notifications. Deux, vide ton cache. Trois, change ce réglage caché. Tu veux le guide gratuit ? Abonne-toi, et écris GUIDE en commentaire !",
+  "licence_modele": "Apache-2.0",
+  "lien_licence": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "licence_voix": "voix inventée par description (VoiceDesign) : aucune personne réelle, libre de droits",
+  "moteur": "qwen"
+ },
+ {
+  "id": "manon",
+  "nom": "Manon",
+  "sexe": "F",
+  "caractere": "présentatrice nette, pétillante",
+  "fichier_reference": "refs/manon_ref.wav",
+  "texte_reference": "Stop ! Regarde ça deux secondes. Ton téléphone sait déjà ce que tu vas acheter demain. Non, sérieux ! Trois astuces, très rapides. Un, coupe les notifications. Deux, vide ton cache. Trois, change ce réglage caché. Tu veux le guide gratuit ? Abonne-toi, et écris GUIDE en commentaire !",
+  "licence_modele": "Apache-2.0",
+  "lien_licence": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "licence_voix": "voix inventée par description (VoiceDesign) : aucune personne réelle, libre de droits",
+  "moteur": "qwen"
+ },
+ {
+  "id": "enzo",
+  "nom": "Enzo",
+  "sexe": "H",
+  "caractere": "jeune, rieur, rapide",
+  "fichier_reference": "refs/enzo_ref.wav",
+  "texte_reference": "Stop ! Regarde ça deux secondes. Ton téléphone sait déjà ce que tu vas acheter demain. Non, sérieux ! Trois astuces, très rapides. Un, coupe les notifications. Deux, vide ton cache. Trois, change ce réglage caché. Tu veux le guide gratuit ? Abonne-toi, et écris GUIDE en commentaire !",
+  "licence_modele": "Apache-2.0",
+  "lien_licence": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "licence_voix": "voix inventée par description (VoiceDesign) : aucune personne réelle, libre de droits",
+  "moteur": "qwen"
+ },
+ {
+  "id": "jade",
+  "nom": "Jade",
+  "sexe": "F",
+  "caractere": "taquine, rapide, voix chaude",
+  "fichier_reference": "refs/jade_ref.wav",
+  "texte_reference": "Stop ! Regarde ça deux secondes. Ton téléphone sait déjà ce que tu vas acheter demain. Non, sérieux ! Trois astuces, très rapides. Un, coupe les notifications. Deux, vide ton cache. Trois, change ce réglage caché. Tu veux le guide gratuit ? Abonne-toi, et écris GUIDE en commentaire !",
+  "licence_modele": "Apache-2.0",
+  "lien_licence": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "licence_voix": "voix inventée par description (VoiceDesign) : aucune personne réelle, libre de droits",
+  "moteur": "qwen"
+ },
+ {
+  "id": "camille",
+  "nom": "Camille",
+  "sexe": "F",
+  "caractere": "claire, posée, un peu douce",
+  "catalogue": "eponine",
+  "licence_voix": "catalogue Kyutai : voix Les Misérables, dossier alba-mackenna probable, CC BY 4.0 (à confirmer voix par voix)",
+  "licence_modele": "CC BY 4.0 (attribution à Kyutai obligatoire, usage interdit pour imiter quelqu'un ou tromper)",
+  "lien_licence": "https://huggingface.co/kyutai/pocket-tts-without-voice-cloning",
+  "moteur": "pocket"
+ },
+ {
+  "id": "louise",
+  "nom": "Louise",
+  "sexe": "F",
+  "caractere": "douce, régulière",
+  "catalogue": "cosette",
+  "licence_voix": "catalogue Kyutai, CC BY 4.0 probable (à confirmer)",
+  "licence_modele": "CC BY 4.0 (attribution à Kyutai obligatoire, usage interdit pour imiter quelqu'un ou tromper)",
+  "lien_licence": "https://huggingface.co/kyutai/pocket-tts-without-voice-cloning",
+  "moteur": "pocket"
+ },
+ {
+  "id": "victor",
+  "nom": "Victor",
+  "sexe": "H",
+  "caractere": "posé, grave",
+  "catalogue": "peter_yearsley",
+  "licence_voix": "dossier voice-zero de kyutai/tts-voices : CC0",
+  "licence_modele": "CC BY 4.0 (attribution à Kyutai obligatoire, usage interdit pour imiter quelqu'un ou tromper)",
+  "lien_licence": "https://huggingface.co/kyutai/pocket-tts-without-voice-cloning",
+  "moteur": "pocket"
+ },
+ {
+  "id": "antoine",
+  "nom": "Antoine",
+  "sexe": "H",
+  "caractere": "vif mais mots avalés",
+  "catalogue": "stuart_bell",
+  "licence_voix": "dossier voice-zero de kyutai/tts-voices : CC0",
+  "licence_modele": "CC BY 4.0 (attribution à Kyutai obligatoire, usage interdit pour imiter quelqu'un ou tromper)",
+  "lien_licence": "https://huggingface.co/kyutai/pocket-tts-without-voice-cloning",
+  "moteur": "pocket"
+ }
+]

@@ -1,0 +1,99 @@
+# L'usine à vidéos
+
+**Vous écrivez une phrase à votre Claude. Une vidéo verticale se monte sous vos yeux : le texte, la voix, les objets en 3D, la musique, les sous-titres.** Elle tourne sur votre ordinateur. Gratuite, sans limite de vidéos.
+
+<p align="center"><img src="images/montre.gif" width="300" alt="Une montre en 3D s'ouvre pièce par pièce, puis la caméra entre dans ses rouages"></p>
+
+<p align="center"><i>Cette montre n'existe pas. Elle est décrite pièce par pièce dans un fichier texte, et dessinée en direct dans le navigateur.</i></p>
+
+## Commencer
+
+1. **[Téléchargez le dossier](../../archive/refs/heads/main.zip)** et décompressez-le.
+2. **Ouvrez-le dans l'application Claude**, onglet « Code ».
+3. **Écrivez** :
+
+> Fais-moi une vidéo sur mon salon de coiffure.
+
+Claude vous demande votre accord, installe ce qui manque (1 à 2 Go, une seule fois), écrit la vidéo, la monte devant vous et vous donne le fichier. Il faut un abonnement Claude qui comprend Claude Code, et Google Chrome.
+
+Sans Claude, l'usine s'ouvre aussi seule (`INSTALLER.cmd` sous Windows) : le bouton « Mon IA » accepte une autre IA, même un modèle gratuit qui tourne chez vous.
+
+Le guide complet, avec des phrases à copier et des débuts de vidéos : **[kibernai.ch/pub/studio](https://kibernai.ch/pub/studio?utm_source=github)**
+
+## Ce qu'elle sait faire
+
+- **Vingt-sept objets en 3D** avec de vraies matières : cuir, laiton, verre, pain, bois, pétales. Claude en fabrique d'autres, pièce par pièce, si le vôtre manque.
+- **Une caméra qui entre dans l'objet**, le démonte, le referme, sur le mot que dit la voix.
+- **Vos photos** à la place des objets : détourées, posées, animées.
+- **Tout se modifie dans la page** : la phrase (la voix la redit), le texte à l'écran, la couleur, l'ordre des scènes.
+- **Les vidéos se fabriquent sur votre ordinateur.** Seul part ce que vous donnez à l'IA que vous avez choisie : votre texte, et vos photos si vous lui en montrez. Pas de compte, pas de pistage. Elle ne publie et n'envoie rien : c'est vous qui publiez.
+
+Chaque vidéo finit par « Fait avec Kibernai ».
+
+## Les recettes
+
+Une recette est un ordre de scènes qui a une raison. Choisissez-la dans la page, ou laissez l'usine choisir.
+
+| Recette | Ce qu'on voit | Pour obtenir |
+|---|---|---|
+| **Le voyage** | On entre dans l’objet, on ressort, tout se referme | j’aime, abonnés |
+| **Ce qu’il y a dedans** | Un objet de tous les jours, ouvert pièce par pièce | j’aime |
+| **Vous croyez savoir** | Deux fausses pistes, puis un indice étrange, sans la réponse | messages, visites |
+| **Le pari** | On fait deviner, on montre pourquoi, on révèle à la fin | temps regardé, commentaires |
+| **L’erreur de tout le monde** | Le mauvais geste tombe en morceaux, le bon le remplace | envois à un ami |
+| **À garder** | Trois choses utiles ce soir, puis la liste | enregistrements |
+| **Avant, après** | Deux façons de faire, côte à côte | commentaires |
+
+Chaque recette dit d'où elle vient et ce qui n'est pas prouvé (`moteur/recettes.json`). Aucune ne garantit des vues.
+
+## Les objets en 3D
+
+`montre`, `enceinte`, `camera` et `rose` s'ouvrent assez pour que la caméra passe dedans. `burger` et `parfum` se séparent couche par couche. Il y en a vingt-sept en tout, et Claude peut en fabriquer d'autres pièce par pièce.
+
+## Installer sans Claude (une seule fois)
+
+**Windows : double-cliquez `INSTALLER.cmd`** et attendez « C'est prêt ». Il installe ce qui manque, essaie la voix et pose un raccourci sur le Bureau. Il faut Internet et 3 Go libres.
+
+Sur Mac, ou si vous préférez le faire à la main :
+
+1. **Installez** [Python 3.10 ou plus](https://www.python.org/downloads/), Google Chrome et FFmpeg (Windows : `winget install Gyan.FFmpeg` ; Mac : `brew install ffmpeg`). Rouvrez le terminal.
+2. **Dans ce dossier** :
+   ```
+   python -m pip install -r requirements.txt
+   python atelier.py verifier
+   ```
+   Chaque ligne doit commencer par ✓. Sinon, la solution est écrite à côté.
+   (Si vous utilisez déjà Python pour autre chose : créez d'abord un environnement à part avec `python -m venv venv`, puis activez-le, `venv\Scripts\activate` sous Windows, `source venv/bin/activate` ailleurs.)
+3. **Pour que tout s'écrive seul** : [branchez l'usine dans Claude](CLAUDE-MCP.md), ou choisissez votre IA avec le bouton « Mon IA ».
+4. **Pour une voix de synthèse** (facultatif, 1 à 2 Go) : `python -m pip install -r requirements-voix.txt`.
+
+## Votre première vidéo
+
+```
+python atelier.py generer "3 erreurs dans un devis" --voix auto
+```
+
+La vidéo est dans `films/<nom>/sortie/`. Ajoutez ce que vous savez, l'atelier n'inventera pas le reste :
+
+```
+python atelier.py generer "Notre atelier de poterie du samedi" --nom poterie --images atelier.jpg tour.mp4 --faits "samedi 10 h, 6 places, matériel fourni" --offre "je vous réserve une place" --voix ma-voix.m4a
+```
+
+Quelque chose ne vous plaît pas ? Changez `films/poterie/film.json`, puis :
+
+```
+python atelier.py essai poterie                toutes les scènes sur une page (10 secondes)
+python atelier.py film poterie --vertical      la vidéo
+```
+
+**Avec Claude Code**, ouvrez ce dossier et dites « fais une vidéo sur notre atelier du samedi, les photos sont sur le bureau ». Il connaît la méthode (`.claude/skills/atelier`).
+
+La suite, scène par scène : [GUIDE.md](GUIDE.md). Les règles de fabrication : [regles/MOTION.md](regles/MOTION.md). Vos droits : [LICENCE.md](LICENCE.md).
+
+## In English
+
+One sentence to your Claude, one vertical video edited in front of you: script, voice, 3D objects, music and subtitles, all on your own computer. Free, no video limit. The app and its voices are in French for now. Download the folder, open it in the Claude app (Code tab), and ask for a video.
+
+## Une question, une idée, un défaut
+
+[Ouvrez un sujet](../../issues). Dites ce que vous avez demandé, ce que vous avez obtenu, et joignez une image si vous pouvez.

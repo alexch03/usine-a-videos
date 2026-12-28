@@ -1,0 +1,14 @@
+{
+  "marque": "atelier",
+  "initiale": "A",
+  "titre": "{{titre}}",
+  "langue": "fr",
+  "couleurs": { "accent": "#FFC629" },
+  "scenes": [
+    {"type": "texte", "nom": "l’annonce", "dit": "Vous passez devant chaque semaine. Cette fois, entrez.", "temps": [{"ecrit": ["VOUS", "PASSEZ."]}, {"sur": "entrez", "ecrit": "ENTREZ.", "fond": "accent"}]},
+    {"type": "chiffre", "nom": "le compte", "dit": "On ouvre l’atelier dans sept jours.", "ecrit": "ON OUVRE DANS", "valeur": 7, "unite": "jours"},
+    {"type": "liste", "nom": "l’essentiel", "dit": "Au programme : une démonstration, un essai pour chacun, et le café. Samedi, dès dix heures.", "temps": [{"ecrit": "AU PROGRAMME"}, {"sur": "démonstration", "ecrit": "Une démonstration"}, {"sur": "essai", "ecrit": "Un essai chacun"}, {"sur": "café", "ecrit": "Le café"}, {"sur": "Samedi", "ecrit": "Samedi, dès 10 h"}]},
+    {"type": "contraste", "nom": "pour qui", "dit": "Pas besoin de savoir faire. Il suffit d’être curieux.", "temps": [{"ecrit": "SAVOIR FAIRE"}, {"sur": "curieux", "ecrit": "CURIEUX."}]},
+    {"type": "appel", "nom": "l’appel", "dit": "Écrivez-moi {{mot}}, je garde votre place.", "ecrit": ["Votre place ?"], "verbe": "Écrivez", "mot": "{{mot}}"}
+  ]
+}

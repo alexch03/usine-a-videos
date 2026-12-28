@@ -1,0 +1,15 @@
+films/*
+!films/cafetiere/
+films/cafetiere/sortie/
+films/*/film.js
+__pycache__/
+*.tmp
+reponse.*
+venv/
+.venv/
+
+usine/reglages.json
+usine/tmp/
+*.mcpb
+usine/licence.txt
+usine/licence-etat.json
