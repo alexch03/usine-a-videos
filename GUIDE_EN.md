@@ -19,5 +19,5 @@ Say "make me a video about ... with the studio". Claude writes it in English if 
 ## Language
 The page follows your browser; the FR / EN switch at the top changes it. A video is in English when you ask for English, or when your topic or text is in English. The French and English voices never load together: an English video only loads the English model.
 
-## Free and Studio +
-Free: everything, with "Made with Kibernai" on the last 2.5 seconds. Studio +: no signature, or your own; whole series of videos in a row. https://kibernai.ch/usine/en
+## Lite and Premium
+Free: everything, with "Made with Kibernai" on the last 2.5 seconds. Premium: no signature, or your own; whole series of videos in a row. https://kibernai.ch/usine/en

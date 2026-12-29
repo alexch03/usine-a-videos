@@ -1,5 +1,5 @@
 """Le partage gratuit / payant de l'usine, en une règle : l'usine est gratuite pour toujours, avec « Fait avec Kibernai » à la fin de chaque vidéo. Une clé enlève la signature.
-Les marches : gratuit (vidéos illimitées, signature) ; un pack 10 (dix vidéos sans signature, plusieurs packs s'additionnent) ; L'usine +, une fois ou au mois (sans signature et sans limite, sa propre signature, les séries). La clé au mois porte sa date de fin et se renouvelle seule.
+Les marches : gratuit (vidéos illimitées, signature) ; un pack 10 (dix vidéos sans signature, plusieurs packs s'additionnent) ; Premium, une fois ou au mois (sans signature et sans limite, sa propre signature, les séries). La clé au mois porte sa date de fin et se renouvelle seule.
 Une clé est signée (Ed25519) par le Worker de vente ; on la vérifie ici, hors ligne, avec la clé publique de usine/cle-publique.txt.
 Ce que ça empêche : l'usage courant sans payer. Ce que ça n'empêche pas : quelqu'un qui lit ce code (il est lisible) et le modifie. C'est voulu : pas de réseau, pas de compte, pas de surveillance. Rien ne bloque jamais le travail."""
 import base64, hashlib, json, os, re, subprocess, sys, time
@@ -15,7 +15,7 @@ FICHIER_CLE, FICHIER_ETAT, PERSO_PNG = DOSSIER / "licence.txt", DOSSIER / "licen
 
 
 class Plus(RuntimeError):
-    """Ce geste est réservé à L'usine + : on le dit, on ne bloque rien d'autre. `raison` : serie ou voix."""
+    """Ce geste est réservé à Premium : on le dit, on ne bloque rien d'autre. `raison` : serie ou voix."""
     def __init__(self, raison, texte): super().__init__(texte); self.raison = raison
 
 
@@ -136,21 +136,22 @@ def retirer(): FICHIER_CLE.unlink(missing_ok=True)
 def packs() -> list:
     """Les packs métier : le pack entier si sa clé est là (téléchargé une fois, gardé dans usine/packs), sinon les trois films offerts (usine/packs-essai)."""
     import io, urllib.parse, urllib.request, zipfile
-    lignes = FICHIER_CLE.read_text(encoding="utf-8").split() if FICHIER_CLE.exists() else []; a_moi = {}
+    lignes = FICHIER_CLE.read_text(encoding="utf-8").split() if FICHIER_CLE.exists() else []; a_moi = {}; premium = ""
     for t in lignes:
         try: d = verifier(t)
         except ValueError: continue
         if d["plan"].startswith("metier_"): a_moi[d["plan"][7:]] = t
+        elif d["plan"] in ("usine", "savoir", "mois"): premium = t      # Premium comprend tous les packs métier
     D = Path(os.environ.get("USINE_LICENCE_DIR") or ICI) / "packs"; rendu = []
     for f in sorted((ICI / "packs-essai").glob("*.json")):
         x = _lire(f, None)
         if not x: continue
         n = x["id"]; entier = D / f"{n}.json"
         if chez_nous(): x = _lire(ICI.parent / f"vente/packs/{n}.json", x)
-        elif n in a_moi:
+        elif cle := a_moi.get(n) or premium:
             if not entier.exists():
                 try:
-                    with urllib.request.urlopen(ACHAT_URL.rstrip("/") + f"/telecharger/pack-{n}?cle=" + urllib.parse.quote(a_moi[n]), timeout=20) as r: z = zipfile.ZipFile(io.BytesIO(r.read()))
+                    with urllib.request.urlopen(ACHAT_URL.rstrip("/") + f"/telecharger/pack-{n}?cle=" + urllib.parse.quote(cle), timeout=20) as r: z = zipfile.ZipFile(io.BytesIO(r.read()))
                     _ecrire(entier, z.read(f"{n}.json").decode("utf-8"))
                 except (OSError, ValueError, KeyError, zipfile.BadZipFile): x["souci"] = "Votre pack est payé, mais il n'a pas pu être téléchargé. Vérifiez Internet, puis rouvrez cette fenêtre."
             x = _lire(entier, x)
@@ -173,12 +174,12 @@ def rafraichir():
     if neuf != lignes: _ecrire(FICHIER_CLE, "\n".join(neuf))
 
 def exiger_plus(raison: str):
-    if not plus() and vente_ouverte(): raise Plus(raison, {"serie": "Les séries sont dans L'usine +. Votre vidéo, elle, reste gratuite.", "voix": "Cette voix est dans L'usine +. Les voix gratuites restent à votre disposition.", "signature": "Votre propre signature est dans L'usine +."}[raison])
+    if not plus() and vente_ouverte(): raise Plus(raison, {"serie": "Les séries sont dans Premium. Votre vidéo, elle, reste gratuite.", "voix": "Cette voix est dans Premium. Les voix gratuites restent à votre disposition.", "signature": "Votre propre signature est dans Premium."}[raison])
 def controle_voix(nom):
     if nom and str(nom) in voix_plus(): exiger_plus("voix")
 
 def apres_export(nom: str, mp4: Path, dit=lambda **k: None):
-    """À appeler une fois la vidéo écrite. L'usine + : rien, ou sa propre signature. Un pack : rien, et la vidéo est comptée (la même vidéo exportée de nouveau ne se recompte pas). Sinon : « Fait avec Kibernai »."""
+    """À appeler une fois la vidéo écrite. Premium : rien, ou sa propre signature. Un pack : rien, et la vidéo est comptée (la même vidéo exportée de nouveau ne se recompte pas). Sinon : « Fait avec Kibernai »."""
     sans, st = _sans(), _lire(FICHIER_ETAT, {}); lg = langue_de(mp4)
     if plus():
         if PERSO_PNG.exists(): dit(e="export", m="Je pose votre signature", p=.97); signer(mp4, PERSO_PNG, lg)
@@ -190,7 +191,7 @@ def apres_export(nom: str, mp4: Path, dit=lambda **k: None):
     _ecrire(FICHIER_ETAT, _lire(FICHIER_ETAT, {}) | dict(derniere=dict(nom=nom, signee=signee, t=int(time.time()))))
 
 def definir_signature(texte: str = "", image: str = ""):
-    """Sa propre signature (L'usine + seulement) : un texte, ou une image PNG envoyée en data-URL ; rien = retour à aucune signature."""
+    """Sa propre signature (Premium seulement) : un texte, ou une image PNG envoyée en data-URL ; rien = retour à aucune signature."""
     exiger_plus("signature")
     if image:
         if not image.startswith("data:image/png;base64,"): raise ValueError("Envoyez une image PNG.")

@@ -32,9 +32,9 @@ The page writes with your own AI ("My AI": Claude, ChatGPT with your API key, or
 
 Two voices come with it: **Nora** (female, clear and warm) and **Jack** (male, calm and deep). They are chosen in the "Voice" menu.
 
-## Free, and "Studio +"
+## Lite, and Premium
 
-Free forever: the whole studio, as many videos as you want, with "Made with Kibernai" at the end. Studio + removes that signature and lets you use your own. Your videos are yours, key or not. The page to get Studio + is https://kibernai.ch/usine/en. Already have a key? "I already have a key", then "Activate my key".
+Free forever: the whole studio, as many videos as you want, with "Made with Kibernai" at the end. Premium removes that signature and lets you use your own. Your videos are yours, key or not. The page to get Premium is https://kibernai.ch/usine/en. Already have a key? "I already have a key", then "Activate my key".
 
 ## What an English video contains
 

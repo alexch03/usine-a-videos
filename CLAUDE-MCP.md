@@ -6,7 +6,7 @@ This studio ("The Video Studio", in French "L'usine à vidéos") works in two la
 - Write natural spoken American English: "you", short lines, about 2.7 words per second. `outil mode_emploi en.json` (a file containing `{"langue": "en"}`; in the connector, the `langue` argument of `mode_emploi`) gives the English writing guide; the field names (`dit`, `ecrit`, `temps`, `sur`, `type`...) stay as they are, only what people hear and read is English.
 - The closing `appel` uses `"verbe": "Comment"` (or `"Message"`) and ONE English word of the topic in capitals (`"mot": "PLAN"`), never YES, INFO or LINK.
 - "Install the studio" means section 1 below. On Windows, `INSTALL.cmd` does the same with English messages and fetches the English voice model (about 230 MB) instead of the French one; the French model is never downloaded for an English video. The voices are "Nora" (female) and "Jack" (male); with no `voix`, the first English voice is used.
-- The page (`usine/`) shows in English when the browser is in English, with a small FR / EN switch at the top. The paid product is called "Studio +" in English.
+- The page (`usine/`) shows in English when the browser is in English, with a small FR / EN switch at the top. The paid product is called "Premium" (the free one is "Lite").
 - Same rules as always: no invented number, review or customer, no promise of income, publish nothing.
 
 ---
