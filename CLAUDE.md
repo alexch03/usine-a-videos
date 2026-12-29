@@ -33,7 +33,7 @@ Une étape échoue : relancez, elle reprend où elle en était.
 3. `PY -X utf8 atelier.py outil tout usine/tmp/video.json` (délai 5 minutes) : la page s'ouvre et la vidéo se monte sous les yeux de la personne. La commande rend les défauts.
 4. `PY -X utf8 atelier.py outil regarder` : rend le chemin d'une image. Ouvrez-la et regardez chaque scène : texte coupé, mot mal écrit, image hors sujet.
 5. Corrigez avec `outil scene correction.json`, qui contient `{"numero": 3, "scene": {...}}`, puis `outil terminer`, et regardez de nouveau.
-6. `PY -X utf8 atelier.py outil exporter` : rend le chemin du MP4. Pour montrer aussi comment la vidéo se monte : `PY -X utf8 atelier.py film <nom>` écrit `films/<nom>/sortie/ecran-a-filmer.mp4`, l'écran de l'atelier qui se construit puis joue la vidéo (plein écran, filmé au téléphone).
+6. `PY -X utf8 atelier.py outil exporter` : rend le chemin du MP4. Il a un pack métier, ou demande « une vidéo pour mon restaurant » : les textes prêts sont dans `usine/packs/<métier>.json` (le pack entier) ou `usine/packs-essai/<métier>.json` (trois vidéos offertes) ; remplacez {plat}, {nom} et {ville} par les siens, gardez le reste mot pour mot, et lisez-lui « a_verifier » avant de fabriquer. Pour montrer aussi comment la vidéo se monte : `PY -X utf8 atelier.py film <nom>` écrit `films/<nom>/sortie/ecran-a-filmer.mp4`, l'écran de l'atelier qui se construit puis joue la vidéo (plein écran, filmé au téléphone).
 7. Répondez en deux ou trois phrases : le fichier, la légende, et qu'on peut tout modifier dans la page ouverte.
 
 Une retouche plus tard : `outil mes_videos`, `outil ouvrir_video f.json` avec `{"nom": "..."}`, puis les étapes 4 à 6. Une série : recommencez l'étape 2 pour chaque vidéo.

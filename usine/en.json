@@ -374,5 +374,7 @@
  "monte": "rise",
  "ressort": "spring",
  "calme": "calm",
- "coupes": "cuts"
+ "coupes": "cuts",
+ "La voix ne s’est pas lancée : cette vidéo est muette. Fermez l’usine, relancez INSTALLER, puis recommencez.": "The voice didn’t start, so this video is silent. Close the studio, run INSTALL again, then try once more.",
+ "la voix ne s’est pas lancée": "the voice didn’t start"
 }

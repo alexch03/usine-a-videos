@@ -12,8 +12,8 @@
   let sonde = 0;
   const attend = () => { clearInterval(sonde); const t0 = Number(localStorage.usineRefT || 0); if (!localStorage.usineRef || Date.now() - t0 > 15 * 60e3) return localStorage.removeItem('usineRef');
     sonde = setInterval(async () => { if (Date.now() - Number(localStorage.usineRefT || 0) > 15 * 60e3) { clearInterval(sonde); return localStorage.removeItem('usineRef') }
-      const r = await api('/api/attendre', { ref: localStorage.usineRef }).catch(() => ({})); if (r.etat == 'pret' || r.etat == 'lue') { clearInterval(sonde); localStorage.removeItem('usineRef'); if (r.etat == 'pret') { await ouvrir(); $('lic-bon').textContent = 'C’est débloqué. ' + (r.plan == 'pack' ? 'Dix vidéos sans signature de plus.' : 'Exportez comme vous voulez.') } } }, 3000) };
-  const versAchat = a => { const o = crypto.getRandomValues(new Uint8Array(24)); localStorage.usineRef = btoa(String.fromCharCode(...o)).replace(/\+/g, '-').replace(/\//g, '_'); localStorage.usineRefT = Date.now(); a.href = (window.UI_EN && E.achat_en || E.achat || '').replace(/\/$/, '') + '/?app=' + localStorage.usineRef + '#prix'; attend() };
+      const r = await api('/api/attendre', { ref: localStorage.usineRef }).catch(() => ({})); if (r.etat == 'pret' || r.etat == 'lue') { clearInterval(sonde); localStorage.removeItem('usineRef'); if (r.etat == 'pret') { await ouvrir(); $('lic-bon').textContent = 'C’est débloqué. ' + (r.plan == 'pack' ? 'Dix vidéos sans signature de plus.' : String(r.plan).startsWith('metier_') ? 'Votre pack est là : bouton « Mon métier ».' : 'Exportez comme vous voulez.') } } }, 3000) };
+  const versAchat = (a, page = '') => { const o = crypto.getRandomValues(new Uint8Array(24)); localStorage.usineRef = btoa(String.fromCharCode(...o)).replace(/\+/g, '-').replace(/\//g, '_'); localStorage.usineRefT = Date.now(); a.href = (window.UI_EN && E.achat_en || E.achat || '').replace(/\/$/, '') + (page || '/') + '?app=' + localStorage.usineRef + '#prix'; attend() };
   $('lic-achat').addEventListener('click', e => versAchat(e.currentTarget)); $('lic-pack').addEventListener('click', e => versAchat(e.currentTarget)); attend();
   const pluriel = (n, m) => `${n} ${m}${n > 1 ? 's' : ''}`;
   function marqueVoix() {                                              // les voix « + » portent un + ; le choix revient à une voix gratuite si la clé manque
@@ -53,6 +53,6 @@
   const ouvreDialogue = HTMLDialogElement.prototype.showModal;
   HTMLDialogElement.prototype.showModal = function () { if (this.id == 'serie' && E.plus === false) return void ouvrir({ raison: 'serie' }); return ouvreDialogue.call(this) };
   $('voix')?.addEventListener('change', e => { if (!E.plus && voixPlus.includes(e.target.value)) { marqueVoix(); ouvrir({ raison: 'voix' }) } });
-  rafraichit(); window.Licence = { ouvrir, rafraichit };
+  rafraichit(); window.Licence = { ouvrir, rafraichit, versAchat };
   new MutationObserver(() => rafraichit()).observe($('tsortie'), { childList: true, characterData: true, subtree: true });   // après un export : la ligne sous la vidéo
 })();

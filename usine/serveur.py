@@ -390,6 +390,7 @@ class H(http.server.SimpleHTTPRequestHandler):
         if u == "/api/etat": lg = LANG.normalise(urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query).get("langue", [""])[0]); V = voix_de(lg); return self.rend(dict(voix=V.pret.is_set() and not V.erreur if V.lance else True, erreur=V.erreur, usine=True, dossier=str(ICI), voix_liste=V.liste(), recettes=[{k: (LANG.tr(x[k], lg) if k != "id" else x[k]) for k in ("id", "nom", "ligne", "but", "preuve")} for x in RECETTES.values()], objets3=[x for x in EN3D if x != "cube"], objets=list(objets()), projets=[p.parent.name for p in sorted(FILMS.glob("*/film.json"), key=lambda p: -p.stat().st_mtime) if (p.parent / "voix").is_dir()][:12]))
         if u == "/api/reglages": g = reglages(); return self.rend(g | dict(cle="", connue=bool(g["cle"])))
         if u == "/api/direct": return self.direct()
+        if u == "/api/packs": return self.rend(dict(packs=licence.packs(), achat=licence.ACHAT_URL if licence.vente_ouverte() else ""))
         if u == "/api/licence": return self.rend(licence.etat())
         if u.startswith("/api/projet/"):
             D = FILMS / re.sub(r"[^a-z0-9-]", "", u.split("/")[-1]); V = {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in (D / "voix").glob("*.json")}; return self.rend(dict(nom=D.name, film=json.loads((D / "film.json").read_text(encoding="utf-8")), suites=suites(D), photos=photos(D), voix=V))

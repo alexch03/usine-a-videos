@@ -2,7 +2,7 @@
 Les marches : gratuit (vidéos illimitées, signature) ; un pack 10 (dix vidéos sans signature, plusieurs packs s'additionnent) ; L'usine +, une fois ou au mois (sans signature et sans limite, sa propre signature, les séries). La clé au mois porte sa date de fin et se renouvelle seule.
 Une clé est signée (Ed25519) par le Worker de vente ; on la vérifie ici, hors ligne, avec la clé publique de usine/cle-publique.txt.
 Ce que ça empêche : l'usage courant sans payer. Ce que ça n'empêche pas : quelqu'un qui lit ce code (il est lisible) et le modifie. C'est voulu : pas de réseau, pas de compte, pas de surveillance. Rien ne bloque jamais le travail."""
-import base64, hashlib, json, os, subprocess, sys, time
+import base64, hashlib, json, os, re, subprocess, sys, time
 from pathlib import Path
 
 ICI = Path(__file__).resolve().parent
@@ -59,6 +59,7 @@ def cle_publique() -> bytes:
     try: b = bytes.fromhex(t)
     except ValueError: return b""
     return b if len(b) == 32 else b""
+def a_quota(d) -> bool: return d["plan"] == "pack" or d["plan"].startswith("metier_")
 def verifier(texte: str) -> dict:
     """Rend le contenu de la clé si la signature est bonne, sinon ValueError avec une phrase claire."""
     t = "".join(str(texte or "").split())
@@ -71,9 +72,9 @@ def verifier(texte: str) -> dict:
     if not ed25519_ok(k, (PREFIXE + "." + p).encode(), sig): raise ValueError("Cette clé n'est pas valable (modifiée ou copiée en partie).")
     try: d = json.loads(contenu)
     except ValueError: raise ValueError("Cette clé est abîmée : recopiez-la en entier.")
-    if not isinstance(d, dict) or d.get("v") != 1 or d.get("plan") not in ("usine", "savoir", "pack", "mois"): raise ValueError("Cette clé vient d'une autre version : mettez l'usine à jour.")
+    if not isinstance(d, dict) or d.get("v") != 1 or not re.fullmatch(r"usine|savoir|pack|mois|metier_[a-z]+", str(d.get("plan"))): raise ValueError("Cette clé vient d'une autre version : mettez l'usine à jour.")
     if d["plan"] == "mois" and not isinstance(d.get("x"), int): raise ValueError("Cette clé est abîmée : recopiez-la en entier.")
-    if d["plan"] == "pack" and not (isinstance(d.get("q"), int) and 1 <= d["q"] <= 1000): raise ValueError("Cette clé est abîmée : recopiez-la en entier.")
+    if a_quota(d) and not (isinstance(d.get("q"), int) and 1 <= d["q"] <= 1000): raise ValueError("Cette clé est abîmée : recopiez-la en entier.")
     return d
 
 
@@ -97,7 +98,7 @@ def chez_nous() -> bool:
     """Notre propre copie (elle contient le dossier de vente, jamais livré) : ni limite ni signature. Les essais, eux, passent par USINE_LICENCE_DIR."""
     return (ICI.parent / "vente/reglages.json").exists() and not os.environ.get("USINE_LICENCE_DIR")
 def plus() -> bool: return chez_nous() or any(d["plan"] in ("usine", "savoir", "mois") for d in cles_actives())
-def quota() -> int: return sum(d["q"] for d in cles_actives() if d["plan"] == "pack")
+def quota() -> int: return sum(d["q"] for d in cles_actives() if a_quota(d))
 def _sans() -> list: return _lire(FICHIER_ETAT, {}).get("sans_signature", [])
 def vente_ouverte() -> bool:
     """Sans clé publique, personne ne peut acheter : on ne montre ni bouton, ni prix."""
@@ -132,6 +133,29 @@ def attendre(ref: str) -> dict:
         except (ValueError, KeyError): return dict(etat="attente")
     return dict(etat=x.get("etat") or "attente")
 def retirer(): FICHIER_CLE.unlink(missing_ok=True)
+def packs() -> list:
+    """Les packs métier : le pack entier si sa clé est là (téléchargé une fois, gardé dans usine/packs), sinon les trois films offerts (usine/packs-essai)."""
+    import io, urllib.parse, urllib.request, zipfile
+    lignes = FICHIER_CLE.read_text(encoding="utf-8").split() if FICHIER_CLE.exists() else []; a_moi = {}
+    for t in lignes:
+        try: d = verifier(t)
+        except ValueError: continue
+        if d["plan"].startswith("metier_"): a_moi[d["plan"][7:]] = t
+    D = Path(os.environ.get("USINE_LICENCE_DIR") or ICI) / "packs"; rendu = []
+    for f in sorted((ICI / "packs-essai").glob("*.json")):
+        x = _lire(f, None)
+        if not x: continue
+        n = x["id"]; entier = D / f"{n}.json"
+        if chez_nous(): x = _lire(ICI.parent / f"vente/packs/{n}.json", x)
+        elif n in a_moi:
+            if not entier.exists():
+                try:
+                    with urllib.request.urlopen(ACHAT_URL.rstrip("/") + f"/telecharger/pack-{n}?cle=" + urllib.parse.quote(a_moi[n]), timeout=20) as r: z = zipfile.ZipFile(io.BytesIO(r.read()))
+                    _ecrire(entier, z.read(f"{n}.json").decode("utf-8"))
+                except (OSError, ValueError, KeyError, zipfile.BadZipFile): x["souci"] = "Votre pack est payé, mais il n'a pas pu être téléchargé. Vérifiez Internet, puis rouvrez cette fenêtre."
+            x = _lire(entier, x)
+        rendu.append(x)
+    return rendu
 def rafraichir():
     """Au mois seulement : dans les huit jours avant l'échéance (ou après), on redemande la clé du mois suivant. C'est le seul appel fait seul, il n'envoie que la clé. Pas de réseau : on garde l'ancienne et on réessaiera."""
     import urllib.request, urllib.parse

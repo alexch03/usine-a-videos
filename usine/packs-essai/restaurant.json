@@ -1,0 +1,71 @@
+{
+ "id": "restaurant",
+ "nom": "Restaurant",
+ "version": 1,
+ "champs": [
+  {
+   "id": "plat",
+   "nom": "Votre plat phare",
+   "exemple": "Le burger maison"
+  },
+  {
+   "id": "nom",
+   "nom": "Le nom de votre restaurant",
+   "exemple": "Chez Paul"
+  },
+  {
+   "id": "ville",
+   "nom": "Votre ville",
+   "exemple": "Genève"
+  }
+ ],
+ "series": {
+  "avant": {
+   "nom": "Avant le service",
+   "quoi": "Les coulisses. On montre ce que personne ne voit."
+  },
+  "plat": {
+   "nom": "Le plat",
+   "quoi": "Un seul plat, sous tous les angles."
+  },
+  "question": {
+   "nom": "La vraie réponse",
+   "quoi": "Une question de client, une réponse franche."
+  },
+  "table": {
+   "nom": "À table",
+   "quoi": "Donner envie de réserver."
+  }
+ },
+ "films": [
+  {
+   "jour": 2,
+   "serie": "plat",
+   "titre": "Plus personne ne parle",
+   "objet": "burger",
+   "mot": "PLAT",
+   "texte": "Fermez les yeux. {plat}. L'odeur arrive avant l'assiette. Le premier bruit, c'est le couteau. Après, plus personne ne parle à table. C'est comme ça qu'on sait que c'est réussi. Commentez PLAT, je vous envoie la carte.",
+   "a_verifier": ""
+  },
+  {
+   "jour": 8,
+   "serie": "table",
+   "titre": "Vendredi, vingt heures",
+   "objet": "telephone",
+   "mot": "RÉSERVER",
+   "texte": "Vendredi soir, vingt heures. Vous êtes quatre, vous avez faim, et c'est complet partout. Ça arrive à tout le monde. Une fois. Après, on réserve avant. Ça prend moins d'une minute. Commentez RÉSERVER, je vous envoie le lien de {nom}.",
+   "a_verifier": "Vérifiez que votre lien de réservation marche sur un téléphone."
+  },
+  {
+   "jour": 16,
+   "serie": "plat",
+   "titre": "Une photo, pas douze",
+   "objet": "camera",
+   "mot": "PHOTO",
+   "texte": "Avouez. Vous avez déjà photographié votre assiette avant de goûter. Nous aussi. Alors voici le truc : près de la fenêtre, sans flash, et vite. Une photo, pas douze. C'est meilleur chaud. Commentez PHOTO, je vous montre l'angle qui marche avec {plat}.",
+   "a_verifier": ""
+  }
+ ],
+ "essai": true,
+ "total": 30
+}
