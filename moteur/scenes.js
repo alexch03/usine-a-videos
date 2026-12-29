@@ -141,7 +141,7 @@ chiffre: { geste: 'monte', dessin(t, s) {
   titre(s.temps[0].ecrit, 270, 130, c, s.q[0], t);
   jauge(540, 890, 400, vite(u / 1.1) * (s.part ?? 1), c);
   compteur(s.valeur, s.unite, 540, 890, vite(u / 1.1), c);
-  if (s.source) legende('source : ' + s.source, 1420, c, s.q[0] + .5, t, 40);
+  if (s.source) legende((FILM && FILM.langue == 'en' ? 'source: ' : 'source : ') + s.source, 1420, c, s.q[0] + .5, t, 40);
 } },
 comparaison: { geste: 'pop', dessin(t, s) {
   // à gauche avant, à droite après : le même cadre, deux temps
@@ -177,7 +177,7 @@ graphique: { geste: 'monte', dessin(t, s) {
   const c = decor(s.fond || 'papier'), B = s.barres, max = Math.max(...B.map(b => b.valeur)), h = Math.min(290, 960 / B.length), haut = 960 - h * B.length / 2, z = Math.min(1.25, h / 180);
   titre(s.temps[0].ecrit, 270, 130, c, s.q[0], t);
   B.forEach((b, i) => { const u = vite((t - s.q[0] - .2 - i * .14) / .7), y = haut + i * h, f = b.fort ? ACCENT : melange(c == BLANC ? NUIT : PAPIER, c, .28); T(b.nom, 90, y, 46 * z, c, { w: 700, max: 900 }); R(90, y + 24, Math.max(12, 720 * u * b.valeur / max), h * .46, 16, f); opacite(cl(u * 1.5 - .4), () => T(nombre(b.valeur * u, b.valeur) + (s.unite ? ' ' + s.unite : ''), 114 + 720 * u * b.valeur / max, y + 24 + h * .23 + 17 * z, 48 * z, c, { w: 800 })) });
-  if (s.source) legende('source : ' + s.source, 1490, c, s.q[0] + .6, t, 38);
+  if (s.source) legende((FILM && FILM.langue == 'en' ? 'source: ' : 'source : ') + s.source, 1490, c, s.q[0] + .6, t, 38);
 } },
 saisie: { geste: 'monte', dessin(t, s) {
   // une seule ligne à remplir : le sujet s'écrit tout seul, le bouton s'enfonce
@@ -185,7 +185,7 @@ saisie: { geste: 'monte', dessin(t, s) {
   titre(s.temps[0].ecrit, 420, 170, c, s.q[0], t);
   carte(540, 900, 920 * e, 230 * e, BLANC, 40); R(80, 785, 920 * e, 230 * e, 40, null, ACCENT, 9);
   if (e > .8) { const k = T(x.slice(0, n), 130, 922, 62, ENCRE, { w: 700, max: 820 }); if (n < x.length || u % .5 < .25) { ctx.fillStyle = ENCRE; ctx.fillRect(138 + k, 862, 6, 78) } }
-  zoom(540, 1160, ressort(u - .15) * (appui ? .93 : 1), () => { R(80, 1070, 920, 180, 90, appui ? ENCRE : ACCENT); T(s.bouton || 'Créer la vidéo', 540, 1184, 70, appui ? ACCENT_CLAIR : SUR_ACCENT, { w: 800, a: 'center' }) });
+  zoom(540, 1160, ressort(u - .15) * (appui ? .93 : 1), () => { R(80, 1070, 920, 180, 90, appui ? ENCRE : ACCENT); T(s.bouton || (FILM && FILM.langue == 'en' ? 'Create the video' : 'Créer la vidéo'), 540, 1184, 70, appui ? ACCENT_CLAIR : SUR_ACCENT, { w: 800, a: 'center' }) });
 } },
 script: { geste: 'pop', dessin(t, s) {
   // le texte se pose ligne par ligne
@@ -205,7 +205,7 @@ appel: { geste: 'monte', dessin(t, s) {
   const u = t - s.q[0], n = s.mot || '', avec = existe(an(s).split(':')[0]);
   if (avec) zoom(540, 800, 1 + u * .012, () => objet(an(s), u * 30 + 2, 540, 690, 1));
   const L = [].concat(s.temps[0].ecrit || []), z = avec ? 104 : 190; detache(() => titre(L, (avec ? 1290 : 800) - (L.length - 1) * z * 1.04, z, BLANC, s.q[0] + .2, t));      // deux lignes montent, elles ne passent pas sous le bouton
-  bouton(540, 1450, ressort(u - .4), s.verbe || 'Commentez', n.slice(0, Math.max(0, (u - .62) / .055 | 0)), n);
+  bouton(540, 1450, ressort(u - .4), s.verbe || (FILM && FILM.langue == 'en' ? 'Comment' : 'Commentez'), n.slice(0, Math.max(0, (u - .62) / .055 | 0)), n);
   poussiere(t, 1);
 } },
 };

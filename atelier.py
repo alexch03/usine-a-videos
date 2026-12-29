@@ -21,7 +21,7 @@ from pathlib import Path
 ICI = Path(__file__).resolve().parent
 FILMS = ICI / "films"
 IPS = 30
-VOIX = {"fr": ["--language", "french_24l"], "en": ["--language", "english"], "de": ["--language", "german_24l"], "it": ["--language", "italian"], "es": ["--language", "spanish"], "pt": ["--language", "portuguese_24l"]}
+VOIX = {"fr": ["--language", "french_24l"], "en": ["--language", "english", "--voice", "eponine"], "de": ["--language", "german_24l"], "it": ["--language", "italian"], "es": ["--language", "spanish"], "pt": ["--language", "portuguese_24l"]}
 IMAGES = (".png", ".webp", ".jpg", ".jpeg")
 for sortie in (sys.stdout, sys.stderr):
     if hasattr(sortie, "reconfigure"):
@@ -523,7 +523,7 @@ def morceau(a):
 def film(a):
     from playwright.sync_api import sync_playwright
     import son
-    forme, t0 = ("vertical" if a.vertical else "studio"), time.time()
+    forme, t0 = ("cote" if a.cote else "vertical" if a.vertical else "studio"), time.time()
     d, F, v = ecrire_donnees(a.nom)
     s = d / "sortie"
     tmp = s / f"tmp-{forme}"
@@ -548,7 +548,7 @@ def film(a):
     if any(q.result().returncode for q in Q):
         stop("Le rendu s'est arrêté en route (message ci-dessus).")
     (tmp / "liste.txt").write_text("".join(f"file '{f.name}'\n" for _, _, f in L), encoding="utf-8")
-    sortie = s / ("ecran-a-filmer.mp4" if forme == "studio" else "video-verticale.mp4")
+    sortie = s / {"studio": "ecran-a-filmer.mp4", "vertical": "video-verticale.mp4", "cote": "video-atelier.mp4"}[forme]
     ffmpeg("-f", "concat", "-safe", "0", "-i", tmp / "liste.txt", "-i", wav, "-c:v", "copy", "-c:a", "aac", "-b:a", "256k", "-shortest", "-movflags", "+faststart", sortie)
     shutil.rmtree(tmp)
     niveau, dur = son.niveau(sortie)
@@ -653,11 +653,13 @@ def paquet(a):
 def claude(a):
     """Le connecteur pour Claude : un fichier à double-cliquer (Claude Desktop) et une commande (Claude Code)."""
     import zipfile
-    mcp = ICI / "usine/mcp.py"; f = ICI / "usine-a-videos.mcpb"
-    M = dict(manifest_version="0.3", name="usine-a-videos", display_name="L'usine à vidéos", version="1.0.0", description="Claude fabrique vos vidéos courtes dans l'éditeur, sous vos yeux, sur votre ordinateur.", author=dict(name="Kibernai"),
+    en = getattr(a, "langue", "fr") == "en"
+    mcp = ICI / "usine/mcp.py"; f = ICI / ("the-video-studio.mcpb" if en else "usine-a-videos.mcpb")
+    M = dict(manifest_version="0.3", name="usine-a-videos", display_name="The Video Studio" if en else "L'usine à vidéos", version="1.0.0", description="Claude makes your short videos in the editor, in front of you, on your computer." if en else "Claude fabrique vos vidéos courtes dans l'éditeur, sous vos yeux, sur votre ordinateur.", author=dict(name="Kibernai"),
              server=dict(type="python", entry_point="mcp.py", mcp_config=dict(command=sys.executable, args=["-X", "utf8", str(mcp)], env={})), compatibility=dict(platforms=["win32", "darwin", "linux"]))
     with zipfile.ZipFile(f, "w", zipfile.ZIP_DEFLATED) as z: z.writestr("manifest.json", json.dumps(M, ensure_ascii=False, indent=2)); z.write(mcp, "mcp.py")
-    print(f"Claude Desktop : Réglages, Extensions, Réglages avancés, « Installer une extension », puis choisissez\n  {f}\nClaude Code : collez cette ligne dans un terminal, puis relancez Claude :\n  claude mcp add --scope user usine-a-videos -- \"{sys.executable}\" -X utf8 \"{mcp}\"\n\nEnsuite, demandez à Claude : « Fais-moi une vidéo sur … avec l'usine ».")
+    if en: print(f"Claude Desktop: Settings, Extensions, Advanced settings, \"Install extension\", then choose\n  {f}\nClaude Code: paste this line in a terminal, then restart Claude:\n  claude mcp add --scope user usine-a-videos -- \"{sys.executable}\" -X utf8 \"{mcp}\"\n\nThen ask Claude: \"Make me a video about ... with the studio\".")
+    else: print(f"Claude Desktop : Réglages, Extensions, Réglages avancés, « Installer une extension », puis choisissez\n  {f}\nClaude Code : collez cette ligne dans un terminal, puis relancez Claude :\n  claude mcp add --scope user usine-a-videos -- \"{sys.executable}\" -X utf8 \"{mcp}\"\n\nEnsuite, demandez à Claude : « Fais-moi une vidéo sur … avec l'usine ».")
     if a.ouvrir and os.name == "nt": subprocess.run(["explorer", "/select,", str(f)])      # Windows ne relie pas toujours .mcpb à Claude : on montre le fichier
 
 
@@ -672,12 +674,12 @@ def main():
     x = s.add_parser("voix"); x.add_argument("nom"); x.add_argument("fichier"); x.add_argument("--modele", default="small"); x.set_defaults(f=voix)
     x = s.add_parser("essai"); x.add_argument("nom"); x.set_defaults(f=essai)
     for c, f in (("film", film), ("voir", voir)):
-        x = s.add_parser(c); x.add_argument("nom"); x.add_argument("--vertical", action="store_true"); x.set_defaults(f=f)
+        x = s.add_parser(c); x.add_argument("nom"); x.add_argument("--vertical", action="store_true"); x.add_argument("--cote", action="store_true", help="la vidéo à côté de l'atelier qui la monte, 1080 x 1920"); x.set_defaults(f=f)
     x = s.add_parser("3d"); x.add_argument("nom"); x.add_argument("fichier"); x.add_argument("--qualite", type=int, default=32); x.add_argument("--tourner", type=float, default=0, help="degrés, si l'objet ne montre pas sa bonne face"); x.set_defaults(f=objet3d)
     x = s.add_parser("usine", help="l'application, dans le navigateur"); x.add_argument("--muet", action="store_true", help="sans ouvrir le navigateur"); x.set_defaults(f=usine)
     x = s.add_parser("outil", help="ce que Claude utilise pour faire une vidéo"); x.add_argument("nom"); x.add_argument("fichier", nargs="?"); x.set_defaults(f=outil)
     x = s.add_parser("paquet"); x.add_argument("--sortie"); x.set_defaults(f=paquet)
-    x = s.add_parser("claude", help="brancher l'usine dans Claude"); x.add_argument("--ouvrir", action="store_true"); x.set_defaults(f=claude)
+    x = s.add_parser("claude", help="brancher l'usine dans Claude"); x.add_argument("--ouvrir", action="store_true"); x.add_argument("--langue", default="fr", choices=["fr", "en"], help="en : manifeste et messages en anglais"); x.set_defaults(f=claude)
     x = s.add_parser("morceau"); x.add_argument("nom"); x.add_argument("forme"); x.add_argument("debut", type=int); x.add_argument("fin", type=int); x.add_argument("sortie"); x.set_defaults(f=morceau)
     a = p.parse_args()
     if a.commande in ("essai", "film") and not os.environ.get("ATELIER_ETAPE"):

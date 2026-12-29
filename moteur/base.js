@@ -23,7 +23,8 @@ function couleurs(c = {}) {
 }
 
 // ── dessin
-function T(s, x, y, sz, col, o = {}) {
+let MOT = null;                                 // l'atelier dans une autre langue : voir studio-en.js
+function T(s, x, y, sz, col, o = {}) { if (MOT) s = MOT(s);
   ctx.font = `${o.w || 600} ${sz}px ${o.f || 'Inter'}`; ctx.letterSpacing = (o.ls || 0) + 'px'; ctx.textAlign = o.a || 'left'; ctx.textBaseline = 'alphabetic'; ctx.fillStyle = col;
   let q = s; if (o.max) { while (q.length > 2 && ctx.measureText(q).width > o.max) q = q.slice(0, -1); if (q !== s) q = q.slice(0, -1) + '…' }
   ctx.fillText(q, x, y); return ctx.measureText(q).width;

@@ -13,7 +13,7 @@
   const attend = () => { clearInterval(sonde); const t0 = Number(localStorage.usineRefT || 0); if (!localStorage.usineRef || Date.now() - t0 > 15 * 60e3) return localStorage.removeItem('usineRef');
     sonde = setInterval(async () => { if (Date.now() - Number(localStorage.usineRefT || 0) > 15 * 60e3) { clearInterval(sonde); return localStorage.removeItem('usineRef') }
       const r = await api('/api/attendre', { ref: localStorage.usineRef }).catch(() => ({})); if (r.etat == 'pret' || r.etat == 'lue') { clearInterval(sonde); localStorage.removeItem('usineRef'); if (r.etat == 'pret') { await ouvrir(); $('lic-bon').textContent = 'C’est débloqué. ' + (r.plan == 'pack' ? 'Dix vidéos sans signature de plus.' : 'Exportez comme vous voulez.') } } }, 3000) };
-  const versAchat = a => { const o = crypto.getRandomValues(new Uint8Array(24)); localStorage.usineRef = btoa(String.fromCharCode(...o)).replace(/\+/g, '-').replace(/\//g, '_'); localStorage.usineRefT = Date.now(); a.href = (E.achat || '').replace(/\/$/, '') + '/?app=' + localStorage.usineRef + '#prix'; attend() };
+  const versAchat = a => { const o = crypto.getRandomValues(new Uint8Array(24)); localStorage.usineRef = btoa(String.fromCharCode(...o)).replace(/\+/g, '-').replace(/\//g, '_'); localStorage.usineRefT = Date.now(); a.href = (window.UI_EN && E.achat_en || E.achat || '').replace(/\/$/, '') + '/?app=' + localStorage.usineRef + '#prix'; attend() };
   $('lic-achat').addEventListener('click', e => versAchat(e.currentTarget)); $('lic-pack').addEventListener('click', e => versAchat(e.currentTarget)); attend();
   const pluriel = (n, m) => `${n} ${m}${n > 1 ? 's' : ''}`;
   function marqueVoix() {                                              // les voix « + » portent un + ; le choix revient à une voix gratuite si la clé manque
@@ -31,7 +31,7 @@
   async function rafraichit() {
     E = await api('/api/licence').catch(() => ({})); voixPlus = E.voix_plus || []; bouton.className = E.plus ? 'ok' : ''; bouton.hidden = !E.plus && E.ouverte === false;
     bouton.textContent = E.plus ? 'L’usine + ✓' : E.pack_restantes > 0 ? `Pack : ${E.pack_restantes} sans signature` : 'L’usine +';
-    const base = (E.achat || '#').replace(/\/$/, ''); if (!localStorage.usineRef) { $('lic-achat').href = base + '/#prix'; $('lic-pack').href = base + '/#prix' } $('lic-achat').hidden = $('lic-pack').hidden = $('lic-deja').hidden = !!E.plus;
+    const base = (window.UI_EN && E.achat_en || E.achat || '#').replace(/\/$/, ''); if (!localStorage.usineRef) { $('lic-achat').href = base + '/#prix'; $('lic-pack').href = base + '/#prix' } $('lic-achat').hidden = $('lic-pack').hidden = $('lic-deja').hidden = !!E.plus;
     $('lic-sig').hidden = !E.plus; $('lic-liste').hidden = !!E.plus; if (E.plus) $('lic-cle-bloc').hidden = true; marqueVoix(); majLigne(); return E;
   }
   const RAISONS = { export: 'Pour enlever « Fait avec Kibernai » de vos vidéos :', serie: 'Les séries, c’est-à-dire plusieurs vidéos d’affilée, sont dans L’usine +.', voix: 'Cette voix est dans L’usine +.', pack: 'Votre pack arrive à sa fin. L’usine + ne compte plus rien.' };

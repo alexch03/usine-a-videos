@@ -53,5 +53,5 @@ function avisLecture(P) {
   })); return A;
 }
 // le mot à écrire : il parle du sujet de la vidéo, et la voix le dit
-const VAGUES = ['OUI', 'NON', 'OK', 'GO', 'YES', 'INFO', 'INFOS', 'LIEN', 'MOI', 'DM', 'MP', 'JE VEUX', 'PRODUIT'], nu = x => String(x || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().trim();
+const VAGUES = ['OUI', 'NON', 'OK', 'GO', 'YES', 'INFO', 'INFOS', 'LIEN', 'MOI', 'DM', 'MP', 'JE VEUX', 'PRODUIT', 'ME', 'LINK', 'INFOS', 'FREE', 'WANT', 'SEND', 'PRODUCT'], nu = x => String(x || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().trim();
 const avisMot = s => { const m = nu(s.mot), A = []; if (!m) return ['il manque « mot », le mot à écrire']; if (VAGUES.includes(m)) A.push(`« ${s.mot} » ne dit rien du sujet ; prenez un mot du sujet (un savon : SAVON)`); if (!nu(s.dit).includes(m)) A.push(`la voix ne dit pas « ${s.mot} » ; mettez-le dans la phrase`); if (m.length > 12) A.push(`« ${s.mot} » est long à écrire ; 12 lettres au plus`); return A };

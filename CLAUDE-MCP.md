@@ -1,3 +1,16 @@
+# If the person writes in English
+
+This studio ("The Video Studio", in French "L'usine à vidéos") works in two languages. If the person writes to you in English, or asks for "the studio" / "install the studio" / "make me a video", answer in English and do the work in English:
+
+- Pass `"langue": "en"` to `nouvelle_video` (it is also deduced from the topic or the scene text if you forget). The voice, the words on screen, the call to action and the signature ("Made with Kibernai") then come out in American English. Everything else below works the same, for both languages.
+- Write natural spoken American English: "you", short lines, about 2.7 words per second. `outil mode_emploi en.json` (a file containing `{"langue": "en"}`; in the connector, the `langue` argument of `mode_emploi`) gives the English writing guide; the field names (`dit`, `ecrit`, `temps`, `sur`, `type`...) stay as they are, only what people hear and read is English.
+- The closing `appel` uses `"verbe": "Comment"` (or `"Message"`) and ONE English word of the topic in capitals (`"mot": "PLAN"`), never YES, INFO or LINK.
+- "Install the studio" means section 1 below. On Windows, `INSTALL.cmd` does the same with English messages and fetches the English voice model (about 230 MB) instead of the French one; the French model is never downloaded for an English video. The voices are "Nora" (female) and "Jack" (male); with no `voix`, the first English voice is used.
+- The page (`usine/`) shows in English when the browser is in English, with a small FR / EN switch at the top. The paid product is called "Studio +" in English.
+- Same rules as always: no invented number, review or customer, no promise of income, publish nothing.
+
+---
+
 # Brancher l'usine dans Claude
 
 Une fois branchée, vous n'avez plus rien à régler. Vous écrivez à Claude : « Fais-moi une vidéo sur les trois erreurs de mes clients, avec l'usine. » L'éditeur s'ouvre et la vidéo se monte sous vos yeux. Vous pouvez cliquer et changer pendant qu'il travaille.

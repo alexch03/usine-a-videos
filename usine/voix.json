@@ -128,5 +128,29 @@
   "licence_modele": "CC BY 4.0 (attribution à Kyutai obligatoire, usage interdit pour imiter quelqu'un ou tromper)",
   "lien_licence": "https://huggingface.co/kyutai/pocket-tts-without-voice-cloning",
   "moteur": "pocket"
+ },
+ {
+  "id": "nora",
+  "nom": "Nora",
+  "sexe": "F",
+  "caractere": "clear, warm, steady",
+  "catalogue": "eponine",
+  "langue": "en",
+  "licence_voix": "catalogue Kyutai, enregistrement du corpus VCTK : CC BY 4.0 (attribution)",
+  "licence_modele": "CC BY 4.0 (attribution à Kyutai obligatoire, usage interdit pour imiter quelqu'un ou tromper)",
+  "lien_licence": "https://huggingface.co/kyutai/pocket-tts-without-voice-cloning",
+  "moteur": "pocket"
+ },
+ {
+  "id": "jack",
+  "nom": "Jack",
+  "sexe": "H",
+  "caractere": "calm, deep, grounded",
+  "catalogue": "peter_yearsley",
+  "langue": "en",
+  "licence_voix": "dossier voice-zero de kyutai/tts-voices : CC0",
+  "licence_modele": "CC BY 4.0 (attribution à Kyutai obligatoire, usage interdit pour imiter quelqu'un ou tromper)",
+  "lien_licence": "https://huggingface.co/kyutai/pocket-tts-without-voice-cloning",
+  "moteur": "pocket"
  }
 ]

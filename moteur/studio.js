@@ -6,7 +6,7 @@ let FOND_UI, PAN, BORD, PX, SRC, LIB, POSE, PAR, CP, CB; const scene = t => PLAN
 const pan = (x, y, w, h, ti, dr) => { R(x, y, w, h, 8, PAN, BORD, 1.2); T(ti, x + 12, y + 21, 12.5, CLAIR, { f: 'Mono', w: 700, ls: .6 }); if (dr) T(dr, x + w - 12, y + 21, 12, GRIS, { f: 'Mono', a: 'right', w: 500, max: w * .55 }) };
 function prepareStudio() {
   FOND_UI = melange(NUIT, '#1A1713', .55); PAN = melange(FOND_UI, BLANC, .045); BORD = melange(FOND_UI, BLANC, .13); PX = (1384 - TX - 14) / DUR; CP = [voile(ACCENT_CLAIR, .3), voile(melange(ACCENT, '#C4541C', .7), .55), 'rgba(240,232,216,.20)', voile(ACCENT_CLAIR, .16), 'rgba(200,48,40,.55)']; CB = [ACCENT_CLAIR, '#F0772E', '#EFE7D8', melange(ACCENT_CLAIR, '#000000', .2), '#FF5A4F'];
-  SRC = PLAN.S.map((s, i) => [`// ---- ${String(i + 1).padStart(2, '0')} : « ${s.nom} » ----`, ...SCENES[s.type].dessin.toString().replace(/^dessin/, 'function ' + s.type).split('\n').map(l => l.replace(/^ {2}/, i ? '  ' : '  '))]);
+  SRC = PLAN.S.map((s, i) => [`// ---- ${String(i + 1).padStart(2, '0')} : « ${s.nom} » ----`, ...SCENES[s.type].dessin.toString().replace(/^dessin/, 'function ' + s.type).split('\n').flatMap(l => l.length < 62 ? [l] : l.split(/(?<=[;{}]) (?=\S)/).map((q, k) => (k ? '    ' : '') + q))]);          // le vrai code, une instruction par ligne : le panneau est plein
   const vite1 = DUR / (CONS - .35); POSE = e => e.a / vite1 + .12 + .18 * h1(e.k); PAR = Object.fromEntries(TACHES.map(([n]) => [n, PLAN.E.filter(e => e.t == n).sort((a, b) => POSE(a) - POSE(b))]));
   const U = [...new Set(PLAN.S.flatMap(s => s.temps.map(p => p.image)).filter(Boolean).map(r => r.split(':')[0]))].filter(n => !DERIVEES.includes(n)); LIB = ['hero:40', 'macro1:10', 'macro2:10', 'eclate:60', 'fil:25', 'couleurs:1', ...U, 'couleurs:3', 'hero:6', 'eclate:12', 'fil:50', 'couleurs:5', 'macro2:29', 'couleurs:2', 'hero:79', 'couleurs:4', 'couleurs:0'].filter(r => SUITES[r.split(':')[0]] || VUES[r.split(':')[0]]); const M = PLAN.S.map((_, i) => '#' + i); LIB = LIB.length > 7 ? LIB.slice(0, 16) : Array.from({ length: 16 }, (_, i) => [...M, ...LIB][i % (M.length + LIB.length)]);
 }
@@ -68,6 +68,7 @@ function panneauScene(f, t, cons) {
   if (FILM.signature) T(FILM.signature, X0 + 10, Y0 + SH + 30, 13.5, ACCENT_CLAIR, { w: 700 }); T(`image ${String(Math.round(f * 30)).padStart(4, '0')} / ${Math.round(DUR * 30)}`, X0 + SW - 6, Y0 + SH + 30, 12, '#8D8371', { f: 'Mono', a: 'right' });
 }
 function ecran(t) {
-  const cons = t < CONS, f = cons ? Math.min(DUR - .05, t / (CONS - .35) * DUR) : Math.min(DUR - 1e-3, t - CONS); REG = { x: 540, y: 960, s: 1, o: 1 }; ctx.save(); film(f); ctx.restore(); const g = REG; ctx.filter = 'none'; ctx.globalAlpha = 1; REG = g; studio(f, t, cons); panneauScene(f, t, cons);
+  const cons = t < CONS, f = cons ? Math.min(DUR - .05, t / (CONS - .35) * DUR) : Math.min(DUR - 1e-3, t - CONS); REG = { x: 540, y: 960, s: 1, o: 1 }; ctx.save(); film(f); ctx.restore(); const g = REG; ctx.filter = 'none'; ctx.globalAlpha = 1; REG = g; MOT = FILM.langue == 'en' ? enAnglais : null; studio(f, t, cons); MOT = null; panneauScene(f, t, cons); MOT = FILM.langue == 'en' ? enAnglais : null;
   if (cons) for (const [n, c] of TACHES) curseur(n, c, t); else { fleche('rythme', COUL.rythme, xt(f) + 4, TY + 296); const v = f * .8, j = Math.floor(v), q = [[330, 330], [460, 520], [380, 650], [500, 420]], u = lent((v - j) * 1.5); fleche('contrôle', COUL['contrôle'], lerp(q[j % 4][0], q[(j + 1) % 4][0], u), lerp(q[j % 4][1], q[(j + 1) % 4][1], u)) }
+  MOT = null;
 }

@@ -1,3 +1,16 @@
+# If the person writes in English
+
+This studio ("The Video Studio", in French "L'usine à vidéos") works in two languages. If the person writes to you in English, or asks for "the studio" / "install the studio" / "make me a video", answer in English and do the work in English:
+
+- Put `"langue": "en"` in `usine/tmp/video.json` (it is also deduced from the topic or the scene text if you forget). The voice, the words on screen, the call to action and the signature ("Made with Kibernai") then come out in American English. Everything else below works the same, for both languages.
+- Write natural spoken American English: "you", short lines, about 2.7 words per second. `outil mode_emploi en.json` (a file containing `{"langue": "en"}`; in the connector, the `langue` argument of `mode_emploi`) gives the English writing guide; the field names (`dit`, `ecrit`, `temps`, `sur`, `type`...) stay as they are, only what people hear and read is English.
+- The closing `appel` uses `"verbe": "Comment"` (or `"Message"`) and ONE English word of the topic in capitals (`"mot": "PLAN"`), never YES, INFO or LINK.
+- "Install the studio" means section 1 below. On Windows, `INSTALL.cmd` does the same with English messages and fetches the English voice model (about 230 MB) instead of the French one; the French model is never downloaded for an English video. The voices are "Nora" (female) and "Jack" (male); with no `voix`, the first English voice is used.
+- The page (`usine/`) shows in English when the browser is in English, with a small FR / EN switch at the top. The paid product is called "Studio +" in English.
+- Same rules as always: no invented number, review or customer, no promise of income, publish nothing.
+
+---
+
 # L'usine à vidéos
 
 La personne vous demande une vidéo en une phrase. Vous faites tout : installer, écrire, monter, vérifier, exporter. Ne lui demandez ni réglage, ni commande à taper. S'il manque un détail, choisissez, et dites-le à la fin.
@@ -20,7 +33,7 @@ Une étape échoue : relancez, elle reprend où elle en était.
 3. `PY -X utf8 atelier.py outil tout usine/tmp/video.json` (délai 5 minutes) : la page s'ouvre et la vidéo se monte sous les yeux de la personne. La commande rend les défauts.
 4. `PY -X utf8 atelier.py outil regarder` : rend le chemin d'une image. Ouvrez-la et regardez chaque scène : texte coupé, mot mal écrit, image hors sujet.
 5. Corrigez avec `outil scene correction.json`, qui contient `{"numero": 3, "scene": {...}}`, puis `outil terminer`, et regardez de nouveau.
-6. `PY -X utf8 atelier.py outil exporter` : rend le chemin du MP4.
+6. `PY -X utf8 atelier.py outil exporter` : rend le chemin du MP4. Pour montrer aussi comment la vidéo se monte : `PY -X utf8 atelier.py film <nom>` écrit `films/<nom>/sortie/ecran-a-filmer.mp4`, l'écran de l'atelier qui se construit puis joue la vidéo (plein écran, filmé au téléphone).
 7. Répondez en deux ou trois phrases : le fichier, la légende, et qu'on peut tout modifier dans la page ouverte.
 
 Une retouche plus tard : `outil mes_videos`, `outil ouvrir_video f.json` avec `{"nom": "..."}`, puis les étapes 4 à 6. Une série : recommencez l'étape 2 pour chaque vidéo.

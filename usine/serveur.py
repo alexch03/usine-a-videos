@@ -5,7 +5,7 @@ from pathlib import Path
 import numpy as np, soundfile as sf
 from scipy.signal import resample_poly
 ICI = Path(__file__).resolve().parent; R = ICI.parent; sys.path[:0] = [str(R), str(R / "moteur")]
-import atelier, licence, son, voix as calage  # noqa: E402
+import atelier, licence, son, voix as calage, langue as LANG, ecrire_en as EN_  # noqa: E402
 PORT = int(os.environ.get("USINE_PORT", 4870)); REGLAGES = Path(os.environ.get("USINE_REGLAGES", ICI / "reglages.json"))      # ne quitte jamais cet ordinateur (hors du dépôt)
 FILMS = atelier.FILMS; OBJETS = {"telephone": (R / "objets/telephone/images", "un téléphone qui affiche un reel, puis s'ouvre en étages : texte, voix, montage, publication, réponse. Vue en plus : \"mur\" = dix téléphones, dix chaînes"), "cafetiere": (R / "films/cafetiere/images", "une cafetière italienne en métal, qui se démonte pièce par pièce")}; ACCENTS = {"telephone": ("#FFC629", "#36E39A", "#7FE3FF")}      # lisibles sur l'objet
 
@@ -20,22 +20,31 @@ TYPES = {".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=u
 
 class Voix:
     """Un seul programme de voix, gardé chaud. Les phrases arrivent par petits paquets."""
-    def __init__(self): self.p, self.v, self.pret, self.erreur, self.noms = None, threading.Lock(), threading.Event(), "", []; threading.Thread(target=self.chauffe, daemon=True).start()
+    def __init__(self, langue="fr"):
+        self.langue, self.p, self.v, self.pret, self.erreur, self.noms, self.depart = langue, None, threading.Lock(), threading.Event(), "", [], threading.Lock(); self.lance = False
+        if langue == "fr": self.demarre()          # le français part tout de suite ; l'anglais attend qu'une vidéo anglaise le demande : jamais deux modèles gardés sans besoin
+    def demarre(self):
+        with self.depart:
+            if not self.lance: self.lance = True; threading.Thread(target=self.chauffe, daemon=True).start()
     def chauffe(self):
-        v = reglages()["voix"]; (ICI / "tmp").mkdir(exist_ok=True); q = Path(v)          # « processeur », ou le dossier d'une voix Qwen3 si vous avez une carte graphique
-        c = [os.environ.get("USINE_PYTHON_VOIX", sys.executable), "-X", "utf8", str(ICI / "voix_pocket.py")] if v == "processeur" else [str(q / ".venv/Scripts/python.exe"), "-X", "utf8", str(ICI / "voix_qwen.py"), str(q), str(ICI / "tmp")]
+        v = reglages()["voix"] if self.langue == "fr" else "processeur"; (ICI / "tmp").mkdir(exist_ok=True); q = Path(v)          # « processeur », ou le dossier d'une voix Qwen3 si vous avez une carte graphique (français seulement)
+        c = [os.environ.get("USINE_PYTHON_VOIX", sys.executable), "-X", "utf8", str(ICI / "voix_pocket.py"), *([] if self.langue == "fr" else [self.langue])] if v == "processeur" else [str(q / ".venv/Scripts/python.exe"), "-X", "utf8", str(ICI / "voix_qwen.py"), str(q), str(ICI / "tmp")]
         self.p = subprocess.Popen(c, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True, encoding="utf-8")
         l = self.p.stdout.readline(); self.erreur = "" if l else "la voix ne démarre pas (python -m pip install -r requirements-voix.txt)"; self.pret.set()
         try: self.noms = json.loads(l)["pret"]
         except (ValueError, KeyError, TypeError): self.noms = ["conteur", "elle"]
+    def attendues(self):
+        """Les voix de cette langue, lues dans voix.json : on peut les montrer avant même que le modèle soit chargé."""
+        return ["conteur", "elle"] + [v["id"] for v in json.loads((ICI / "voix.json").read_text(encoding="utf-8")) if v["moteur"] == "pocket" and v.get("langue", "fr") == self.langue]
     def liste(self):
         """Les voix que cet ordinateur sait dire, la plus vive d'abord."""
-        F = {v["id"]: v for v in json.loads((ICI / "voix.json").read_text(encoding="utf-8"))}; rang = ["ines", "tom", "jade", "theo", "manon", "enzo", "camille", "victor", "louise", "antoine", "elle", "conteur"]
-        return [dict(id=n, nom=F.get(n, {}).get("nom", n), sexe=F.get(n, {}).get("sexe", ""), caractere=F.get(n, {}).get("caractere", "")) for n in sorted(self.noms, key=lambda n: rang.index(n) if n in rang else 99)]
+        F = {v["id"]: v for v in json.loads((ICI / "voix.json").read_text(encoding="utf-8"))}; rang = ["ines", "tom", "jade", "theo", "manon", "enzo", "camille", "victor", "louise", "antoine", "elle", "conteur"] if self.langue == "fr" else ["nora", "jack"]
+        noms = self.noms if self.langue == "fr" else [n for n in self.attendues() if n not in ("conteur", "elle")]          # en anglais : seulement les voix anglaises ; les deux de base ne servent que par défaut
+        return [dict(id=n, nom=F.get(n, {}).get("nom", n), sexe=F.get(n, {}).get("sexe", ""), caractere=F.get(n, {}).get("caractere", "")) for n in sorted(noms, key=lambda n: rang.index(n) if n in rang else 99)]
     def choix(self, n):
-        self.pret.wait(180); L = [v["id"] for v in self.liste()]; return n if n in L else L[0] if L else "conteur"
+        self.demarre(); self.pret.wait(180); L = [v["id"] for v in self.liste()]; return n if n in L else L[0] if L else "conteur"
     def dire(self, textes, fichiers, voix):
-        self.pret.wait(180)
+        self.demarre(); self.pret.wait(180)
         if self.erreur: raise RuntimeError(self.erreur)
         with self.v:
             self.p.stdin.write(json.dumps(dict(textes=textes, fichiers=[str(f) for f in fichiers], voix=voix)) + "\n"); self.p.stdin.flush(); r = json.loads(self.p.stdout.readline() or '{"ok":false,"erreur":"la voix s\'est arrêtée"}')
@@ -50,15 +59,18 @@ class Oreille:
             if not self.m:
                 from faster_whisper import WhisperModel
                 self.m = WhisperModel("base", device="cpu", compute_type="int8", cpu_threads=max(4, (os.cpu_count() or 8) // 2)); list(self.m.transcribe(np.zeros(16000, np.float32), language="fr")[0])
-    def cale(self, fichier, ecrits):
+    def cale(self, fichier, ecrits, langue="fr"):
         y, sr = sf.read(fichier); y = y if y.ndim == 1 else y.mean(1); e = np.convolve(np.abs(y), np.ones(480) / 480, "same"); k = np.where(e > e.max() * .03)[0]; y = y[max(0, k[0] - int(.04 * sr)):k[-1] + int(.12 * sr)]; y = resample_poly(y, 48000, sr) if sr != 48000 else y; y = y / max(.01, np.sqrt(np.mean(y[np.abs(y) > .02] ** 2))) * .12; sf.write(fichier, y, 48000)
         self.charge()
-        with self.v: S = list(self.m.transcribe(resample_poly(y, 1, 3).astype(np.float32), language="fr", word_timestamps=True, beam_size=1, condition_on_previous_text=False)[0])
+        with self.v: S = list(self.m.transcribe(resample_poly(y, 1, 3).astype(np.float32), language=langue, word_timestamps=True, beam_size=1, condition_on_previous_text=False)[0])
         W, juste = calage.rapprocher(ecrits, [[w.word, w.start, w.end] for s in S for w in s.words or []], len(y) / 48000); p = int(.03 * 48000); env = [float(np.sqrt(np.mean(y[i:i + p] ** 2))) for i in range(0, len(y), p)]
         return dict(duree=round(len(y) / 48000, 3), mots=W, env=[round(min(1, v / .22), 3) for v in env], juste=juste)
 
 
-VOIX, OREILLE = Voix(), Oreille()
+VOIX, OREILLE, VOIX_EN = Voix(), Oreille(), Voix("en")
+
+
+def voix_de(langue): return VOIX_EN if langue == "en" else VOIX
 
 
 def pense(systeme, demande, **o):
@@ -112,8 +124,8 @@ class Decoupe:
         self.p += n; return " ".join(reste[:n])
 
 
-def nom_de(sujet):
-    s = "".join(c for c in unicodedata.normalize("NFD", sujet.lower()) if not unicodedata.combining(c)); vides = set("le la les un une des de du d l en et a au aux dans sur pour par avec comment pourquoi votre vos mon ma mes son sa ses ce cette est qui que quoi".split())
+def nom_de(sujet, langue="fr"):
+    s = "".join(c for c in unicodedata.normalize("NFD", sujet.lower()) if not unicodedata.combining(c)); vides = set("le la les un une des de du d l en et a au aux dans sur pour par avec comment pourquoi votre vos mon ma mes son sa ses ce cette est qui que quoi".split() + (["the", "an", "and", "of", "to", "in", "on", "for", "with", "your", "my", "how", "why", "is", "are", "this", "that", "what", "you", "it", "at", "by"] if langue == "en" else []))
     n = "-".join([m for m in re.findall(r"[a-z0-9]+", s) if m not in vides][:3]) or "film"; k = 1; b = n
     while (FILMS / n).exists(): k += 1; n = f"{b}-{k}"
     return n
@@ -181,15 +193,15 @@ def dossier(nom, sujet, photos):
 
 
 
-def tete_de(D, nom, objet="", accent="", titre="", marque="", couvertures=None, heros="", objets3d=None):
+def tete_de(D, nom, objet="", accent="", titre="", marque="", couvertures=None, heros="", objets3d=None, langue="fr"):
     if objet: [shutil.copytree(p, D / "images" / p.name, copy_function=lien, dirs_exist_ok=True) for p in OBJETS[objet][0].iterdir() if p.is_dir() and p.name not in ("lampe", "enceinte")]
     c = accent.upper() if re.fullmatch(r"#[0-9A-Fa-f]{6}", accent or "") else "#FFC629"; T = [str(x).strip()[:34] for x in couvertures or [] if str(x).strip()][:10]
-    return dict(marque=marque or "usine", initiale=(marque or "K")[0].upper(), titre=titre or nom, langue="fr", objet=objet, couleurs={"accent": c}, **({"couvertures": T + TITRES[len(T):] if len(T) < 10 else T} if objet == "telephone" else {}), **({"heros": heros} if heros in EN3D or heros in (objets3d or {}) else {}), **({"objets3d": objets3d} if objets3d else {}))
+    return dict(marque=marque or "usine", initiale=(marque or "K")[0].upper(), titre=titre or nom, langue=langue, objet=objet, couleurs={"accent": c}, **({"couvertures": T + (EN_.TITRES if langue == "en" else TITRES)[len(T):] if len(T) < 10 else T} if objet == "telephone" else {}), **({"heros": heros} if heros in EN3D or heros in (objets3d or {}) else {}), **({"objets3d": objets3d} if objets3d else {}))
 
 
 class Parleur:
     """Les phrases d'un film, dites et écoutées au fur et à mesure, par petits paquets."""
-    def __init__(self, D, voix, dit): self.D, self.voix, self.dit, self.Q, self.dits = D, voix, dit, queue.Queue(), {}; threading.Thread(target=self.boucle, daemon=True).start()
+    def __init__(self, D, voix, dit, langue="fr"): self.D, self.voix, self.dit, self.Q, self.dits, self.langue = D, voix, dit, queue.Queue(), {}, langue; threading.Thread(target=self.boucle, daemon=True).start()
     def ajoute(self, i, x):
         if self.dits.get(i) != x: self.dits[i] = x; self.Q.put((i, x))
     def attend(self, delai=240):
@@ -204,22 +216,29 @@ class Parleur:
             if lot[0] is None: return
             lot2 = list({i: (i, x) for i, x in [x for x in lot if x]}.values())
             try:
-                self.dit(e="agent", a="voix", m=lot2[0][1][:60]); F = [self.D / f"voix/{i}.wav" for i, _ in lot2]; VOIX.dire([x for _, x in lot2], F, self.voix)
-                for (i, x), f in zip(lot2, F): r = OREILLE.cale(f, atelier.mots(x)); (self.D / f"voix/{i}.json").write_text(json.dumps(dict(dit=x, **r), ensure_ascii=False), encoding="utf-8"); self.dit(e="voix", i=i, **r)
+                self.dit(e="agent", a="voix", m=lot2[0][1][:60]); F = [self.D / f"voix/{i}.wav" for i, _ in lot2]; voix_de(self.langue).dire([x for _, x in lot2], F, self.voix)
+                for (i, x), f in zip(lot2, F): r = OREILLE.cale(f, atelier.mots(x), self.langue); (self.D / f"voix/{i}.json").write_text(json.dumps(dict(dit=x, **r), ensure_ascii=False), encoding="utf-8"); self.dit(e="voix", i=i, **r)
             except Exception as x: self.dit(e="souci", m=f"voix : {x}")
             for _ in lot: self.Q.task_done()
 
 
+def choisit_langue(d, *textes):
+    """La langue de la vidéo : celle qu'on demande ; sinon celle du texte ; sinon celle de la page ; sinon le français."""
+    if str(d.get("langue") or "").strip(): return LANG.normalise(d["langue"])
+    return LANG.detecte(" ".join(str(x) for x in textes if x)) or LANG.normalise(d.get("langue_page") or "fr")
+
+
 def creer(d, dit):
-    licence.controle_voix(d.get("voix")); sujet = d["sujet"].strip()[:2500]; nom = nom_de(sujet); sien = len(phrases(sujet)) >= 4 and len(sujet) > 110; D = dossier(nom, sujet, d.get("photos")); voix = VOIX.choix(d.get("voix")); t0 = time.time(); dit(e="projet", nom=nom)
-    base = f"Sujet : {sujet}\nCe qu'on sait : {d.get('faits') or 'rien de plus'}\nCe qu'on offre à qui répond : {d.get('offre') or '(rien : proposez seulement de répondre)'}"
+    licence.controle_voix(d.get("voix")); sujet = d["sujet"].strip()[:2500]; lg = choisit_langue(d, sujet); nom = nom_de(sujet, lg); sien = len(phrases(sujet)) >= 4 and len(sujet) > 110; D = dossier(nom, sujet, d.get("photos")); voix = voix_de(lg).choix(d.get("voix")); t0 = time.time(); dit(e="projet", nom=nom, langue=lg)
+    base = f"Sujet : {sujet}\nCe qu'on sait : {d.get('faits') or 'rien de plus'}\nCe qu'on offre à qui répond : {d.get('offre') or '(rien : proposez seulement de répondre)'}" if lg == "fr" else f"Topic: {sujet}\nWhat we know: {d.get('faits') or EN_.SANS_FAIT}\nWhat we offer to those who reply: {d.get('offre') or EN_.SANS_OFFRE}"
+    scen = EN_.SCENARISTE if lg == "en" else (ICI / "scenariste.md").read_text(encoding="utf-8")
     t = "\n".join(phrases(sujet)) if sien else ""; u = ""
     P0 = photos(D); rec = d.get("recette") or "auto"; rec = None if sien or P0 or rec == "libre" or (d.get("objet") or "auto") not in ("auto", "3d", *EN3D) else RECETTES.get(rec) or RECETTES[choisit_recette(base)]
-    if rec: dit(e="agent", a="scènes", m=f"recette : {rec['nom'].lower()}"); base += texte_recette(rec)
+    if rec: dit(e="agent", a="scènes", m=f"recette : {rec['nom'].lower()}"); base += texte_recette(rec) + ("\n" + EN_.RECETTE if lg == "en" else "")
     dit(e="agent", a="texte", m="découpe votre texte" if sien else "cherche l'accroche")
-    for x in () if sien else pense((ICI / "scenariste.md").read_text(encoding="utf-8"), base, t=.8): t += x; dit(e="texte", d=x)
+    for x in () if sien else pense(scen, base + (EN_.NOTE_TEXTE if lg == "en" else ""), t=.8): t += x; dit(e="texte", d=x)
     if not sien: dit(e="agent", a="contrôle", m="relit le texte")
-    for x in () if sien else pense((ICI / "scenariste.md").read_text(encoding="utf-8"), base + "\n\n# Ton brouillon\n" + t + "\n\n# Ta tâche\nRelis-le comme un inconnu qui fait défiler. Corrige chaque faute de français, chaque chiffre ou durée inventés, chaque phrase molle ou bancale. Garde ce qui claque. La première ligne doit donner envie ou piquer. Rends seulement les lignes finales.", t=.4): u += x
+    for x in () if sien else pense(scen, base + ("\n\n# Ton brouillon\n" + t + "\n\n# Ta tâche\nRelis-le comme un inconnu qui fait défiler. Corrige chaque faute de français, chaque chiffre ou durée inventés, chaque phrase molle ou bancale. Garde ce qui claque. La première ligne doit donner envie ou piquer. Rends seulement les lignes finales." if lg == "fr" else "\n\n# Your draft\n" + t + "\n\n# Your task\n" + EN_.RELIRE), t=.4): u += x
     t = u if len(u.splitlines()) > 5 else t
     L = [re.sub(r"^\s*(?:[-*•]|\d+[.)])\s*", "", x).strip(" \"«»") for x in t.splitlines()]; L = [x for x in L if len(x.split()) > 1][:14 if sien else 11]
     if rec and len(L) != len(rec["etapes"]): rec = None                       # l'IA n'a pas suivi la recette : on garde son texte, et l'ordre libre
@@ -232,7 +251,7 @@ Marque : {d.get('marque') or 'usine'}
 Couleur d'accent : {d.get('couleur') or 'à toi de choisir, vive, en rapport avec le sujet ; avec le téléphone, une de celles-ci : ' + ', '.join(ACCENTS['telephone'])}
 {"Images disponibles : « produit », la photo de l'objet du client (vues hero, macro1, macro2, eclate, fil, couleurs)" + (" ; en plein cadre, scène `photo` : " + ", ".join(autres) if autres else "") + ". Le film montre CET objet dans cinq ou six scènes." if P else "Images disponibles : aucune photo."}
 {"Objets 3D disponibles (un seul par film ; n'en prends un que s'il montre vraiment le sujet) :" + chr(10) + chr(10).join(f'- "{k}" : {v[1]}' for k, v in O.items()) + chr(10) + 'Si tu en prends un, ajoute "objet": "son nom" juste après "titre", et sers-t’en dans cinq ou six scènes « avec un objet ». Sinon, écris "objet": "" et n’utilise que des scènes sans objet.' if O else '' if P else DEMANDE3 if relief else 'Pas d’objet : seulement des scènes sans objet.'}
-{COUVERTURES if 'telephone' in O else ''}
+{(EN_.COUVERTURES if lg == 'en' else COUVERTURES) if 'telephone' in O else ''}
 
 Trois scènes de plus, sans objet :
 - `saisie` : une ligne à remplir où le sujet s'écrit seul. "ecrit", "champ" (le sujet tapé, 28 signes au plus), "bouton". Un seul temps.
@@ -249,10 +268,10 @@ LE TEXTE EST DÉJÀ ÉCRIT. Tu le découpes en {len(L) if rec else '9 à 12'} sc
 {chr(10).join(L)}
 
 Rends le JSON sur une seule ligne par scène.{'' if rec else ' Au moins cinq types différents.'} Une scène longue a deux ou trois temps."""
-    demande += "\nAucun autre type que ceux de la liste. Relis l'orthographe de chaque « ecrit ». Aucun chiffre inventé à l'écran." if rec else f"\nTypes permis, et aucun autre : texte, contraste, liste, comparaison, messages, citation, dossiers, saisie, script, onde, appel, et avec un objet : gros_plan, carte, planche, ambiance, mouvement, controle, suite, couleurs{', photo' if autres else ''}. Chaque scène a « temps » (sauf saisie, script, onde, carte, planche, mouvement, qui ont « ecrit »). Relis l'orthographe de chaque « ecrit ». Aucun chiffre inventé à l'écran."
-    dit(e="agent", a="scènes", m="découpe le film"); consigne = (R / "moteur/consigne.md").read_text(encoding="utf-8"); t, n, tete = "", 0, None
+    demande += ("\n\n" + EN_.NOTE_SCENES if lg == "en" else "") + ("\nAucun autre type que ceux de la liste. Relis l'orthographe de chaque « ecrit ». Aucun chiffre inventé à l'écran." if rec else f"\nTypes permis, et aucun autre : texte, contraste, liste, comparaison, messages, citation, dossiers, saisie, script, onde, appel, et avec un objet : gros_plan, carte, planche, ambiance, mouvement, controle, suite, couleurs{', photo' if autres else ''}. Chaque scène a « temps » (sauf saisie, script, onde, carte, planche, mouvement, qui ont « ecrit »). Relis l'orthographe de chaque « ecrit ». Aucun chiffre inventé à l'écran.")
+    dit(e="agent", a="scènes", m="découpe le film"); consigne = (EN_.CONSIGNE if lg == "en" else "") + (R / "moteur/consigne.md").read_text(encoding="utf-8"); t, n, tete = "", 0, None
 
-    V, coupe = Parleur(D, voix, dit), Decoupe(L)
+    V, coupe = Parleur(D, voix, dit, lg), Decoupe(L)
 
     def entete(t):
         i = t.find('"scenes"'); o = re.search(r'"objet"\s*:\s*"([^"]*)"', t[:i]); c = re.search(r'"accent"\s*:\s*"(#[0-9A-Fa-f]{6})"', t[:i]); ti = re.search(r'"titre"\s*:\s*"([^"]*)"', t[:i]); o = o.group(1) if o and o.group(1) in O else ""; h = re.search(r'"heros"\s*:\s*"(\w+)"', t[:i]); z = t.find('"objets3d"'); x3 = None
@@ -262,7 +281,7 @@ Rends le JSON sur une seule ligne par scène.{'' if rec else ' Au moins cinq typ
         k = re.search(r'"couvertures"\s*:\s*(\[[^\]]*\])', t[:i]); c = c.group(1).upper() if c else ""; c = d.get("couleur") or (c if c in ACCENTS.get(o, (c,)) else ACCENTS[o][0])
         try: k = json.loads(k.group(1)) if k else None
         except ValueError: k = None
-        return tete_de(D, nom, o, c, ti.group(1) if ti else "", d.get("marque"), k, ((h.group(1) if h and (h.group(1) in EN3D or h.group(1) in (x3 or {})) else "telephone") if relief else ""), x3 if relief else None)
+        return tete_de(D, nom, o, c, ti.group(1) if ti else "", d.get("marque"), k, ((h.group(1) if h and (h.group(1) in EN3D or h.group(1) in (x3 or {})) else "telephone") if relief else ""), x3 if relief else None, lg)
     for x in pense(consigne, demande, t=.6):
         t += x; dit(e="code", d=x)
         if tete is None and '"scenes"' in t: tete = entete(t); dit(e="film", F=tete, suites=suites(D), photos=P)
@@ -289,7 +308,7 @@ COUVERTURES = """Le téléphone affiche les vidéos de la personne. Ajoute juste
 
 # ── le direct : ce que Claude fait par le connecteur (usine/mcp.py) arrive dans la page ouverte, au moment où il le fait
 class Direct:
-    def __init__(self): self.pages, self.v, self.R, self.k, self.film, self.cible = [], threading.Lock(), {}, 0, None, None
+    def __init__(self): self.pages, self.v, self.R, self.k, self.film, self.cible, self.langue = [], threading.Lock(), {}, 0, None, None, "fr"
     def dit(self, **x):
         with self.v:
             if self.cible not in self.pages: self.cible = self.pages[-1] if self.pages else None      # une vidéo reste dans la page où elle a commencé, même si une autre s'ouvre
@@ -317,14 +336,14 @@ DIRECT, PORT_REEL, MELANGE = Direct(), PORT, threading.Lock()
 def pilote(d):
     q = d.get("quoi"); X = DIRECT
     if q == "guide":
-        O = "\n".join(f'- "{k}" : {v[1]}' for k, v in objets().items())
-        return dict(texte=(ICI / "scenariste.md").read_text(encoding="utf-8") + "\n\n# Les scènes\n" + (R / "moteur/consigne.md").read_text(encoding="utf-8").split("# Le format", 1)[1] + "\n\n# Les recettes : choisissez-en une, suivez son ordre de scènes, une ligne de texte par scène\n" + "\n".join(f"## {x['nom']} ({x['ligne'].lower()} ; pour : {x['but']})\nHéros conseillés : {x['objets']}. D'où elle vient : {x['preuve']}\n" + "\n".join(f"{i}. `{t}` : {q}" for i, (t, q) in enumerate(x["etapes"], 1)) for x in RECETTES.values()) + "\nLa preuve est pour vous : ne la citez pas dans la vidéo, et ne promettez jamais des vues.\n\n# Les voix de cet ordinateur (champ « voix » de nouvelle_video)\n" + ", ".join(f"{v['id']} ({v['caractere']})" for v in VOIX.liste()) + f"\n\n# Trois scènes de plus, sans objet\n- `saisie` : ecrit, champ (28 signes au plus), bouton.   - `script` : ecrit, lignes (3 ou 4).   - `onde` : ecrit.\n\n# Décor\n\"fond\" : nuit, papier, accent ou blanc. Alternez.\n\n# Objets 3D fournis\n{O}\n{COUVERTURES}")
+        O = "\n".join(f'- "{k}" : {v[1]}' for k, v in objets().items()); lg = LANG.normalise(d.get("langue"))
+        return dict(texte=(EN_.CONSIGNE + EN_.SCENARISTE if lg == "en" else (ICI / "scenariste.md").read_text(encoding="utf-8")) + "\n\n# Les scènes\n" + (R / "moteur/consigne.md").read_text(encoding="utf-8").split("# Le format", 1)[1] + "\n\n# Les recettes : choisissez-en une, suivez son ordre de scènes, une ligne de texte par scène\n" + "\n".join(f"## {x['nom']} ({x['ligne'].lower()} ; pour : {x['but']})\nHéros conseillés : {x['objets']}. D'où elle vient : {x['preuve']}\n" + "\n".join(f"{i}. `{t}` : {q}" for i, (t, q) in enumerate(x["etapes"], 1)) for x in RECETTES.values()) + "\nLa preuve est pour vous : ne la citez pas dans la vidéo, et ne promettez jamais des vues.\n\n# Les voix de cet ordinateur (champ « voix » de nouvelle_video)\n" + ", ".join(f"{v['id']} ({v['caractere']})" for v in voix_de(lg).liste()) + f"\n\n# Trois scènes de plus, sans objet\n- `saisie` : ecrit, champ (28 signes au plus), bouton.   - `script` : ecrit, lignes (3 ou 4).   - `onde` : ecrit.\n\n# Décor\n\"fond\" : nuit, papier, accent ou blanc. Alternez.\n\n# Objets 3D fournis\n{O}\n{COUVERTURES}")
     if q == "liste": return dict(films=[p.parent.name for p in sorted(FILMS.glob("*/film.json"), key=lambda p: -p.stat().st_mtime) if (p.parent / "voix").is_dir()][:20])
     if q == "nouveau":
-        X.page(); nom = nom_de(d["sujet"]); D = dossier(nom, d["sujet"], [dict(nom=f"photo{i}" if i else "produit", chemin=c) for i, c in enumerate(d.get("photos") or [])]); o = d.get("objet") or ""; o = o if o in objets() and not photos(D) else ""; licence.controle_voix(d.get("voix")); voix = VOIX.choix(d.get("voix"))
-        F = tete_de(D, nom, o, d.get("couleur") or "", d.get("titre") or "", d.get("marque") or "", d.get("couvertures"), d.get("heros") or ("" if o or photos(D) else "camera"), d.get("objets3d")); X.film = dict(nom=nom, D=D, V=Parleur(D, voix, X.dit), n=0); X.dit(e="projet", nom=nom, sujet=d["sujet"], voix=voix); X.dit(e="film", F=F, suites=suites(D), photos=photos(D)); X.dit(e="agent", a="scènes", m="Claude découpe le film")
-        return dict(nom=nom, page=f"http://localhost:{PORT_REEL}", vues=sorted(suites(D)) or (["hero", "macro1", "macro2", "eclate", "fil", "couleurs"] if photos(D) else []), photos=sorted(photos(D)))
-    if q == "ouvrir": X.page(); D = FILMS / re.sub(r"[^a-z0-9-]", "", d["nom"]); F = X.demande(e="ouvre", nom=D.name); X.film = dict(nom=D.name, D=D, V=Parleur(D, json.loads((D / "film.json").read_text(encoding="utf-8")).get("voix") or "conteur", X.dit), n=len(F["scenes"])); return dict(nom=D.name, scenes=F["scenes"])
+        X.page(); lg = choisit_langue(d, d["sujet"], d.get("titre")); X.langue = lg; nom = nom_de(d["sujet"], lg); D = dossier(nom, d["sujet"], [dict(nom=f"photo{i}" if i else "produit", chemin=c) for i, c in enumerate(d.get("photos") or [])]); o = d.get("objet") or ""; o = o if o in objets() and not photos(D) else ""; licence.controle_voix(d.get("voix")); voix = voix_de(lg).choix(d.get("voix"))
+        F = tete_de(D, nom, o, d.get("couleur") or "", d.get("titre") or "", d.get("marque") or "", d.get("couvertures"), d.get("heros") or ("" if o or photos(D) else "camera"), d.get("objets3d"), lg); X.film = dict(nom=nom, D=D, V=Parleur(D, voix, X.dit, lg), n=0, langue=lg); X.dit(e="projet", nom=nom, sujet=d["sujet"], voix=voix, langue=lg); X.dit(e="film", F=F, suites=suites(D), photos=photos(D)); X.dit(e="agent", a="scènes", m="Claude découpe le film")
+        return dict(nom=nom, langue=lg, voix=voix, page=f"http://localhost:{PORT_REEL}", vues=sorted(suites(D)) or (["hero", "macro1", "macro2", "eclate", "fil", "couleurs"] if photos(D) else []), photos=sorted(photos(D)))
+    if q == "ouvrir": X.page(); D = FILMS / re.sub(r"[^a-z0-9-]", "", d["nom"]); F = X.demande(e="ouvre", nom=D.name); J = json.loads((D / "film.json").read_text(encoding="utf-8")); lg = LANG.normalise(J.get("langue")); X.langue = lg; X.film = dict(nom=D.name, D=D, V=Parleur(D, J.get("voix") or "conteur", X.dit, lg), n=len(F["scenes"]), langue=lg); return dict(nom=D.name, scenes=F["scenes"])
     if not X.film: raise RuntimeError("Commencez par une nouvelle vidéo, ou ouvrez-en une.")
     f = X.film
     if q == "scene":
@@ -335,9 +354,9 @@ def pilote(d):
         f["n"] = max(f["n"], i + 1); r = X.demande(20, e="scene", i=i, s=s); f["V"].ajoute(i, s["dit"]); return dict(numero=i + 1, a_corriger=r)
     if q == "terminer": X.dit(e="compte", n=f["n"]); f["V"].attend(); return X.demande(90, e="fin")
     if q == "regarder": return dict(image=X.demande(40, e="voir"))
-    if q == "textes": (f["D"] / "sortie").mkdir(exist_ok=True); (f["D"] / "sortie/legende.txt").write_text(d.get("legende", "") + "\n\n--- Message à ceux qui commentent\n" + d.get("reponse", ""), encoding="utf-8"); X.dit(e="textes", legende=d.get("legende", ""), reponse=d.get("reponse", "")); return dict(ok=True)
+    if q == "textes": (f["D"] / "sortie").mkdir(exist_ok=True); (f["D"] / "sortie/legende.txt").write_text(d.get("legende", "") + ("\n\n--- Message à ceux qui commentent\n" if f.get("langue", "fr") == "fr" else "\n\n--- Message to people who comment\n") + d.get("reponse", ""), encoding="utf-8"); X.dit(e="textes", legende=d.get("legende", ""), reponse=d.get("reponse", "")); return dict(ok=True)
     if q == "exporter":
-        f["V"].attend(); time.sleep(1); exporter(dict(nom=f["nom"]), lambda **x: X.dit(**(x | dict(e="exporte")))); return dict(fichier=str(f["D"] / "sortie/video-verticale.mp4"))
+        f["V"].attend(); time.sleep(1); forme = "atelier" if d.get("forme") == "atelier" else ""; exporter(dict(nom=f["nom"], forme=forme), lambda **x: X.dit(**(x | dict(e="exporte")))); return dict(fichier=str(f["D"] / ("sortie/ecran-a-filmer.mp4" if forme else "sortie/video-verticale.mp4")))
     raise RuntimeError("Demande inconnue.")
 
 
@@ -354,12 +373,12 @@ def monter(d):
 
 
 def exporter(d, dit):
-    nom = re.fullmatch(r"[a-z0-9-]+", d["nom"]).group(0); D = FILMS / nom; dit(e="export", m="Je dessine chaque image", p=.03); t0 = time.time(); p = subprocess.Popen([sys.executable, "-X", "utf8", str(R / "atelier.py"), "film", nom, "--vertical"], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace"); S = []
-    threading.Thread(target=lambda: S.extend(p.stdout), daemon=True).start(); tmp = D / "sortie/tmp-vertical"; duree = d.get("duree", 25)
+    nom = re.fullmatch(r"[a-z0-9-]+", d["nom"]).group(0); D = FILMS / nom; atelier_vu = d.get("forme") == "atelier"; sortie = "ecran-a-filmer.mp4" if atelier_vu else "video-verticale.mp4"; dit(e="export", m="Je dessine chaque image", p=.03); t0 = time.time(); p = subprocess.Popen([sys.executable, "-X", "utf8", str(R / "atelier.py"), "film", nom, *([] if atelier_vu else ["--vertical"])], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace"); S = []
+    threading.Thread(target=lambda: S.extend(p.stdout), daemon=True).start(); tmp = D / ("sortie/tmp-studio" if atelier_vu else "sortie/tmp-vertical"); duree = d.get("duree", 25)
     while p.poll() is None: time.sleep(.4); k = min(.95, (time.time() - t0) / (12 + duree * 1.3)); dit(e="export", m="Je dessine chaque image" if tmp.exists() else "Je colle le son", p=round(k, 3))
     if p.returncode: raise RuntimeError("".join(S)[-300:])
-    licence.apres_export(nom, D / "sortie/video-verticale.mp4", dit)
-    dit(e="export", p=1, fini=f"/films/{nom}/sortie/video-verticale.mp4", s=round(time.time() - t0))
+    if not atelier_vu: licence.apres_export(nom, D / "sortie" / sortie, dit)      # l'écran à filmer n'est pas signé : on y voit déjà l'atelier
+    dit(e="export", p=1, fini=f"/films/{nom}/sortie/{sortie}", s=round(time.time() - t0))
 
 
 class H(http.server.SimpleHTTPRequestHandler):
@@ -368,7 +387,7 @@ class H(http.server.SimpleHTTPRequestHandler):
     def rend(self, x, code=200): b = json.dumps(x, ensure_ascii=False).encode(); self.send_response(code); self.send_header("Content-Type", "application/json"); self.send_header("Content-Length", str(len(b))); self.end_headers(); self.wfile.write(b)
     def do_GET(self):
         u = urllib.parse.unquote(self.path.split("?")[0])
-        if u == "/api/etat": return self.rend(dict(voix=VOIX.pret.is_set() and not VOIX.erreur, erreur=VOIX.erreur, usine=True, dossier=str(ICI), voix_liste=VOIX.liste(), recettes=[{k: x[k] for k in ("id", "nom", "ligne", "but", "preuve")} for x in RECETTES.values()], objets3=[x for x in EN3D if x != "cube"], objets=list(objets()), projets=[p.parent.name for p in sorted(FILMS.glob("*/film.json"), key=lambda p: -p.stat().st_mtime) if (p.parent / "voix").is_dir()][:12]))
+        if u == "/api/etat": lg = LANG.normalise(urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query).get("langue", [""])[0]); V = voix_de(lg); return self.rend(dict(voix=V.pret.is_set() and not V.erreur if V.lance else True, erreur=V.erreur, usine=True, dossier=str(ICI), voix_liste=V.liste(), recettes=[{k: (LANG.tr(x[k], lg) if k != "id" else x[k]) for k in ("id", "nom", "ligne", "but", "preuve")} for x in RECETTES.values()], objets3=[x for x in EN3D if x != "cube"], objets=list(objets()), projets=[p.parent.name for p in sorted(FILMS.glob("*/film.json"), key=lambda p: -p.stat().st_mtime) if (p.parent / "voix").is_dir()][:12]))
         if u == "/api/reglages": g = reglages(); return self.rend(g | dict(cle="", connue=bool(g["cle"])))
         if u == "/api/direct": return self.direct()
         if u == "/api/licence": return self.rend(licence.etat())
@@ -396,15 +415,16 @@ class H(http.server.SimpleHTTPRequestHandler):
         u = self.path
         try: d = json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0))) or b"{}")
         except ValueError: return self.rend(dict(erreur="demande illisible"), 400)
+        lg = LANG.normalise(d.get("langue") or d.get("langue_page") or (DIRECT.langue if u == "/api/pilote" else ""))          # le connecteur de Claude ne dit pas la langue à chaque appel : on garde celle de la vidéo en cours
         if u in ("/api/creer", "/api/exporter"):
             self.send_response(200); self.send_header("Content-Type", "application/x-ndjson; charset=utf-8"); self.send_header("Connection", "close"); self.end_headers(); v = threading.Lock(); self.close_connection = True
             def dit(**k):
                 with v: self.wfile.write((json.dumps(k, ensure_ascii=False) + "\n").encode()); self.wfile.flush()
             try: (creer if u == "/api/creer" else exporter)(d, dit)
             except (ConnectionError, BrokenPipeError): pass
-            except licence.Plus as x: dit(e="plus", m=str(x), raison=x.raison)
-            except urllib.error.URLError as x: dit(e="erreur", m=f"Le cerveau ne répond pas ({x.reason}).")
-            except Exception as x: dit(e="erreur", m=str(x)[:300])
+            except licence.Plus as x: dit(e="plus", m=LANG.tr(str(x), lg), raison=x.raison)
+            except urllib.error.URLError as x: dit(e="erreur", m=LANG.tr(f"Le cerveau ne répond pas ({x.reason}).", lg))
+            except Exception as x: dit(e="erreur", m=LANG.tr(str(x)[:300], lg))
             return
         try:
             if u == "/api/reglages":
@@ -413,32 +433,40 @@ class H(http.server.SimpleHTTPRequestHandler):
                 return self.rend(dict(ok="".join(pense("Réponds par un seul mot.", "Dis : prêt"))[:40], modeles=M, modele=g["modele"]))
             if u == "/api/licence":
                 try: return self.rend(licence.activer(d.get("cle")))
-                except ValueError as x: return self.rend(dict(erreur=str(x)), 400)
+                except ValueError as x: return self.rend(dict(erreur=LANG.tr(str(x), lg)), 400)
             if u == "/api/attendre": return self.rend(licence.attendre(d.get("ref")))
             if u == "/api/signature":
                 try: return self.rend(licence.definir_signature(str(d.get("texte") or ""), str(d.get("image") or "")))
-                except ValueError as x: return self.rend(dict(erreur=str(x)), 400)
+                except ValueError as x: return self.rend(dict(erreur=LANG.tr(str(x), lg)), 400)
             if u == "/api/pilote": return self.rend(pilote(d))
             if u == "/api/retour":
                 if d.get("cle") in DIRECT.R: DIRECT.R[d["cle"]][1] = d.get("r"); DIRECT.R[d["cle"]][0].set()
                 return self.rend(dict(ok=True))
             if u == "/api/idees": licence.exiger_plus("serie")
+            if u == "/api/idees" and lg == "en": return self.rend(dict(idees=[x for x in en_json("".join(pense(EN_.SERIE, EN_.SERIE_DEMANDE.format(sujet=d["sujet"], offre=d.get("offre") or "an answer"), t=.9))) if x.get("sujet")][:10]))
             if u == "/api/idees": return self.rend(dict(idees=[x for x in en_json("".join(pense("Tu es l'auteur d'une chaîne de vidéos courtes. Tu proposes des sujets que l'on a envie de regarder jusqu'au bout : une gêne précise, une erreur que tout le monde fait, une question que le métier entend tout le temps, un geste à voir, un avant et après, une idée fausse. Français soigné, aucun mot anglais. Aucun chiffre, prix, étude ou client inventé, aucune promesse de revenu ou de résultat.", f"Le domaine : {d['sujet']}\nCe qu'on offre : {d.get('offre') or 'une réponse'}\n\nDix sujets, tous sous un angle différent. Rends UNIQUEMENT ce JSON : [{{\"sujet\": \"une phrase concrète, 5 à 12 mots\", \"mot\": \"le mot à commenter, en capitales, 12 lettres au plus, propre à ce sujet\"}}]", t=.9))) if x.get("sujet")][:10]))
+            if u == "/api/accroches" and lg == "en": return self.rend(dict(accroches=[dict(dit=str(x["dit"]), ecrit=str(x["ecrit"]).upper()) for x in en_json("".join(pense(EN_.ACCROCHES, EN_.ACCROCHES_DEMANDE.format(dit=d["dit"], premiere=d["premiere"]), t=.9)))][:3]))
             if u == "/api/accroches": return self.rend(dict(accroches=[dict(dit=str(x["dit"]), ecrit=str(x["ecrit"]).upper()) for x in en_json("".join(pense("Tu écris la première phrase de vidéos courtes : elle arrête le pouce. Une gêne précise, un désir, une contradiction ou une question directe. 4 à 11 mots, vouvoiement, français soigné, aucun chiffre ni résultat inventé.", f"Le texte entier : {d['dit']}\nLa première phrase actuelle : {d['premiere']}\n\nTrois autres premières phrases, chacune par une porte différente (la gêne, la contradiction, la question), qui s'enchaînent avec la suite. Rends UNIQUEMENT ce JSON : [{{\"dit\": \"la phrase\", \"ecrit\": \"2 à 4 mots à l'écran\"}}]", t=.9)))][:3]))
+            if u == "/api/legende" and lg == "en":
+                r = en_json("".join(pense(EN_.LEGENDE, EN_.LEGENDE_DEMANDE.format(dit=" ".join(d["dit"]), mot=d.get("mot") or "", offre=d.get("offre") or "an answer"), t=.7))); D = FILMS / re.fullmatch(r"[a-z0-9-]+", d["nom"]).group(0) / "sortie"; D.mkdir(exist_ok=True); (D / "legende.txt").write_text(r["legende"] + "\n\n--- Message to people who comment\n" + r["reponse"], encoding="utf-8"); return self.rend(r)
             if u == "/api/legende":
                 r = en_json("".join(pense("Tu écris la légende Instagram d'une vidéo déjà faite, et le message privé envoyé à ceux qui commentent. Français soigné, vouvoiement, phrases courtes, pas d'emoji en série. Rien d'inventé : ni chiffre, ni avis, ni résultat.", "Le texte de la vidéo : " + " ".join(d["dit"]) + f"\nLe mot à commenter : {d.get('mot') or ''}\nCe qu'on offre : {d.get('offre') or 'une réponse'}\n\nRends UNIQUEMENT ce JSON : {{\"legende\": \"première ligne qui donne envie, puis 2 à 4 lignes utiles, puis la demande, puis 4 mots-dièse précis\", \"reponse\": \"message de 2 à 4 phrases : merci, ce que la personne reçoit avec [votre lien] à l'endroit du lien, puis UNE question simple qui donne envie de répondre\"}}", t=.7)))
                 D = FILMS / re.fullmatch(r"[a-z0-9-]+", d["nom"]).group(0) / "sortie"; D.mkdir(exist_ok=True); (D / "legende.txt").write_text(r["legende"] + "\n\n--- Message à ceux qui commentent\n" + r["reponse"], encoding="utf-8"); return self.rend(r)
+            if u == "/api/orthographe" and lg == "en":
+                t = "".join(pense(EN_.ORTHO, EN_.ORTHO_DEMANDE.format(dit=d["dit"], textes=json.dumps(d["textes"], ensure_ascii=False)), t=0)); L = json.loads(t[t.index("["):t.rindex("]") + 1]); return self.rend(dict(textes=L if len(L) == len(d["textes"]) else d["textes"]))
             if u == "/api/orthographe":
                 t = "".join(pense("Tu es correcteur. Tu corriges l'orthographe et les mots coupés ou déformés de textes d'écran très courts, sans rien reformuler ni rallonger. Les CAPITALES restent en capitales, avec leurs accents.", "Le texte dit par la voix, pour le contexte : " + d["dit"] + "\n\nRends UNIQUEMENT ce tableau JSON corrigé, même nombre d'éléments, même ordre :\n" + json.dumps(d["textes"], ensure_ascii=False), t=0)); L = json.loads(t[t.index("["):t.rindex("]") + 1]); return self.rend(dict(textes=L if len(L) == len(d["textes"]) else d["textes"]))
+            if u == "/api/corriger" and lg == "en":
+                t = "".join(pense(EN_.CONSIGNE + (R / "moteur/consigne.md").read_text(encoding="utf-8"), EN_.CORRIGER.format(scenes="\n".join(f'- scene {x["i"]}: {json.dumps(x["s"], ensure_ascii=False)}\n  defects: {" ; ".join(x["defauts"])}' for x in d["scenes"])), t=.3)); return self.rend(dict(scenes=scenes_dans(t)))
             if u == "/api/corriger":
                 t = "".join(pense((R / "moteur/consigne.md").read_text(encoding="utf-8"), "Voici des scènes qui ont des défauts. Corrige seulement les défauts, garde « dit » au mot près, garde le style.\n" + "\n".join(f'- scène {x["i"]} : {json.dumps(x["s"], ensure_ascii=False)}\n  défauts : {" ; ".join(x["defauts"])}' for x in d["scenes"]) + '\n\nRends UNIQUEMENT ce JSON : {"scenes": [ les scènes corrigées, dans le même ordre ]}', t=.3)); return self.rend(dict(scenes=scenes_dans(t)))
             if u == "/api/monter":
                 with MELANGE: return self.rend(monter(d))      # un seul mélange à la fois : deux retouches rapides écrivaient le même fichier
             if u == "/api/voix": licence.controle_voix(d.get("voix"))
             if u == "/api/voix":
-                D = FILMS / re.fullmatch(r"[a-z0-9-]+", d["nom"]).group(0); f = D / f"voix/{int(d['i'])}.wav"; f.parent.mkdir(exist_ok=True); VOIX.dire([d["dit"]], [f], VOIX.choix(d.get("voix"))); r = OREILLE.cale(f, atelier.mots(d["dit"])); f.with_suffix(".json").write_text(json.dumps(dict(dit=d["dit"], **r), ensure_ascii=False), encoding="utf-8"); return self.rend(r)
-        except licence.Plus as x: return self.rend(dict(erreur=str(x), plus=x.raison), 403)
-        except Exception as x: traceback.print_exc(); return self.rend(dict(erreur=str(x)[:300]), 500)
+                D = FILMS / re.fullmatch(r"[a-z0-9-]+", d["nom"]).group(0); f = D / f"voix/{int(d['i'])}.wav"; f.parent.mkdir(exist_ok=True); voix_de(lg).dire([d["dit"]], [f], voix_de(lg).choix(d.get("voix"))); r = OREILLE.cale(f, atelier.mots(d["dit"]), lg); f.with_suffix(".json").write_text(json.dumps(dict(dit=d["dit"], **r), ensure_ascii=False), encoding="utf-8"); return self.rend(r)
+        except licence.Plus as x: return self.rend(dict(erreur=LANG.tr(str(x), lg), plus=x.raison), 403)
+        except Exception as x: traceback.print_exc(); return self.rend(dict(erreur=LANG.tr(str(x)[:300], lg)), 500)
         self.rend(dict(erreur="introuvable"), 404)
 
 
@@ -453,7 +481,8 @@ def lancer(ouvrir=True):
     try: s.serve_forever()
     except KeyboardInterrupt: pass
     finally:
-        if VOIX.p: VOIX.p.terminate()
+        for v in (VOIX, VOIX_EN):
+            if v.p: v.p.terminate()
 
 
 if __name__ == "__main__": lancer("--muet" not in sys.argv)

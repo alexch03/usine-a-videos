@@ -7,6 +7,7 @@ from pathlib import Path
 
 ICI = Path(__file__).resolve().parent
 SIGNATURE = "Fait avec Kibernai"
+SIGNATURES = {"fr": SIGNATURE, "en": "Made with Kibernai"}          # la signature suit la langue de la vidéo
 ACHAT_URL = os.environ.get("USINE_ACHAT_URL", "https://kibernai.ch/usine")      # l'adresse de la page de vente
 PREFIXE = "KIB1"
 DOSSIER = Path(os.environ.get("USINE_LICENCE_DIR") or ICI)  # ne quitte jamais cet ordinateur (hors du dépôt)
@@ -114,7 +115,7 @@ def voix_plus() -> list:
 def etat() -> dict:
     sans = _sans(); q = quota(); st = _lire(FICHIER_ETAT, {})
     return dict(plus=plus(), debloque=plus(), plans=[d["plan"] for d in cles_actives()], pack=q, pack_utilisees=min(len(sans), q), pack_restantes=max(0, q - len(sans)), signature=SIGNATURE, signature_perso=PERSO_PNG.exists(),
-                derniere=st.get("derniere"), voix_plus=voix_plus(), achat=ACHAT_URL, ouverte=vente_ouverte(), essai=bool(os.environ.get("USINE_CLE_PUBLIQUE")))
+                derniere=st.get("derniere"), voix_plus=voix_plus(), achat=ACHAT_URL, achat_en=ACHAT_URL.rstrip("/") + "/en", ouverte=vente_ouverte(), essai=bool(os.environ.get("USINE_CLE_PUBLIQUE")))
 def activer(texte: str) -> dict:
     d = verifier(texte); t = "".join(str(texte).split()); lignes = FICHIER_CLE.read_text(encoding="utf-8").split() if FICHIER_CLE.exists() else []
     if t not in lignes: _ecrire(FICHIER_CLE, "\n".join(lignes + [t]))
@@ -154,14 +155,14 @@ def controle_voix(nom):
 
 def apres_export(nom: str, mp4: Path, dit=lambda **k: None):
     """À appeler une fois la vidéo écrite. L'usine + : rien, ou sa propre signature. Un pack : rien, et la vidéo est comptée (la même vidéo exportée de nouveau ne se recompte pas). Sinon : « Fait avec Kibernai »."""
-    sans, st = _sans(), _lire(FICHIER_ETAT, {})
+    sans, st = _sans(), _lire(FICHIER_ETAT, {}); lg = langue_de(mp4)
     if plus():
-        if PERSO_PNG.exists(): dit(e="export", m="Je pose votre signature", p=.97); signer(mp4, PERSO_PNG)
+        if PERSO_PNG.exists(): dit(e="export", m="Je pose votre signature", p=.97); signer(mp4, PERSO_PNG, lg)
         signee = False
     elif nom in sans or len(sans) < quota():
         if nom not in sans: _ecrire(FICHIER_ETAT, st | dict(sans_signature=sans + [nom]))
         signee = False
-    else: dit(e="export", m="Je signe la fin", p=.97); signer(mp4); signee = True
+    else: dit(e="export", m="Je signe la fin", p=.97); signer(mp4, None, lg); signee = True
     _ecrire(FICHIER_ETAT, _lire(FICHIER_ETAT, {}) | dict(derniere=dict(nom=nom, signee=signee, t=int(time.time()))))
 
 def definir_signature(texte: str = "", image: str = ""):
@@ -176,20 +177,25 @@ def definir_signature(texte: str = "", image: str = ""):
     else: PERSO_PNG.unlink(missing_ok=True)
     return etat()
 
-def _image_signature(texte: str = "", sortie: Path = None) -> Path:
+def langue_de(mp4: Path) -> str:
+    """La langue du film dont ce MP4 sort (films/<nom>/sortie/x.mp4 -> films/<nom>/film.json) ; « fr » si on ne la trouve pas."""
+    try: return "en" if json.loads((Path(mp4).parent.parent / "film.json").read_text(encoding="utf-8-sig")).get("langue") == "en" else "fr"
+    except (OSError, ValueError, AttributeError): return "fr"
+
+def _image_signature(texte: str = "", sortie: Path = None, langue: str = "fr") -> Path:
     """La signature en image transparente, dessinée une fois par le navigateur déjà installé pour l'usine, avec la police Inter de l'usine. Sans texte : « Fait avec Kibernai »."""
-    png = sortie or ICI / "tmp/signature.png"
+    png = sortie or ICI / ("tmp/signature.png" if langue != "en" else "tmp/signature-en.png")
     if not texte and png.exists(): return png
     png.parent.mkdir(exist_ok=True); sys.path[:0] = [str(ICI.parent)]; import atelier; from playwright.sync_api import sync_playwright; import html as h
-    corps = h.escape(texte) if texte else SIGNATURE.replace("Kibernai", "<b>Kibernai</b>")
+    corps = h.escape(texte) if texte else SIGNATURES.get(langue, SIGNATURE).replace("Kibernai", "<b>Kibernai</b>")
     page = png.with_name("sig-" + png.stem + ".html")
     page.write_text(f"<style>@font-face{{font-family:I;src:url('{(ICI.parent / 'moteur/polices/inter.woff2').as_uri()}')}}html,body{{margin:0;background:transparent}}#s{{display:inline-block;margin:0;padding:22px 44px;border-radius:60px;background:#000c;color:#fff;font:700 46px I,sans-serif;letter-spacing:-.01em}}#s b{{color:#e5202e}}</style><div id=s>{corps}</div>", encoding="utf-8")
     with sync_playwright() as p:
         n = atelier.navigateur(p); pg = n.new_page(viewport=dict(width=1080, height=260)); pg.goto(page.as_uri()); pg.evaluate("document.fonts.ready.then(() => document.fonts.load('700 46px I'))"); pg.locator("#s").screenshot(path=str(png), omit_background=True); n.close()
     page.unlink(missing_ok=True); return png
-def signer(mp4: Path, png: Path = None):
+def signer(mp4: Path, png: Path = None, langue: str = "fr"):
     """Colle la signature sur les 2,5 dernières secondes, en bas, au-dessus de la zone que les réseaux recouvrent. Le son n'est pas retouché."""
-    png = png or _image_signature(); tmp = mp4.with_name("signe-" + mp4.name)
+    png = png or _image_signature("", None, langue); tmp = mp4.with_name("signe-" + mp4.name)
     d = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(mp4)], capture_output=True, text=True, check=True).stdout.strip())
     f = f"[1:v]scale=640:-1,format=rgba,fade=t=in:st={max(0, d - 2.5):.2f}:d=0.35:alpha=1[s];[0:v][s]overlay=x=(W-w)/2:y=H-h-330:enable='gte(t,{max(0, d - 2.5):.2f})':format=auto,format=yuv420p"
     r = subprocess.run(["ffmpeg", "-nostdin", "-hide_banner", "-y", "-v", "error", "-i", str(mp4), "-loop", "1", "-i", str(png), "-filter_complex", f, "-t", f"{d:.3f}", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-c:a", "copy", "-movflags", "+faststart", str(tmp)], capture_output=True, text=True)
