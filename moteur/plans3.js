@@ -60,7 +60,7 @@ eclate: { geste: 'ressort', trois: true, dessin(t, s) {
 } },
 // un mot géant frappe devant l'objet, qui recule sous le choc
 frappe: scene3('pop', (t, s, u, c) => {
-  const i = quel(t, s), v = sec(t, s, i), K = coup(t, s); regle3(objet3(obj3(s, i)), { t, y: .55, z: -.6 - K * 1.1, ry: -.35 + (i % 2 ? .7 : 0) + v * .42, rx: K * .5, s: 1.12 }); camera3((i % 2 ? .5 : -.5) * (1 - v * .3), .15, 9 - Math.min(1.8, v * 1.1), { t, choc: K, roulis: (i % 2 ? 1 : -1) * .035 }); s.temps.forEach((p, j) => dit3(p, j, sec(t, s, j), finT(s, j) - t, D3.nuit ? (j % 2 ? 'blanc' : 'clair') : c, { taille: 1.25, y: [].concat(p.ecrit || '').length > 1 ? -.95 : -1.1, mode: 'frappe' }));
+  const i = quel(t, s), v = sec(t, s, i), K = coup(t, s); regle3(objet3(obj3(s, i)), { t, y: .55, z: -.6 - K * 1.1, ry: -.35 + (i % 2 ? .7 : 0) + v * .42, rx: K * .5, s: 1.12 }); camera3((i % 2 ? .5 : -.5) * (1 - v * .3), .15, 9 - Math.min(1.8, v * 1.1), { t, choc: K, roulis: (i % 2 ? 1 : -1) * .035 }); s.temps.forEach((p, j) => dit3(p, j, sec(t, s, j), finT(s, j) - t, D3.nuit ? (j % 2 ? 'blanc' : 'clair') : c, { ...(L => L.length > 2 ? { taille: .88, y: -.78 } : L.length > 1 ? { taille: 1.18, y: -.86 } : String(L[0] || '').length < 6 ? { taille: 1.05, y: -1.0 } : { taille: 1.18, y: -1.0 })([].concat(p.ecrit || '')), mode: 'frappe' }));
 }),
 // chaque mot amène son objet ; le précédent est chassé
 defile: scene3('monte', (t, s, u, c) => {

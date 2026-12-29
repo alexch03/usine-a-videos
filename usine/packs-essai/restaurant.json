@@ -45,7 +45,472 @@
    "objet": "burger",
    "mot": "PLAT",
    "texte": "Fermez les yeux. {plat}. L'odeur arrive avant l'assiette. Le premier bruit, c'est le couteau. Après, plus personne ne parle à table. C'est comme ça qu'on sait que c'est réussi. Commentez PLAT, je vous envoie la carte.",
-   "a_verifier": ""
+   "a_verifier": "",
+   "mise": {
+    "accent": "#FFC629",
+    "heros": "plat",
+    "scenes": [
+     {
+      "type": "frappe",
+      "nom": "fermez les yeux",
+      "dit": "Fermez les yeux.",
+      "temps": [
+       {
+        "ecrit": [
+         "FERMEZ",
+         "LES YEUX"
+        ],
+        "objet": "plat"
+       }
+      ]
+     },
+     {
+      "type": "detail",
+      "nom": "le voici",
+      "dit": "{plat}.",
+      "temps": [
+       {
+        "ecrit": "LE VOICI",
+        "objet": "plat"
+       }
+      ]
+     },
+     {
+      "type": "defile",
+      "nom": "l'odeur",
+      "dit": "L'odeur arrive avant l'assiette.",
+      "temps": [
+       {
+        "ecrit": "L'ODEUR",
+        "objet": "plat"
+       },
+       {
+        "sur": "l'assiette",
+        "ecrit": "L'ASSIETTE",
+        "objet": "cloche"
+       }
+      ],
+      "fond": "papier"
+     },
+     {
+      "type": "frappe",
+      "nom": "un bruit",
+      "dit": "Le premier bruit, c'est le couteau.",
+      "temps": [
+       {
+        "ecrit": "UN BRUIT",
+        "objet": "couteau"
+       },
+       {
+        "sur": "couteau",
+        "ecrit": "LE COUTEAU",
+        "objet": "couteau"
+       }
+      ]
+     },
+     {
+      "type": "ecroule",
+      "nom": "bla bla bla",
+      "dit": "Après, plus personne ne parle à table.",
+      "temps": [
+       {
+        "ecrit": "BLA BLA BLA",
+        "objet": "bulle"
+       },
+       {
+        "sur": "parle",
+        "ecrit": "SILENCE",
+        "objet": "plat"
+       }
+      ]
+     },
+     {
+      "type": "detail",
+      "nom": "c'est ça",
+      "dit": "C'est comme ça qu'on sait que c'est réussi.",
+      "temps": [
+       {
+        "ecrit": "C'EST ÇA",
+        "objet": "plat"
+       },
+       {
+        "sur": "réussi",
+        "ecrit": "RÉUSSI",
+        "objet": "plat"
+       }
+      ]
+     },
+     {
+      "type": "appel",
+      "nom": "la fin",
+      "dit": "Commentez PLAT, je vous envoie la carte.",
+      "mot": "PLAT",
+      "verbe": "Commentez",
+      "objet": "plat",
+      "temps": [
+       {}
+      ]
+     }
+    ],
+    "objets3d": {
+     "cloche": {
+      "face": [
+       12,
+       -24,
+       0
+      ],
+      "pieces": [
+       {
+        "nom": "cloche",
+        "ecart": [
+         0,
+         1.2,
+         0
+        ],
+        "pieces": [
+         {
+          "forme": "tour",
+          "profil": [
+           [
+            0.98,
+            -0.1
+           ],
+           [
+            0.978,
+            -0.044
+           ],
+           [
+            0.974,
+            0.012
+           ],
+           [
+            0.966,
+            0.068
+           ],
+           [
+            0.955,
+            0.123
+           ],
+           [
+            0.942,
+            0.177
+           ],
+           [
+            0.925,
+            0.23
+           ],
+           [
+            0.905,
+            0.283
+           ],
+           [
+            0.883,
+            0.334
+           ],
+           [
+            0.858,
+            0.384
+           ],
+           [
+            0.83,
+            0.432
+           ],
+           [
+            0.799,
+            0.479
+           ],
+           [
+            0.766,
+            0.523
+           ],
+           [
+            0.731,
+            0.566
+           ],
+           [
+            0.693,
+            0.607
+           ],
+           [
+            0.653,
+            0.646
+           ],
+           [
+            0.611,
+            0.682
+           ],
+           [
+            0.567,
+            0.716
+           ],
+           [
+            0.521,
+            0.747
+           ],
+           [
+            0.474,
+            0.775
+           ],
+           [
+            0.425,
+            0.801
+           ],
+           [
+            0.375,
+            0.824
+           ],
+           [
+            0.324,
+            0.844
+           ],
+           [
+            0.271,
+            0.861
+           ],
+           [
+            0.218,
+            0.875
+           ],
+           [
+            0.164,
+            0.886
+           ],
+           [
+            0.11,
+            0.894
+           ],
+           [
+            0.055,
+            0.898
+           ],
+           [
+            0.0,
+            0.9
+           ]
+          ],
+          "mat": "acier"
+         },
+         {
+          "forme": "tour",
+          "profil": [
+           [
+            1.0,
+            -0.12
+           ],
+           [
+            1.04,
+            -0.1
+           ],
+           [
+            1.04,
+            -0.05
+           ],
+           [
+            0.98,
+            -0.03
+           ]
+          ],
+          "mat": "or"
+         },
+         {
+          "forme": "tour",
+          "profil": [
+           [
+            0,
+            0.88
+           ],
+           [
+            0.05,
+            0.9
+           ],
+           [
+            0.05,
+            0.97
+           ],
+           [
+            0.12,
+            1.03
+           ],
+           [
+            0.12,
+            1.12
+           ],
+           [
+            0.05,
+            1.17
+           ],
+           [
+            0,
+            1.18
+           ]
+          ],
+          "mat": "or"
+         }
+        ]
+       },
+       {
+        "nom": "assiette",
+        "ecart": [
+         0,
+         -0.4,
+         0
+        ],
+        "forme": "tour",
+        "profil": [
+         [
+          0,
+          -0.24
+         ],
+         [
+          0.62,
+          -0.24
+         ],
+         [
+          0.7,
+          -0.2
+         ],
+         [
+          1.28,
+          -0.1
+         ],
+         [
+          1.32,
+          -0.07
+         ],
+         [
+          1.27,
+          -0.06
+         ],
+         [
+          0.7,
+          -0.14
+         ],
+         [
+          0,
+          -0.16
+         ]
+        ],
+        "mat": "porcelaine"
+       }
+      ]
+     },
+     "couteau": {
+      "face": [
+       0,
+       -24,
+       -32
+      ],
+      "pieces": [
+       {
+        "nom": "lame",
+        "ecart": [
+         -0.6,
+         0,
+         0
+        ],
+        "forme": "polygone",
+        "points": [
+         [
+          -1.75,
+          0.06
+         ],
+         [
+          -1.3,
+          0.2
+         ],
+         [
+          0.3,
+          0.22
+         ],
+         [
+          0.3,
+          -0.2
+         ],
+         [
+          -0.6,
+          -0.2
+         ],
+         [
+          -1.3,
+          -0.1
+         ]
+        ],
+        "p": 0.04,
+        "mat": "acier"
+       },
+       {
+        "nom": "virole",
+        "forme": "boite",
+        "l": 0.12,
+        "h": 0.32,
+        "p": 0.17,
+        "r": 0.03,
+        "mat": "or",
+        "pos": [
+         0.35,
+         0.02,
+         0
+        ]
+       },
+       {
+        "nom": "manche",
+        "ecart": [
+         0.6,
+         0,
+         0
+        ],
+        "pieces": [
+         {
+          "forme": "boite",
+          "l": 1.0,
+          "h": 0.27,
+          "p": 0.19,
+          "r": 0.08,
+          "mat": "bois",
+          "pos": [
+           0.9,
+           0.0,
+           0
+          ]
+         },
+         {
+          "forme": "disque",
+          "r": 0.045,
+          "h": 0.21,
+          "mat": "or",
+          "rot": [
+           90,
+           0,
+           0
+          ],
+          "pos": [
+           0.65,
+           0,
+           0
+          ]
+         },
+         {
+          "forme": "disque",
+          "r": 0.045,
+          "h": 0.21,
+          "mat": "or",
+          "rot": [
+           90,
+           0,
+           0
+          ],
+          "pos": [
+           1.15,
+           0,
+           0
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    }
+   }
   },
   {
    "jour": 8,
@@ -54,7 +519,343 @@
    "objet": "telephone",
    "mot": "RÉSERVER",
    "texte": "Vendredi soir, vingt heures. Vous êtes quatre, vous avez faim, et c'est complet partout. Ça arrive à tout le monde. Une fois. Après, on réserve avant. Ça prend moins d'une minute. Commentez RÉSERVER, je vous envoie le lien de {nom}.",
-   "a_verifier": "Vérifiez que votre lien de réservation marche sur un téléphone."
+   "a_verifier": "Vérifiez que votre lien de réservation marche sur un téléphone.",
+   "mise": {
+    "accent": "#3BA7FF",
+    "heros": "telephone",
+    "scenes": [
+     {
+      "type": "frappe",
+      "nom": "vendredi",
+      "dit": "Vendredi soir, vingt heures.",
+      "temps": [
+       {
+        "ecrit": "VENDREDI",
+        "objet": "horloge"
+       },
+       {
+        "sur": "vingt",
+        "ecrit": "VINGT HEURES",
+        "objet": "horloge"
+       }
+      ]
+     },
+     {
+      "type": "defile",
+      "nom": "à quatre",
+      "dit": "Vous êtes quatre, vous avez faim, et c'est complet partout.",
+      "temps": [
+       {
+        "ecrit": "À QUATRE",
+        "objet": "cloche"
+       },
+       {
+        "sur": "complet",
+        "ecrit": "COMPLET.",
+        "objet": "cadenas"
+       }
+      ]
+     },
+     {
+      "type": "frappe",
+      "nom": "ça arrive",
+      "dit": "Ça arrive à tout le monde. Une fois.",
+      "temps": [
+       {
+        "ecrit": "ÇA ARRIVE",
+        "objet": "bulle"
+       },
+       {
+        "sur": "fois",
+        "ecrit": "UNE FOIS.",
+        "objet": "bulle"
+       }
+      ],
+      "fond": "papier"
+     },
+     {
+      "type": "essaim",
+      "nom": "après",
+      "dit": "Après, on réserve avant.",
+      "temps": [
+       {
+        "ecrit": "APRÈS",
+        "objet": "cadenas"
+       },
+       {
+        "sur": "réserve",
+        "ecrit": "ON RÉSERVE",
+        "objet": "telephone"
+       }
+      ]
+     },
+     {
+      "type": "frappe",
+      "nom": "une minute",
+      "dit": "Ça prend moins d'une minute.",
+      "temps": [
+       {
+        "ecrit": "UNE MINUTE",
+        "objet": "horloge"
+       }
+      ]
+     },
+     {
+      "type": "appel",
+      "nom": "la fin",
+      "dit": "Commentez RÉSERVER, je vous envoie le lien de {nom}.",
+      "mot": "RÉSERVER",
+      "verbe": "Commentez",
+      "objet": "telephone",
+      "temps": [
+       {}
+      ]
+     }
+    ],
+    "objets3d": {
+     "cloche": {
+      "face": [
+       12,
+       -24,
+       0
+      ],
+      "pieces": [
+       {
+        "nom": "cloche",
+        "ecart": [
+         0,
+         1.2,
+         0
+        ],
+        "pieces": [
+         {
+          "forme": "tour",
+          "profil": [
+           [
+            0.98,
+            -0.1
+           ],
+           [
+            0.978,
+            -0.044
+           ],
+           [
+            0.974,
+            0.012
+           ],
+           [
+            0.966,
+            0.068
+           ],
+           [
+            0.955,
+            0.123
+           ],
+           [
+            0.942,
+            0.177
+           ],
+           [
+            0.925,
+            0.23
+           ],
+           [
+            0.905,
+            0.283
+           ],
+           [
+            0.883,
+            0.334
+           ],
+           [
+            0.858,
+            0.384
+           ],
+           [
+            0.83,
+            0.432
+           ],
+           [
+            0.799,
+            0.479
+           ],
+           [
+            0.766,
+            0.523
+           ],
+           [
+            0.731,
+            0.566
+           ],
+           [
+            0.693,
+            0.607
+           ],
+           [
+            0.653,
+            0.646
+           ],
+           [
+            0.611,
+            0.682
+           ],
+           [
+            0.567,
+            0.716
+           ],
+           [
+            0.521,
+            0.747
+           ],
+           [
+            0.474,
+            0.775
+           ],
+           [
+            0.425,
+            0.801
+           ],
+           [
+            0.375,
+            0.824
+           ],
+           [
+            0.324,
+            0.844
+           ],
+           [
+            0.271,
+            0.861
+           ],
+           [
+            0.218,
+            0.875
+           ],
+           [
+            0.164,
+            0.886
+           ],
+           [
+            0.11,
+            0.894
+           ],
+           [
+            0.055,
+            0.898
+           ],
+           [
+            0.0,
+            0.9
+           ]
+          ],
+          "mat": "acier"
+         },
+         {
+          "forme": "tour",
+          "profil": [
+           [
+            1.0,
+            -0.12
+           ],
+           [
+            1.04,
+            -0.1
+           ],
+           [
+            1.04,
+            -0.05
+           ],
+           [
+            0.98,
+            -0.03
+           ]
+          ],
+          "mat": "or"
+         },
+         {
+          "forme": "tour",
+          "profil": [
+           [
+            0,
+            0.88
+           ],
+           [
+            0.05,
+            0.9
+           ],
+           [
+            0.05,
+            0.97
+           ],
+           [
+            0.12,
+            1.03
+           ],
+           [
+            0.12,
+            1.12
+           ],
+           [
+            0.05,
+            1.17
+           ],
+           [
+            0,
+            1.18
+           ]
+          ],
+          "mat": "or"
+         }
+        ]
+       },
+       {
+        "nom": "assiette",
+        "ecart": [
+         0,
+         -0.4,
+         0
+        ],
+        "forme": "tour",
+        "profil": [
+         [
+          0,
+          -0.24
+         ],
+         [
+          0.62,
+          -0.24
+         ],
+         [
+          0.7,
+          -0.2
+         ],
+         [
+          1.28,
+          -0.1
+         ],
+         [
+          1.32,
+          -0.07
+         ],
+         [
+          1.27,
+          -0.06
+         ],
+         [
+          0.7,
+          -0.14
+         ],
+         [
+          0,
+          -0.16
+         ]
+        ],
+        "mat": "porcelaine"
+       }
+      ]
+     }
+    }
+   }
   },
   {
    "jour": 16,
@@ -63,7 +864,329 @@
    "objet": "camera",
    "mot": "PHOTO",
    "texte": "Avouez. Vous avez déjà photographié votre assiette avant de goûter. Nous aussi. Alors voici le truc : près de la fenêtre, sans flash, et vite. Une photo, pas douze. C'est meilleur chaud. Commentez PHOTO, je vous montre l'angle qui marche avec {plat}.",
-   "a_verifier": ""
+   "a_verifier": "",
+   "mise": {
+    "accent": "#A06BFF",
+    "heros": "camera",
+    "scenes": [
+     {
+      "type": "frappe",
+      "nom": "avouez",
+      "dit": "Avouez. Vous avez déjà photographié votre assiette avant de goûter.",
+      "temps": [
+       {
+        "ecrit": "AVOUEZ.",
+        "objet": "camera"
+       },
+       {
+        "sur": "photographié",
+        "ecrit": "LA PHOTO",
+        "objet": "camera"
+       }
+      ]
+     },
+     {
+      "type": "detail",
+      "nom": "nous aussi",
+      "dit": "Nous aussi.",
+      "temps": [
+       {
+        "ecrit": "NOUS AUSSI",
+        "objet": "camera"
+       }
+      ]
+     },
+     {
+      "type": "liste",
+      "nom": "le truc",
+      "dit": "Alors voici le truc : près de la fenêtre, sans flash, et vite.",
+      "temps": [
+       {
+        "ecrit": "LE TRUC"
+       },
+       {
+        "sur": "près",
+        "ecrit": "près de la fenêtre"
+       },
+       {
+        "sur": "flash",
+        "ecrit": "sans flash, et vite"
+       }
+      ],
+      "fond": "papier"
+     },
+     {
+      "type": "frappe",
+      "nom": "une photo",
+      "dit": "Une photo, pas douze. C'est meilleur chaud.",
+      "temps": [
+       {
+        "ecrit": "UNE PHOTO",
+        "objet": "camera"
+       },
+       {
+        "sur": "chaud",
+        "ecrit": "BIEN CHAUD",
+        "objet": "plat"
+       }
+      ]
+     },
+     {
+      "type": "appel",
+      "nom": "la fin",
+      "dit": "Commentez PHOTO, je vous montre l'angle qui marche avec {plat}.",
+      "mot": "PHOTO",
+      "verbe": "Commentez",
+      "objet": "camera",
+      "temps": [
+       {}
+      ]
+     }
+    ],
+    "objets3d": {
+     "cloche": {
+      "face": [
+       12,
+       -24,
+       0
+      ],
+      "pieces": [
+       {
+        "nom": "cloche",
+        "ecart": [
+         0,
+         1.2,
+         0
+        ],
+        "pieces": [
+         {
+          "forme": "tour",
+          "profil": [
+           [
+            0.98,
+            -0.1
+           ],
+           [
+            0.978,
+            -0.044
+           ],
+           [
+            0.974,
+            0.012
+           ],
+           [
+            0.966,
+            0.068
+           ],
+           [
+            0.955,
+            0.123
+           ],
+           [
+            0.942,
+            0.177
+           ],
+           [
+            0.925,
+            0.23
+           ],
+           [
+            0.905,
+            0.283
+           ],
+           [
+            0.883,
+            0.334
+           ],
+           [
+            0.858,
+            0.384
+           ],
+           [
+            0.83,
+            0.432
+           ],
+           [
+            0.799,
+            0.479
+           ],
+           [
+            0.766,
+            0.523
+           ],
+           [
+            0.731,
+            0.566
+           ],
+           [
+            0.693,
+            0.607
+           ],
+           [
+            0.653,
+            0.646
+           ],
+           [
+            0.611,
+            0.682
+           ],
+           [
+            0.567,
+            0.716
+           ],
+           [
+            0.521,
+            0.747
+           ],
+           [
+            0.474,
+            0.775
+           ],
+           [
+            0.425,
+            0.801
+           ],
+           [
+            0.375,
+            0.824
+           ],
+           [
+            0.324,
+            0.844
+           ],
+           [
+            0.271,
+            0.861
+           ],
+           [
+            0.218,
+            0.875
+           ],
+           [
+            0.164,
+            0.886
+           ],
+           [
+            0.11,
+            0.894
+           ],
+           [
+            0.055,
+            0.898
+           ],
+           [
+            0.0,
+            0.9
+           ]
+          ],
+          "mat": "acier"
+         },
+         {
+          "forme": "tour",
+          "profil": [
+           [
+            1.0,
+            -0.12
+           ],
+           [
+            1.04,
+            -0.1
+           ],
+           [
+            1.04,
+            -0.05
+           ],
+           [
+            0.98,
+            -0.03
+           ]
+          ],
+          "mat": "or"
+         },
+         {
+          "forme": "tour",
+          "profil": [
+           [
+            0,
+            0.88
+           ],
+           [
+            0.05,
+            0.9
+           ],
+           [
+            0.05,
+            0.97
+           ],
+           [
+            0.12,
+            1.03
+           ],
+           [
+            0.12,
+            1.12
+           ],
+           [
+            0.05,
+            1.17
+           ],
+           [
+            0,
+            1.18
+           ]
+          ],
+          "mat": "or"
+         }
+        ]
+       },
+       {
+        "nom": "assiette",
+        "ecart": [
+         0,
+         -0.4,
+         0
+        ],
+        "forme": "tour",
+        "profil": [
+         [
+          0,
+          -0.24
+         ],
+         [
+          0.62,
+          -0.24
+         ],
+         [
+          0.7,
+          -0.2
+         ],
+         [
+          1.28,
+          -0.1
+         ],
+         [
+          1.32,
+          -0.07
+         ],
+         [
+          1.27,
+          -0.06
+         ],
+         [
+          0.7,
+          -0.14
+         ],
+         [
+          0,
+          -0.16
+         ]
+        ],
+        "mat": "porcelaine"
+       }
+      ]
+     }
+    }
+   }
   }
  ],
  "essai": true,
