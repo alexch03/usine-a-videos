@@ -1,5 +1,7 @@
 # L'usine à vidéos
 
+**English: [The Video Studio, README in English](README_EN.md).** One sentence to Claude, and a vertical video edits itself in front of you. Free, on your own computer.
+
 **Vous écrivez une phrase à votre Claude. Une vidéo verticale se monte sous vos yeux : le texte, la voix, les objets en 3D, la musique, les sous-titres.** Elle tourne sur votre ordinateur. Gratuite, sans limite de vidéos.
 
 <p align="center"><img src="images/montre.gif" width="300" alt="Une montre en 3D s'ouvre pièce par pièce, puis la caméra entre dans ses rouages"></p>
@@ -15,6 +17,8 @@
 > Fais-moi une vidéo sur mon salon de coiffure.
 
 Claude vous demande votre accord, installe ce qui manque (1 à 2 Go, une seule fois), écrit la vidéo, la monte devant vous et vous donne le fichier. Il faut un abonnement Claude qui comprend Claude Code, et Google Chrome.
+
+Pas d'idée ? **[140 phrases prêtes à copier, par métier](https://kibernai.ch/usine/phrases?utm_source=github)** : restaurant, coiffure, fleuriste, garage, créateur de contenu, boutique en ligne…
 
 Sans Claude, l'usine s'ouvre aussi seule (`INSTALLER.cmd` sous Windows) : le bouton « Mon IA » accepte une autre IA, même un modèle gratuit qui tourne chez vous.
 

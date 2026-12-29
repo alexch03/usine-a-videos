@@ -452,22 +452,25 @@ def essai(a):
     from playwright.sync_api import sync_playwright
     d, F, _ = ecrire_donnees(a.nom)
     (d / "sortie").mkdir(exist_ok=True)
-    with Garde(90), sync_playwright() as p:
+    petite = lambda x, taille: Image.open(io.BytesIO(x)).resize(taille)
+    with Garde(90) as garde, sync_playwright() as p:
         n, g, etat = page(p, a.nom, "vertical")
         S = g.evaluate("PLAN.S.map(s=>({q:s.q,b:s.b}))")
         T = [((s["q"] + [s["b"]])[j] * .25 + (s["q"] + [s["b"]])[j + 1] * .75) for s in S for j in range(len(s["q"]))]
-        im = []
-        for t in T:
-            g.evaluate(f"render({t})")
-            im.append(Image.open(io.BytesIO(g.screenshot(type="jpeg", quality=88))).resize((324, 576)))
-        avis = etat["avis"] + controle_page(g) + oublis(F)
+        n, g, im = photos(p, a.nom, "vertical", n, g, T, garde)
+        for _ in range(3):
+            controle = controle_page(g)
+            garde.vivant()
+            if not g.evaluate(PERDUE):
+                break
+            n.close()
+            n, g, _ = page(p, a.nom, "vertical")
+        avis = etat["avis"] + controle + oublis(F)
         n.close()
         n, g, _ = page(p, a.nom, "studio")
-        ec = []
-        for t in (2.6, g.evaluate("CONS") + T[0]):
-            g.evaluate(f"render({t})")
-            ec.append(Image.open(io.BytesIO(g.screenshot(type="jpeg", quality=90))).resize((984, 554)))
+        n, g, ec = photos(p, a.nom, "studio", n, g, [2.6, g.evaluate("CONS") + T[0]], garde)
         n.close()
+    im, ec = [petite(x, (324, 576)) for x in im], [petite(x, (984, 554)) for x in ec]
     c = 6
     P = Image.new("RGB", (c * 330 + 6, -(-len(im) // c) * 582 + 566), "#6b6b6b")
     for i, x in enumerate(ec):
@@ -477,6 +480,32 @@ def essai(a):
     P.save(d / "sortie/essai.jpg", quality=88)
     print(f"✓ films/{a.nom}/sortie/essai.jpg  ({len(S)} scènes, {T[-1]:.0f} s)")
     dire(avis)
+
+
+def photos(p, nom, forme, n, g, temps, garde):
+    """Des images fixes du film. La carte graphique lâche parfois sans erreur, et l'image sort noire : on rouvre et on refait les dernières."""
+    V, reprises = [], 0
+    while len(V) < len(temps):
+        try:
+            g.evaluate(f"render({temps[len(V)]})")
+            V.append(g.screenshot(type="jpeg", quality=90))
+            if len(V) == len(temps):
+                g.wait_for_timeout(300)          # le navigateur apprend la perte avec un peu de retard
+            perdue = g.evaluate(PERDUE)
+        except Exception as e:
+            if "Timeout" not in type(e).__name__:
+                raise
+            perdue = True
+        garde.vivant()
+        if perdue:
+            reprises += 1
+            if reprises > 5:
+                sys.exit(Garde.MUET)
+            del V[-3:]
+            n.close()
+            n, g, _ = page(p, nom, forme)
+            garde.vivant()
+    return n, g, V
 
 
 def controle_page(g):
@@ -503,24 +532,57 @@ def dire(avis):
         print("✓ Contrôle : rien à corriger.")
 
 
+# La carte graphique lâche parfois en plein dessin. Le navigateur continue alors sans aucune erreur, mais tout ce qui est en 3D est vide (arrivé le 29.12.2026 : 120 images, dont l'appel final).
+PERDUE = "!!((typeof D3 == 'object' && D3 && D3.g.getContext().isContextLost()) || (ctx.isContextLost && ctx.isContextLost()))"
+
+
 def morceau(a):
+    from collections import deque
     from playwright.sync_api import sync_playwright
     with Garde(60) as garde, sync_playwright() as p:
-        n, g, _ = page(p, a.nom, a.forme)
-        x = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "image2pipe", "-framerate", str(IPS), "-c:v", "mjpeg", "-i", "-", "-vf", "scale=out_color_matrix=bt709:in_range=pc:out_range=tv,format=yuv420p", "-c:v", "libx264", "-preset", "medium", "-crf", "16", "-maxrate", "16M", "-bufsize", "32M",
-                              "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", a.sortie], stdin=subprocess.PIPE)
-        g.evaluate("typeof RENDU == 'object' && (RENDU.passes = 16)")      # à l'export, seize poses par image : le flou de mouvement et la netteté
-        for i in range(a.debut, a.fin):
-            g.evaluate(f"render({i / IPS})")
+        def ouvre():
+            n, g, _ = page(p, a.nom, a.forme)
+            g.evaluate("typeof RENDU == 'object' && (RENDU.passes = 16)")      # à l'export, seize poses par image : le flou de mouvement et la netteté
+            garde.vivant()
+            return n, g
+
+        def ecrit(image):
             try:
-                x.stdin.write(g.screenshot(type="jpeg", quality=95))
+                x.stdin.write(image)
             except OSError:                      # FFmpeg s'est arrêté : son message est déjà à l'écran, on recommence ce morceau
                 sys.exit(Garde.MUET)
-            except Exception as e:               # une photo qui n'arrive pas en trente secondes : la puce graphique est débordée, on recommence ce morceau
+
+        n, g = ouvre()
+        x = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "image2pipe", "-framerate", str(IPS), "-c:v", "mjpeg", "-i", "-", "-vf", "scale=out_color_matrix=bt709:in_range=pc:out_range=tv,format=yuv420p", "-c:v", "libx264", "-preset", "medium", "-crf", "16", "-maxrate", "16M", "-bufsize", "32M",
+                              "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", a.sortie], stdin=subprocess.PIPE)
+        main, i, reprises = deque(), a.debut, 0  # les huit dernières images restent en main : le navigateur apprend la perte avec un peu de retard
+        while i < a.fin:
+            try:
+                g.evaluate(f"render({i / IPS})")
+                main.append((i, g.screenshot(type="jpeg", quality=95)))
+                if i == a.fin - 1:               # la dernière image : on laisse au navigateur le temps d'apprendre une perte
+                    g.wait_for_timeout(300)
+                perdue = g.evaluate(PERDUE)
+            except Exception as e:               # une photo qui n'arrive pas en trente secondes : la puce graphique est débordée, on rouvre aussi
                 if "Timeout" not in type(e).__name__:
                     raise
-                sys.exit(Garde.MUET)
+                perdue = True
+            if perdue:                           # on rouvre, et on refait depuis la plus ancienne image encore en main
+                i, reprises = main[0][0] if main else i, reprises + 1
+                if reprises > 5:
+                    sys.exit(Garde.MUET)
+                print(f"· La carte graphique a lâché à l'image {i} : je rouvre et je reprends là.", flush=True)
+                main.clear()
+                garde.vivant()
+                n.close()
+                n, g = ouvre()
+                continue
+            i += 1
+            if len(main) > 8:
+                ecrit(main.popleft()[1])
             garde.vivant()
+        for _, image in main:
+            ecrit(image)
         x.stdin.close()
         code = x.wait()
     sys.exit(Garde.MUET if code else 0)

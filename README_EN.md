@@ -12,6 +12,8 @@ In the Claude app, open this folder in the "Code" tab and write:
 
 Claude installs what is missing, writes the video in English, builds it in front of you in the page that opens, checks it and exports the MP4. Everything stays editable in the page. The instructions Claude follows are at the top of [CLAUDE.md](CLAUDE.md) ("If the person writes in English").
 
+No idea what to ask? **[140 sentences ready to copy, sorted by job](https://kibernai.ch/usine/phrases-en?utm_source=github)**: restaurant, hair salon, florist, garage, content creator, online shop…
+
 To use it from Claude Desktop: run `python atelier.py claude --langue en`, then follow the two lines it prints.
 
 ## Install it yourself (Windows)
