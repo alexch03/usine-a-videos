@@ -165,6 +165,8 @@ def solide(*a, essais=3, **k):
 
 def navigateur(p):
     args = ["--allow-file-access-from-files", "--disable-web-security", "--disable-lcd-text"]
+    if sys.platform == "linux":                  # sans ça, Chromium dessine la 3D avec le processeur : une planche ne finit pas en quatre minutes (mesuré le 29.12.2026)
+        args += ["--use-angle=gl-egl", "--enable-gpu", "--ignore-gpu-blocklist"]
     for canal in ("chrome", "msedge", None):
         try:
             return p.chromium.launch(channel=canal, args=args) if canal else p.chromium.launch(args=args)
@@ -514,6 +516,10 @@ def morceau(a):
                 x.stdin.write(g.screenshot(type="jpeg", quality=95))
             except OSError:                      # FFmpeg s'est arrêté : son message est déjà à l'écran, on recommence ce morceau
                 sys.exit(Garde.MUET)
+            except Exception as e:               # une photo qui n'arrive pas en trente secondes : la puce graphique est débordée, on recommence ce morceau
+                if "Timeout" not in type(e).__name__:
+                    raise
+                sys.exit(Garde.MUET)
             garde.vivant()
         x.stdin.close()
         code = x.wait()
@@ -535,7 +541,7 @@ def film(a):
         n.close()
     avance = P["CONS"] if forme == "studio" else 0
     (s / "plan.json").write_text(json.dumps(P, ensure_ascii=False), encoding="utf-8")
-    N, K = round((avance + P["DUR"]) * IPS), max(1, min(6, (os.cpu_count() or 2) // 2))
+    N, K = round((avance + P["DUR"]) * IPS), int(os.environ.get("ATELIER_A_LA_FOIS") or max(1, min(6, (os.cpu_count() or 2) // 2)))
     print(f"{N} images à dessiner, {K} à la fois…", flush=True)
     L = [(k * N // K, (k + 1) * N // K, tmp / f"m{k}.mp4") for k in range(K)]
     with ThreadPoolExecutor(K) as file:

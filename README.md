@@ -96,7 +96,7 @@ La suite, scène par scène : [GUIDE.md](GUIDE.md). Les règles de fabrication :
 
 ## In English
 
-One sentence to your Claude, one vertical video edited in front of you: script, voice, 3D objects, music and subtitles, all on your own computer. Free, no video limit. The app and its voices are in French for now. Download the folder, open it in the Claude app (Code tab), and ask for a video.
+One sentence to your Claude, one vertical video edited in front of you: script, voice, 3D objects, music and subtitles, all on your own computer. Free, no video limit. Ask in English and you get an English video, with an American voice; the app itself switches to English too. Download the folder, open it in the Claude app (Code tab), and ask for a video. Read on: [README_EN.md](README_EN.md). Lite is free forever; what Premium adds is on [kibernai.ch/usine/en](https://kibernai.ch/usine/en?utm_source=github).
 
 ## Une question, une idée, un défaut
 
