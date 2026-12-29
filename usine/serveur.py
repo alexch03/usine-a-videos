@@ -193,10 +193,15 @@ def dossier(nom, sujet, photos):
 
 
 
-def mise_du_pack(d, sujet):
+def mise_du_pack(d, sujet, D):
     """La mise en scène livrée avec une vidéo de pack, seulement si elle dit exactement le texte demandé : un texte retouché repasse par l'IA."""
     m = d.get("mise"); mots = lambda t: re.findall(r"\w+", str(t).lower())
-    return m if isinstance(m, dict) and isinstance(m.get("scenes"), list) and mots(" ".join(str(s.get("dit", "")) for s in m["scenes"] if isinstance(s, dict))) == mots(sujet) else None
+    ok = isinstance(m, dict) and isinstance(m.get("scenes"), list) and mots(" ".join(str(s.get("dit", "")) for s in m["scenes"] if isinstance(s, dict))) == mots(sujet)
+    if not ok: return None
+    if vues := photos(D):      # la vraie assiette, si la personne a ajouté sa photo : elle prend la place de l'objet 3D dans les gros plans du plat
+        for s in m["scenes"]:
+            if s.get("type") == "detail" and any(t.get("plat") for t in s["temps"]): s["type"] = "photo"; s["temps"] = [{**{k: v for k, v in t.items() if k in ("sur", "ecrit")}, "image": "produit" if "produit" in vues else next(iter(vues)), "place": "haut"} for t in s["temps"]]
+    return m
 
 
 def tete_de(D, nom, objet="", accent="", titre="", marque="", couvertures=None, heros="", objets3d=None, langue="fr"):
@@ -240,8 +245,8 @@ def creer(d, dit):
     scen = EN_.SCENARISTE if lg == "en" else (ICI / "scenariste.md").read_text(encoding="utf-8")
     t = "\n".join(phrases(sujet)) if sien else ""; u = ""
     P0 = photos(D); rec = d.get("recette") or "auto"; rec = None if sien or P0 or rec == "libre" or (d.get("objet") or "auto") not in ("auto", "3d", *EN3D) else RECETTES.get(rec) or RECETTES[choisit_recette(base)]
-    if (mise := mise_du_pack(d, sujet)):      # une vidéo d'un pack métier arrive avec sa mise en scène : aucune IA à appeler
-        dit(e="lignes", L=[s["dit"] for s in mise["scenes"]]); dit(e="agent", a="scènes", m="reprend la mise en scène du pack"); V = Parleur(D, voix, dit, lg); dit(e="film", F=tete_de(D, nom, "", d.get("couleur") or mise["accent"], sujet.split(".")[0][:34], d.get("marque"), None, mise["heros"], mise.get("objets3d"), lg) | dict(mise=True), suites=suites(D), photos={})
+    if (mise := mise_du_pack(d, sujet, D)):      # une vidéo d'un pack métier arrive avec sa mise en scène : aucune IA à appeler
+        dit(e="lignes", L=[s["dit"] for s in mise["scenes"]]); dit(e="agent", a="scènes", m="reprend la mise en scène du pack"); V = Parleur(D, voix, dit, lg); dit(e="film", F=tete_de(D, nom, "", d.get("couleur") or mise["accent"], sujet.split(".")[0][:34], d.get("marque"), None, mise["heros"], mise.get("objets3d"), lg) | dict(mise=True), suites=suites(D), photos=photos(D))
         for n, s in enumerate(mise["scenes"]): V.ajoute(n, s["dit"]); dit(e="scene", i=n, s=s)
         dit(e="compte", n=len(mise["scenes"])); V.attend(); V.Q.put(None); dit(e="fin", s=round(time.time() - t0, 1)); return
     if rec: dit(e="agent", a="scènes", m=f"recette : {rec['nom'].lower()}"); base += texte_recette(rec) + ("\n" + EN_.RECETTE if lg == "en" else "")

@@ -376,5 +376,17 @@
  "calme": "calm",
  "coupes": "cuts",
  "La voix ne s’est pas lancée : cette vidéo est muette. Fermez l’usine, relancez INSTALLER, puis recommencez.": "The voice didn’t start, so this video is silent. Close the studio, run INSTALL again, then try once more.",
- "la voix ne s’est pas lancée": "the voice didn’t start"
+ "la voix ne s’est pas lancée": "the voice didn’t start",
+ "Mon métier": "My trade",
+ "Restaurant : trois vidéos offertes": "Restaurant: three free videos",
+ "Restaurant : {} vidéos prêtes": "Restaurant: {} videos ready",
+ "Remplissez les cases une fois. Cliquez sur « Fabriquer » : la vidéo se monte, mot pour mot.": "Fill in the boxes once. Click “Make”: the video builds itself, word for word.",
+ "Jour {}. {}": "Day {}. {}",
+ "✓ Jour {}. {}": "✓ Day {}. {}",
+ "À vérifier : {}": "Check first: {}",
+ "À remplir : {}": "Fill in: {}",
+ "Les {} vidéos, une par jour pendant un mois, et sans signature.": "All {} videos, one a day for a month, with no signature.",
+ "Prendre le pack": "Get the pack",
+ "Votre pack est payé, mais il n'a pas pu être téléchargé. Vérifiez Internet, puis rouvrez cette fenêtre.": "Your pack is paid for, but it couldn’t be downloaded. Check your connection, then open this window again.",
+ "reprend la mise en scène du pack": "uses the pack’s ready-made staging"
 }
