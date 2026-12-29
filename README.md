@@ -20,6 +20,10 @@ Sans Claude, l'usine s'ouvre aussi seule (`INSTALLER.cmd` sous Windows) : le bou
 
 Le guide complet, avec des phrases à copier et des débuts de vidéos : **[kibernai.ch/pub/studio](https://kibernai.ch/pub/studio?utm_source=github)**
 
+## Lite ou Premium
+
+Ce dossier est la version **Lite** : toute l'usine, gratuite, autant de vidéos que vous voulez. Une petite signature, « Fait avec Kibernai », apparaît sur les deux dernières secondes. **Premium** met votre marque à la place, ouvre les séries et les trente vidéos de restaurant déjà écrites : [kibernai.ch/usine](https://kibernai.ch/usine/?utm_source=github#prix).
+
 ## Ce qu'elle sait faire
 
 - **Vingt-sept objets en 3D** avec de vraies matières : cuir, laiton, verre, pain, bois, pétales. Claude en fabrique d'autres, pièce par pièce, si le vôtre manque.
