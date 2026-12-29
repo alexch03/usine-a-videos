@@ -440,7 +440,8 @@ def voix(a):
     if not Path(a.fichier).is_file():
         stop(f"Enregistrement introuvable : {a.fichier}")
     F, d = lire(a.nom), dossier(a.nom)
-    r = V.caler(Path(a.fichier), [m for s in F["scenes"] for m in mots(s["dit"])], d, a.modele, F.get("langue", "fr"))
+    O = mots(F.get("ouverture") or "")
+    r = V.caler(Path(a.fichier), O + [m for s in F["scenes"] for m in mots(s["dit"])], d, a.modele, F.get("langue", "fr"), len(O))
     print(f"✓ Voix calée : {r['duree']:.1f} s, texte reconnu à {r['juste'] * 100:.0f} %.")
     if r["juste"] < .9:
         print("⚠ Ce que vous avez dit s'éloigne du texte écrit. Entendu :\n  " + r["entendu"])

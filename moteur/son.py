@@ -38,7 +38,8 @@ def fabriquer(D, voix, sortie, K):
     b = 60 / 118; ACC = [(45, 57, 60, 64), (41, 57, 60, 65), (48, 55, 60, 64), (43, 55, 59, 62)]
     if K:                                        # chaque élément posé fait un petit bruit, à son instant réel ; ça accélère, puis silence net
         V = DUR / (K - .35)
-        for k, e in enumerate(D["E"]): pose(BR, tic(700 + 260 * e["p"] + 300 * h1(k + 9)), e["a"] / V + .12 + .18 * h1(k), .34, .8 * (h1(k + 3) - .5))
+        parle = bool(D.get("ouverture") and voix); saute = max(1, round(len(D["E"]) / (26 * K))) if parle else 1      # une voix parle par-dessus : jamais plus de 26 petits bruits par seconde, et plus bas
+        for k, e in enumerate(D["E"][::saute]): pose(BR, tic(700 + 260 * e["p"] + 300 * h1(k + 9)), e["a"] / V + .12 + .18 * h1(k), .22 if parle else .34, .8 * (h1(k + 3) - .5))
         t = ti(K - .1); n = g.normal(0, 1, len(t)); u = t / (K - .1); pose(MU, (F(n, (300, 1500), "band") * (1 - u) + F(n, (1500, 7000), "band") * u) * u ** 2.4 * .5 * np.minimum(1, (1 - u) / .015), 0)
         i = 0
         while i * b < K - .25: z = i * b; pose(MU, kick(), z, .8); pose(MU, hat(.02), z + b / 2, .12); pose(MU, basse(33 + [0, 0, 3, 5][i // 4 % 4], b * .45), z + b / 2, .22); i += 1
@@ -69,7 +70,9 @@ def fabriquer(D, voix, sortie, K):
         elif n == "cran": pose(BR, clap(), K + t, .4 * v); pose(BR, impact(), K + t, .6 * v)
     VX = np.zeros(N)
     if voix:
-        v, s = sf.read(voix); v = v if v.ndim == 1 else v.mean(1); v = F(resample_poly(v, SR, s) if s != SR else v, 85, "high"); k0 = int(K * SR); v = v[:N - k0]; VX[k0:k0 + len(v)] = v; VX /= np.sqrt(np.mean(VX[np.abs(VX) > .02] ** 2)) / .14
+        v, s = sf.read(voix); v = v if v.ndim == 1 else v.mean(1); k0 = int(K * SR)
+        if D.get("ouverture") and K: o, _ = sf.read(voix.with_name("ouverture.wav")); v = np.concatenate([o if o.ndim == 1 else o.mean(1), v]); k0 -= round(len(o) * SR / s)      # la phrase dite pendant la construction finit là où le film commence
+        v = F(resample_poly(v, SR, s) if s != SR else v, 85, "high"); v = v[:N - k0]; VX[k0:k0 + len(v)] = v; VX /= np.sqrt(np.mean(VX[np.abs(VX) > .02] ** 2)) / .14
     env = np.sqrt(F(VX ** 2, 6).clip(0)); d = (env / .08).clip(0, 1)[:, None]; fin = np.minimum(1, (FIN - np.arange(N) / SR) / .25).clip(0, 1)[:, None]
     m = (VX[:, None] * .85 + MU * (.22 if D.get("musique", True) else 0) * (1 - .52 * d) + BR * .40 * (1 - .35 * d)) * fin
     brut = sortie.with_name(sortie.stem + "-brut.wav"); sf.write(brut, np.tanh(m * 1.1) / 1.1, SR)

@@ -74,7 +74,7 @@ Et `dossiers`, avec ou sans objet : une pile de dossiers, puis une fiche qui s'o
 `films/cafetiere/film.json` montre les scènes avec objet, `moteur/modeles/` les autres. Copiez-y ce qui vous plaît.
 
 ### Les réglages du film
-`marque` et `initiale` (en haut à gauche de l'écran), `titre` (le nom du projet), `couleurs.accent` (tout le reste s'en déduit ; `nuit`, `papier` et `lueur` se règlent aussi), `equipe` (le mot « tâches » de l'écran), `sous_titres` (`false` pour les ajouter vous-même après), `fin` (secondes gardées après le dernier mot, 1.4), `construction` (secondes d'assemblage au début de l'écran, 5.6), `langue` (`fr`, `en`, `de`…).
+`marque` et `initiale` (en haut à gauche de l'écran), `titre` (le nom du projet), `couleurs.accent` (tout le reste s'en déduit ; `nuit`, `papier` et `lueur` se règlent aussi), `equipe` (le mot « tâches » de l'écran), `ouverture` (une phrase courte, dite pendant que l'écran se monte, avant la première scène), `sous_titres` (`false` pour les ajouter vous-même après), `fin` (secondes gardées après le dernier mot, 1.4), `construction` (secondes d'assemblage au début de l'écran, 5.6), `langue` (`fr`, `en`, `de`…).
 
 ## 4. Le texte
 - 55 à 75 mots pour 20 à 28 secondes. Avant la voix, la durée affichée est une estimation, à 20 % près ; `voix` donne la vraie.

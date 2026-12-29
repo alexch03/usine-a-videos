@@ -43,7 +43,8 @@ def rapprocher(ecrits, entendus, duree):
 
 
 # Ne jamais donner le texte d'avance au modèle (initial_prompt) : il croit l'avoir déjà dit et invente une phrase (essai du 28.12.2026 : 16 % juste, contre 99 % sans).
-def caler(fichier, ecrits, d, modele="small", langue="fr"):
+def caler(fichier, ecrits, d, modele="small", langue="fr", avant=0):
+    """avant : combien de mots, au début, appartiennent à l'« ouverture » (dite pendant que l'écran se monte) ; ils partent dans ouverture.wav, juste avant voix.wav."""
     try:
         from faster_whisper import WhisperModel
     except ImportError:
@@ -70,9 +71,20 @@ def caler(fichier, ecrits, d, modele="small", langue="fr"):
     entendu = " ".join(s.text.strip() for s in S)
     if juste < .6:
         raise SystemExit(f"\n✗ Je ne retrouve pas votre texte dans l'enregistrement (reconnu à {juste * 100:.0f} %). Entendu :\n  {entendu}\nRelisez le texte exact (python atelier.py texte …), sans bruit de fond, ou essayez : --modele large-v3-turbo")
+    ouverture, o = None, d / "ouverture.wav"
+    if avant:                                    # une seule prise, coupée dans le silence : le ton reste le même d'un morceau à l'autre
+        t = max(M[avant - 1][2] + .04, M[avant][1] - .16)
+        ouverture = dict(mots=M[:avant], duree=round(t, 3))
+        z, y = y[:int(t * sr)], y[int(t * sr):]
+        M = [[m, round(max(0, a - t), 3), round(b - t, 3)] for m, a, b in M[avant:]]
     k = int(sr * .03)
     env = [round(float(np.abs(y[i:i + k]).max() / np.abs(y).max()), 2) for i in range(0, len(y), k)]
     r = dict(mots=M, env=env, juste=juste, duree=len(y) / sr, entendu=entendu)
+    if ouverture:
+        r["ouverture"] = ouverture
+        sf.write(o, z, sr)
+    else:
+        o.unlink(missing_ok=True)
     sf.write(w, y, sr)                           # seulement maintenant : un refus ne touche pas à la voix d'avant
     (d / "voix.json").write_text(json.dumps(r, ensure_ascii=False), encoding="utf-8")
     return r
