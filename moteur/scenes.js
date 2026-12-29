@@ -205,7 +205,7 @@ appel: { geste: 'monte', dessin(t, s) {
   const u = t - s.q[0], n = s.mot || '', avec = existe(an(s).split(':')[0]);
   if (avec) zoom(540, 800, 1 + u * .012, () => objet(an(s), u * 30 + 2, 540, 690, 1));
   const L = [].concat(s.temps[0].ecrit || []), z = avec ? 104 : 190; detache(() => titre(L, (avec ? 1290 : 800) - (L.length - 1) * z * 1.04, z, BLANC, s.q[0] + .2, t));      // deux lignes montent, elles ne passent pas sous le bouton
-  bouton(540, 1450, ressort(u - .4), s.verbe || (FILM && FILM.langue == 'en' ? 'Comment' : 'Commentez'), n.slice(0, Math.max(0, (u - .62) / .055 | 0)), n);
+  bouton(540, 1430, ressort(u - .4), s.verbe || (FILM && FILM.langue == 'en' ? 'Comment' : 'Commentez'), n.slice(0, Math.max(0, (u - .62) / .055 | 0)), n);
   poussiere(t, 1);
 } },
 };

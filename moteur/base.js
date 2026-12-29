@@ -82,10 +82,11 @@ function bouton(x, y, e, verbe, s, fini) {
   ctx.shadowColor = voile(ACCENT_CLAIR, .5); ctx.shadowBlur = 50; R(-w / 2, -78, w, 156, 44, BLANC); ctx.shadowBlur = 0; T(verbe, -w / 2 + 40, 24, 66, ENCRE, { w: 700, ls: -2.5 });
   const q = -w / 2 + a + 66; ctx.font = '900 66px Inter'; ctx.letterSpacing = '-1px'; const c = ctx.measureText(s).width; if (s) R(q, -52, c + 44, 104, 20, ACCENT); T(s, q + 22, 24, 66, SUR_ACCENT, { w: 900, ls: -1 }); if (s.length < fini.length) { ctx.fillStyle = ENCRE; ctx.fillRect(q + 26 + c, -36, 6, 72) } ctx.restore();
 }
+// Mesuré sur un téléphone le 29.12.2026 : Instagram pose le nom du compte à partir de 1 698 px (sur 1 920) et ses boutons à droite de 920 px. Les sous-titres finissent donc à 1 638 px et tiennent entre 150 et 930.
 function sousTitres(t) {
   const P = PLAN.P, W = PLAN.W, p = P.find(([a, b], i) => t >= W[a][1] - .06 && t < (P[i + 1] ? W[P[i + 1][0]][1] - .06 : DUR)); if (!p) return; let L = W.slice(p[0], p[1]);
-  while (L.length > 5) { const m = Math.ceil(L.length / 2); L = t >= L[m][1] - .04 ? L.slice(m) : L.slice(0, m) }
-  const clair = FOND != 'nuit', sz = 58, e = 25; ctx.font = `800 ${sz}px Inter`; ctx.letterSpacing = '-1.5px'; const ws = L.map(w => ctx.measureText(w[0]).width), tot = ws.reduce((a, b) => a + b, 0) + e * (L.length - 1), k = Math.min(1, 980 / tot); ctx.save(); ctx.translate(540, 1660); ctx.scale(k, k); let x = -tot / 2;
+  while (L.length > 4) { const m = Math.ceil(L.length / 2); L = t >= L[m][1] - .04 ? L.slice(m) : L.slice(0, m) }
+  const clair = FOND != 'nuit', sz = 58, e = 25; ctx.font = `800 ${sz}px Inter`; ctx.letterSpacing = '-1.5px'; const ws = L.map(w => ctx.measureText(w[0]).width), tot = ws.reduce((a, b) => a + b, 0) + e * (L.length - 1), k = Math.min(1, 780 / tot); ctx.save(); ctx.translate(540, 1615); ctx.scale(k, k); let x = -tot / 2;
   L.forEach((w, i) => { const on = t >= w[1] - .03 && t < (L[i + 1] ? L[i + 1][1] - .03 : w[2] + .25); if (on) R(x - 13, -55, ws[i] + 26, 78, 14, clair ? ENCRE : ACCENT); ctx.shadowColor = clair || on ? 'transparent' : 'rgba(10,6,2,.85)'; ctx.shadowBlur = clair || on ? 0 : 16; if (!on) { ctx.font = `800 ${sz}px Inter`; ctx.letterSpacing = '-1.5px'; ctx.lineJoin = 'round'; ctx.lineWidth = 16; ctx.strokeStyle = clair ? voile(FOND == ACCENT ? ACCENT : FOND == 'papier' ? PAPIER : BLANC, .9) : 'rgba(10,6,2,.72)'; ctx.textAlign = 'left'; ctx.strokeText(w[0], x, 0) } T(w[0], x, 0, sz, on ? (clair ? ACCENT_CLAIR : SUR_ACCENT) : clair ? (FOND == ACCENT ? SUR_ACCENT : ENCRE) : BLANC, { w: 800, ls: -1.5 }); ctx.shadowBlur = 0; x += ws[i] + e }); ctx.restore();
 }
 
