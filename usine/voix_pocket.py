@@ -22,7 +22,7 @@ class Fils:
 sys.modules[TTSModel.__module__].threading = Fils()
 
 LANGUE = sys.argv[1] if len(sys.argv) > 1 else "fr"; m = TTSModel.load_model(language="french" if LEGERE and LANGUE == "fr" else {"fr": "french_24l", "en": "english"}[LANGUE], **({"quantize": True} if LEGERE else {})); P = {}
-if LEGERE: import torch; torch.set_num_threads(os.cpu_count() or 4)
+if LEGERE: import torch; torch.set_num_threads(int(os.environ.get("USINE_VOIX_FILS") or os.cpu_count() or 4))
 def voix(n):
     if n not in P: P[n] = m.get_state_for_audio_prompt(n)
     return P[n]

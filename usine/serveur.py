@@ -265,6 +265,12 @@ def texte_recette(x, lg="fr", offre="", sujet=""):
 Oublie le nombre de lignes demandé plus haut. Ton texte a exactement {len(E)} lignes, une par scène, dans cet ordre. Une ligne peut contenir plusieurs phrases courtes. 58 à 74 mots en tout.
 """ + "\n".join(f"{i}. {q}" for i, (_, q) in enumerate(E, 1)) + "\nRien de faux : si une étape demande un fait que tu n'as pas, dis une vérité simple que chacun peut vérifier chez soi." + fin + ("\n\nTextes réussis avec cette recette, sur d'autres sujets. Prends le ton, le rythme et la précision, jamais les phrases :\n\n" if lg == "fr" else "\n\nGood texts with this recipe, on other topics. Take the tone, the rhythm and the precision, never the sentences:\n\n") + M
 def scenes_recette(x, heros=None): return "UNE SCÈNE PAR LIGNE DU TEXTE, dans l'ordre, avec exactement ces types : " + ", ".join(f"{i}. {t}" for i, (t, _) in enumerate(x["etapes"], 1)) + ("." if heros else f". Bons héros pour cette recette : {x['objets']}.") + " Dans `voyage`, un temps par chose nommée, avec sa \"piece\"." + (' La scène `appel` montre le cadeau : "cadeau": "guide".' if x["id"] == "voyage" else "")
+def dedans(rec, quel, lg):
+    """La ligne où l'objet s'ouvre nomme ses vraies pièces. Sans elles, un food truck de tacos parlait de sa plaque et de ses tickets, et l'image posait ces mots sur la viande (30.12.2026). L'objet se choisit en une seconde : on l'attend."""
+    if rec["id"] not in ("dedans", "voyage"): return ""
+    quel["fil"].join(4); N = pieces(quel["h"]) if quel.get("h") else []
+    if len(N) < 3: return ""
+    return f"\n\nCE QU'ON VOIT QUAND L'OBJET S'OUVRE : {', '.join(N)}. La phrase où il s'ouvre nomme trois ou quatre de ces choses, avec un mot de tous les jours chacune, et ce qu'elle fait pour ton sujet. Elle ne nomme rien d'autre : le reste ne se verrait pas. Pas de numéro devant les lignes." if lg == "fr" else f"\n\nWHAT SHOWS WHEN THE OBJECT OPENS (named in French): {', '.join(N)}. The sentence where it opens names three or four of these, each with a plain everyday English word, and what it does for your topic. It names nothing else: it would not be on screen. No numbers in front of the lines."
 def choisit_recette(base):
     """« Au choix de l'usine » : l'IA lit le sujet et donne un seul mot."""
     t = "".join(pense("Tu choisis la forme d'une vidéo courte. Tu réponds par un seul identifiant de la liste, rien d'autre.", base + "\n\nFormes :\n" + "\n".join(f"- {k} : {x['ligne']} (pour : {x['but']})" for k, x in RECETTES.items()) + "\n\n« voyage » et « dedans » seulement si le sujet est un objet que l'on peut ouvrir. L'identifiant :", t=.7)).lower()
@@ -367,6 +373,12 @@ def choisit_langue(d, *textes):
     return LANG.detecte(" ".join(str(x) for x in textes if x)) or LANG.normalise(d.get("langue_page") or "fr")
 
 
+def orthographe(textes, dit, lg="fr"):
+    """Les mots à l'écran, relus d'un coup : une faute y est écrite en très grand."""
+    J = json.dumps(textes, ensure_ascii=False); t = "".join(pense(EN_.ORTHO, EN_.ORTHO_DEMANDE.format(dit=dit, textes=J), t=0) if lg == "en" else pense("Tu es correcteur. Tu corriges l'orthographe et les mots coupés ou déformés de textes d'écran très courts, sans rien reformuler ni rallonger. Les CAPITALES restent en capitales, avec leurs accents.", "Le texte dit par la voix, pour le contexte : " + dit + "\n\nRends UNIQUEMENT ce tableau JSON corrigé, même nombre d'éléments, même ordre :\n" + J, t=0))
+    L = json.loads(t[t.index("["):t.rindex("]") + 1]); return L if len(L) == len(textes) else textes
+
+
 def creer(d, dit):
     licence.controle_voix(d.get("voix")); sujet = d["sujet"].strip()[:2500]; lg = choisit_langue(d, sujet); nom = nom_de(sujet, lg); sien = len(phrases(sujet)) >= 4 and len(sujet) > 110; D = dossier(nom, sujet, d.get("photos")); voix = voix_de(lg).choix(d.get("voix")); t0 = time.time(); dit(e="projet", nom=nom, langue=lg)
     base = f"Sujet : {sujet}\nCe qu'on sait : {d.get('faits') or 'rien de plus'}\nCe qu'on offre à qui répond : {d.get('offre') or '(rien : proposez seulement de répondre)'}" if lg == "fr" else f"Topic: {sujet}\nWhat we know: {d.get('faits') or EN_.SANS_FAIT}\nWhat we offer to those who reply: {d.get('offre') or EN_.SANS_OFFRE}"
@@ -383,13 +395,14 @@ def creer(d, dit):
         for n, s in enumerate(mise["scenes"]): V.ajoute(n, s["dit"]); dit(e="scene", i=n, s=s)
         dit(e="compte", n=len(mise["scenes"])); V.fini(); V.Q.put(None); dit(e="fin", s=round(time.time() - t0, 1)); return
     if rec: dit(e="agent", a="scènes", m=f"recette : {rec['nom'].lower()}"); base += texte_recette(rec, lg, d.get("offre"), sujet + " " + (sur or {}).get("sujet", "")) + (("\n\nTON SUJET, et rien d'autre : " if lg == "fr" else "\n\nYOUR TOPIC, and nothing else: ") + sujet if d.get("vite") else "") + ("\n" + EN_.RECETTE if lg == "en" else "")
+    if rec and "fil" in quel: base += dedans(rec, quel, lg)
     dit(e="agent", a="texte", m="découpe votre texte" if sien else "cherche l'accroche")
     if d.get("exemple"): t = "\n".join(d["exemple"]["texte"])
     for x in () if sien or d.get("exemple") else pense(scen, base + (EN_.NOTE_TEXTE if lg == "en" else ""), t=.8): t += x; dit(e="texte", d=x)
     if not sien and not d.get("vite"): dit(e="agent", a="contrôle", m="relit le texte")
     for x in () if sien or d.get("vite") else pense(scen, base + ("\n\n# Ton brouillon\n" + t + "\n\n# Ta tâche\nRelis-le comme un inconnu qui fait défiler. Corrige chaque faute de français, chaque chiffre ou durée inventés, chaque phrase molle ou bancale. Garde ce qui claque. La première ligne doit donner envie ou piquer. Rends seulement les lignes finales." if lg == "fr" else "\n\n# Your draft\n" + t + "\n\n# Your task\n" + EN_.RELIRE), t=.4): u += x
     t = u if len(u.splitlines()) > 5 else t
-    L = [re.sub(r"^\s*(?:[-*•]|\d+[.)])\s*", "", x.replace("**", "")).strip(" \"«»") for x in t.splitlines()]; L = [x for x in L if len(x.split()) > 1][:14 if sien else 11]
+    L = [re.sub(r"^\s*(?:[-*•]|\d+[.)]|(?:ligne|line)\s*\d+\s*[:.–-])\s*", "", x.replace("**", ""), flags=re.I).strip(" \"«»") for x in t.splitlines()]; L = [x for x in L if len(x.split()) > 1][:14 if sien else 11]
     if d.get("vite") and not sien:
         while rec and len(L) > len(rec["etapes"]): i = min(range(len(L) - 2), key=lambda i: len(L[i]) + len(L[i + 1])); L[i:i + 2] = [L[i] + " " + L[i + 1]]          # une ligne de trop : les deux plus courtes n'en font qu'une
         dit(e="agent", a="contrôle", m="relit le texte"); L = L if d.get("exemple") else relit(L, sujet, lg)
@@ -734,10 +747,7 @@ class H(http.server.SimpleHTTPRequestHandler):
             if u == "/api/legende":
                 r = en_json("".join(pense("Tu écris la légende Instagram d'une vidéo déjà faite, et le message privé envoyé à ceux qui commentent. Français soigné, vouvoiement, phrases courtes, pas d'emoji en série. Rien d'inventé : ni chiffre, ni avis, ni résultat.", "Le texte de la vidéo : " + " ".join(d["dit"]) + f"\nLe mot à commenter : {d.get('mot') or ''}\nCe qu'on offre : {d.get('offre') or 'une réponse'}\n\nRends UNIQUEMENT ce JSON : {{\"legende\": \"première ligne qui donne envie, puis 2 à 4 lignes utiles, puis la demande, puis 4 mots-dièse précis\", \"reponse\": \"message de 2 à 4 phrases : merci, ce que la personne reçoit avec [votre lien] à l'endroit du lien, puis UNE question simple qui donne envie de répondre\"}}", t=.7)))
                 D = FILMS / re.fullmatch(r"[a-z0-9-]+", d["nom"]).group(0) / "sortie"; D.mkdir(exist_ok=True); (D / "legende.txt").write_text(r["legende"] + "\n\n--- Message à ceux qui commentent\n" + r["reponse"], encoding="utf-8"); return self.rend(r)
-            if u == "/api/orthographe" and lg == "en":
-                t = "".join(pense(EN_.ORTHO, EN_.ORTHO_DEMANDE.format(dit=d["dit"], textes=json.dumps(d["textes"], ensure_ascii=False)), t=0)); L = json.loads(t[t.index("["):t.rindex("]") + 1]); return self.rend(dict(textes=L if len(L) == len(d["textes"]) else d["textes"]))
-            if u == "/api/orthographe":
-                t = "".join(pense("Tu es correcteur. Tu corriges l'orthographe et les mots coupés ou déformés de textes d'écran très courts, sans rien reformuler ni rallonger. Les CAPITALES restent en capitales, avec leurs accents.", "Le texte dit par la voix, pour le contexte : " + d["dit"] + "\n\nRends UNIQUEMENT ce tableau JSON corrigé, même nombre d'éléments, même ordre :\n" + json.dumps(d["textes"], ensure_ascii=False), t=0)); L = json.loads(t[t.index("["):t.rindex("]") + 1]); return self.rend(dict(textes=L if len(L) == len(d["textes"]) else d["textes"]))
+            if u == "/api/orthographe": return self.rend(dict(textes=orthographe(d["textes"], d["dit"], lg)))
             if u == "/api/corriger" and lg == "en":
                 t = "".join(pense(EN_.CONSIGNE + (R / "moteur/consigne.md").read_text(encoding="utf-8"), EN_.CORRIGER.format(scenes="\n".join(f'- scene {x["i"]}: {json.dumps(x["s"], ensure_ascii=False)}\n  defects: {" ; ".join(x["defauts"])}' for x in d["scenes"])), t=.3)); return self.rend(dict(scenes=scenes_dans(t)))
             if u == "/api/corriger":
