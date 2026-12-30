@@ -90,8 +90,8 @@ def respire(s, x):
     """Le dernier texte d'une scène reste au moins 0,8 s à l'écran : s'il tombe sur le dernier mot, la phrase d'après attend un peu (même règle dans moteur/plan.js)."""
     p = (s.get("temps") or [{}])[-1]
     simple = lambda m: re.sub(r"[^a-z0-9']", "", "".join(c for c in unicodedata.normalize("NFD", m.lower()) if unicodedata.category(c) != "Mn").replace("œ", "oe").replace("’", "'"))
-    mot, _, n = str(p.get("sur") or "").replace("’", "'").partition("#")
-    K = [k for k, m in enumerate(map(simple, mots(s.get("dit", "")))) if mot and p.get("ecrit") and simple(mot) in (m, m.split("'")[-1])][int(n or 1) - 1:]
+    mot, _, n = str(p.get("sur") or "").replace("’", "'").partition("#"); c, n, M = simple(mot), int(n or 1) - 1, [(k, m, m.split("'")[-1]) for k, m in enumerate(map(simple, mots(s.get("dit", ""))))]
+    K = ([k for k, m, q in M if c in (m, q)][n:] or [k for k, m, q in M if len(c) > 3 and q.startswith(c)][n:]) if c and p.get("ecrit") else []
     return min(.45, max(0, .8 - (x["duree"] + .11 - x["mots"][K[0]][1]))) if K else 0
 
 

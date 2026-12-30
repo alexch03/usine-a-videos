@@ -22,7 +22,8 @@ function erreurs(F) {
   return E;
 }
 // « mot » ou « mot#2 » pour la deuxième fois ; un bout de mot suffit après une apostrophe (« atelier » trouve « l’atelier »)
-function rang(M, sur) { const [m, n] = String(sur).replace(/’/g, "'").split('#'), c = simple(m); let k = +(n || 1); for (let i = 0; i < M.length; i++)if ((M[i] == c || M[i].split("'").pop() == c) && !--k) return i; return -1 }
+// le mot exact d'abord ; sinon celui qui commence pareil : « Regardez » vaut pour « Regardez-la », « vidéo » pour « vidéos »
+function rang(M, sur) { const [m, n] = String(sur).replace(/’/g, "'").split('#'), c = simple(m), t = f => { let k = +(n || 1); return M.findIndex(x => f(x) && !--k) }, r = t(x => x == c || x.split("'").pop() == c); return r < 0 && c.length > 3 ? t(x => x.split("'").pop().startsWith(c)) : r }
 
 // le dernier texte d'une scène reste au moins 0,8 s à l'écran : s'il tombe sur le dernier mot, la phrase d'après attend un peu (rend les secondes à ajouter ; même règle dans atelier.py)
 function respire(s, v) { const p = (s.temps || []).at(-1), k = p && p.ecrit && p.sur ? rang(mots(s.dit || '').map(simple), p.sur) : -1; return k < 0 || !v.mots[k] ? 0 : Math.min(.45, Math.max(0, .8 - (v.duree + .11 - v.mots[k][1]))) }

@@ -121,12 +121,16 @@ def activer(texte: str) -> dict:
     d = verifier(texte); t = "".join(str(texte).split()); lignes = FICHIER_CLE.read_text(encoding="utf-8").split() if FICHIER_CLE.exists() else []
     if t not in lignes: _ecrire(FICHIER_CLE, "\n".join(lignes + [t]))
     return etat() | dict(ok=True, plan=d["plan"])
+def appel(chemin: str, delai=10):
+    """La page de vente. Cloudflare, devant elle, refuse le nom que Python donne tout seul (« Python-urllib » : erreur 1010, vu le 30.12.2026). Aucune clé ne se posait seule, aucun mois ne se renouvelait : l'usine dit donc son nom."""
+    import urllib.request
+    return urllib.request.urlopen(urllib.request.Request(ACHAT_URL.rstrip("/") + chemin, headers={"User-Agent": "usine-a-videos"}), timeout=delai)
 def attendre(ref: str) -> dict:
     """Déblocage sans copier-coller : la page d'achat a reçu cette référence au hasard ; une fois le paiement confirmé, elle rend la clé (une seule fois) et on l'active seul."""
-    import re, urllib.request, urllib.parse
+    import urllib.parse
     if not re.fullmatch(r"[A-Za-z0-9_-]{20,64}", str(ref or "")): return dict(etat="attente")
     try:
-        with urllib.request.urlopen(ACHAT_URL.rstrip("/") + "/api/cle?app=" + urllib.parse.quote(ref), timeout=10) as r: x = json.load(r)
+        with appel("/api/cle?app=" + urllib.parse.quote(ref)) as r: x = json.load(r)
     except (OSError, ValueError): return dict(etat="attente")                   # pas de réseau, ou pas de réponse : on réessaiera
     if x.get("etat") == "pret":
         try: return activer(x["licence"]) | dict(etat="pret")
@@ -135,7 +139,7 @@ def attendre(ref: str) -> dict:
 def retirer(): FICHIER_CLE.unlink(missing_ok=True)
 def packs() -> list:
     """Les packs métier : le pack entier si sa clé est là (téléchargé une fois, gardé dans usine/packs), sinon les trois films offerts (usine/packs-essai)."""
-    import io, urllib.parse, urllib.request, zipfile
+    import io, urllib.parse, zipfile
     lignes = FICHIER_CLE.read_text(encoding="utf-8").split() if FICHIER_CLE.exists() else []; a_moi = {}; premium = ""
     for t in lignes:
         try: d = verifier(t)
@@ -151,25 +155,28 @@ def packs() -> list:
         elif cle := a_moi.get(n) or premium:
             if not entier.exists():
                 try:
-                    with urllib.request.urlopen(ACHAT_URL.rstrip("/") + f"/telecharger/pack-{n}?cle=" + urllib.parse.quote(cle), timeout=20) as r: z = zipfile.ZipFile(io.BytesIO(r.read()))
+                    with appel(f"/telecharger/pack-{n}?cle=" + urllib.parse.quote(cle), 20) as r: z = zipfile.ZipFile(io.BytesIO(r.read()))
                     _ecrire(entier, z.read(f"{n}.json").decode("utf-8"))
                 except (OSError, ValueError, KeyError, zipfile.BadZipFile): x["souci"] = "Votre pack est payé, mais il n'a pas pu être téléchargé. Vérifiez Internet, puis rouvrez cette fenêtre."
             x = _lire(entier, x)
         rendu.append(x)
     return rendu
+def renouvelee(t: str) -> str:
+    """Au mois seulement : dans les huit jours avant l'échéance (ou après), la clé du mois suivant ; sinon la même. C'est le seul appel fait seul, il n'envoie que la clé. Pas de réseau : la même, et on réessaiera."""
+    import urllib.parse
+    d = verifier(t)
+    if d["plan"] != "mois" or d["x"] - time.time() >= 8 * 86400: return t
+    try:
+        with appel("/api/renouveler?cle=" + urllib.parse.quote(t)) as r: x = json.load(r)
+        return x["licence"] if x.get("etat") == "pret" and verifier(x["licence"])["id"] == d["id"] else t
+    except (OSError, ValueError, KeyError): return t
 def rafraichir():
-    """Au mois seulement : dans les huit jours avant l'échéance (ou après), on redemande la clé du mois suivant. C'est le seul appel fait seul, il n'envoie que la clé. Pas de réseau : on garde l'ancienne et on réessaiera."""
-    import urllib.request, urllib.parse
+    """Les clés au mois de cette copie, remplacées par celles du mois suivant quand c'est l'heure."""
     if not FICHIER_CLE.exists(): return
     lignes = FICHIER_CLE.read_text(encoding="utf-8").split(); neuf = []
     for t in lignes:
-        try: d = verifier(t)
-        except ValueError: neuf.append(t); continue
-        if d["plan"] == "mois" and d["x"] - time.time() < 8 * 86400:
-            try:
-                with urllib.request.urlopen(ACHAT_URL.rstrip("/") + "/api/renouveler?cle=" + urllib.parse.quote(t), timeout=10) as r: x = json.load(r)
-                if x.get("etat") == "pret" and verifier(x["licence"])["id"] == d["id"]: t = x["licence"]
-            except (OSError, ValueError, KeyError): pass
+        try: t = renouvelee(t)
+        except ValueError: pass
         if t not in neuf: neuf.append(t)
     if neuf != lignes: _ecrire(FICHIER_CLE, "\n".join(neuf))
 
