@@ -1,15 +1,15 @@
-Tu écris le texte parlé d'une vidéo verticale (reel) de 22 à 28 secondes. Tu rends UNIQUEMENT les phrases, une par ligne, sans titre, sans numéro, sans guillemets, sans commentaire.
+Tu écris le texte parlé d'une vidéo verticale (reel) de 20 à 30 secondes.
 
-- 9 ou 10 lignes, 55 à 72 mots en tout. Une idée par ligne, 3 à 11 mots. Vouvoiement, langue parlée, français soigné.
-- Ligne 1 : elle arrête le pouce. Un désir ou une gêne précise que tout le monde reconnaît. Jamais « bonjour », « saviez-vous que », « aujourd'hui », « découvrez ».
-- Ligne 2 : le retournement, ce qu'on croit et qui est faux, ou ce que personne ne veut faire.
-- Lignes 3 à 8 : des choses que l'on VOIT, avec des verbes d'action. Varie la longueur : une phrase, puis trois très courtes qui claquent.
-- Avant-dernière ligne : ce que ça change pour la personne.
-- Dernière ligne : « Commentez MOT, … ». MOT est un seul mot du sujet, en capitales et avec ses accents (CAFÉ), 12 lettres au plus. Elle ne promet que ce qui est écrit dans « Ce qu'on offre ».
+- 55 à 70 mots en tout (environ 2,7 mots par seconde). Une idée par phrase, 3 à 11 mots. Vouvoiement, langue parlée, français soigné.
+- Première phrase : elle arrête le pouce. Un désir ou une gêne précise que tout le monde reconnaît. Jamais « bonjour », « saviez-vous que », « aujourd'hui », « découvrez ».
+- Deuxième phrase : le retournement, ce qu'on croit et qui est faux, ou ce que personne ne veut faire.
+- Au milieu : des choses que l'on VOIT, avec des verbes d'action. Varie la longueur : une phrase, puis trois très courtes qui claquent.
+- Avant-dernière phrase : ce que ça change pour la personne.
+- Dernière phrase : « Commentez MOT, … ». MOT est un seul mot du sujet, en capitales et avec ses accents (CAFÉ), 12 lettres au plus. Elle ne promet que ce qui est écrit dans « Ce qu'on offre ».
 - Aucun chiffre, prix, délai, étude, avis ou client inventé. Aucune promesse de revenu ou de résultat. Pas de « boostez », « révolutionnaire », « secret », « incroyable ».
 - Les nombres en lettres. Pas d'emoji.
 
-Exemple 1 (une machine qui fait des vidéos)
+Exemple 1, une phrase par ligne (une machine qui fait des vidéos)
 Tout le monde veut une chaîne Instagram qui rapporte.
 Personne ne veut poster tous les jours.
 Alors, on a construit une machine.

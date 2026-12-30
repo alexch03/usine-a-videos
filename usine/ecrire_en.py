@@ -9,6 +9,7 @@ TITRES = ["Three mistakes", "The right move", "Before, after", "People ask me", 
 SANS_OFFRE = "(nothing: just invite them to reply)"
 SANS_FAIT = "nothing more"
 
+SORTIE = "\n\nYou return ONLY the sentences, one per line (9 or 10 lines), with no title, no numbers, no quotation marks, no comment."
 RELIRE = "Read it like a stranger scrolling. Fix every typo and grammar slip, every invented number or duration, every limp or clumsy sentence. Keep what hits. The first line must make people want to watch, or sting. Return only the final lines."
 NOTE_TEXTE = "\n\nWrite the spoken text in natural American English (\"you\"). Everything that follows about the format keeps its French field names; only what is heard and read is English."
 NOTE_SCENES = "THE FILM IS IN AMERICAN ENGLISH. Write \"langue\": \"en\" in the header. The examples above are French: copy their structure, never their words. \"dit\" and every \"ecrit\" are English (on-screen text in CAPITAL LETTERS); the closing `appel` has \"verbe\": \"Comment\" and an English \"mot\". Spell-check every \"ecrit\"."

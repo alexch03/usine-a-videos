@@ -13,13 +13,13 @@ Speak the person's language, in plain words. They run a business, they are not d
 
 It is the first of these folders that holds both `atelier.py` and `usine/`: the current folder, then `usine-a-videos` in the home folder, then the one the person names.
 
-Found, and it is a git clone: run `git -C <folder> pull --ff-only` once in the conversation, to get the latest version. If that fails, keep going with the version that is there.
+Found, and it is a git clone: run `git -C <folder> fetch --quiet` once in the conversation. If `git -C <folder> log --oneline HEAD..origin/main` shows something, a newer version is out: once the video is done, say in one line what changes and offer to install it. Run `git -C <folder> pull --ff-only` only after their yes: new code on their computer is their decision.
 
 ## 2. Not there yet: install it once
 
 Say this first, in their language, and wait for their yes:
 
-> I'll install The Video Studio in your home folder. It's free. It downloads Python, FFmpeg and a voice, 1 to 2 GB, a few minutes, one time only. OK?
+> I'll install The Video Studio in your home folder. It's free. It downloads Python, FFmpeg and a voice, 1 to 2 GB, a few minutes, one time only, and puts a shortcut on your desktop. OK?
 
 Then get the folder:
 

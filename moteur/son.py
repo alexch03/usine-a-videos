@@ -68,16 +68,24 @@ def fabriquer(D, voix, sortie, K):
         elif n == "alerte": pose(BR, ding(57, .3), K + t, .25 * v); pose(BR, ding(56, .3), K + t + .12, .25 * v)
         elif n in ("ouvre", "ferme"): [pose(BR, metal(.4), K + t + j * .055, .12 * v, (j - 2) * .25) for j in range(5)]
         elif n == "cran": pose(BR, clap(), K + t, .4 * v); pose(BR, impact(), K + t, .6 * v)
-    VX = np.zeros(N)
+    VX = np.zeros(N); EX = np.zeros((N, 2))
     if voix:
         v, s = sf.read(voix); v = v if v.ndim == 1 else v.mean(1); k0 = int(K * SR)
         if D.get("ouverture") and K: o, _ = sf.read(voix.with_name("ouverture.wav")); v = np.concatenate([o if o.ndim == 1 else o.mean(1), v]); k0 -= round(len(o) * SR / s)      # la phrase dite pendant la construction finit là où le film commence
         v = F(resample_poly(v, SR, s) if s != SR else v, 85, "high"); v = v[:N - k0]; VX[k0:k0 + len(v)] = v; VX /= np.sqrt(np.mean(VX[np.abs(VX) > .02] ** 2)) / .14
+    for x in D.get("extraits", []):              # le son propre d'une vidéo montrée dans le film : il parle à la place du narrateur, la musique s'efface dessous
+        y, r = sf.read(sortie.parent.parent / x["fichier"]); y = y if y.ndim == 2 else np.stack([y, y], 1); y = resample_poly(y, SR, r, axis=0) if r != SR else y; k0, n0 = int((K + x["a"]) * SR), int(x.get("de", 0) * SR); y = y[n0:n0 + int((x["b"] - x["a"]) * SR)][:max(0, N - k0)]
+        u = np.arange(len(y)) / SR; EX[k0:k0 + len(y)] += y * (np.minimum(1, u / .02) * np.minimum(1, (len(y) / SR - u) / .12).clip(0, 1))[:, None] * x.get("volume", 1)
     env = np.sqrt(F(VX ** 2, 6).clip(0)); d = (env / .08).clip(0, 1)[:, None]; fin = np.minimum(1, (FIN - np.arange(N) / SR) / .25).clip(0, 1)[:, None]
-    m = (VX[:, None] * .85 + MU * (.22 if D.get("musique", True) else 0) * (1 - .52 * d) + BR * .40 * (1 - .35 * d)) * fin
+    if D.get("fond"):                            # une vraie musique à la place de la pulsation fabriquée ici : elle tourne en boucle, plus bas dès que quelqu'un parle
+        y, r = sf.read(sortie.parent.parent / D["fond"]); y = y if y.ndim == 2 else np.stack([y, y], 1); y = resample_poly(y, SR, r, axis=0) if r != SR else y; y = np.tile(y, (-(-N // len(y)), 1))[:N]; MU = y / (np.sqrt(np.mean(y ** 2)) + 1e-9) * .14 * D.get("volume_fond", 1.6)
+    de = (np.sqrt(F(EX.mean(1) ** 2, 6).clip(0)) / .02).clip(0, 1)[:, None]
+    m = (VX[:, None] * .85 + EX + MU * (.22 if D.get("musique", True) or D.get("fond") else 0) * (1 - .52 * d) * (1 - .96 * de) + BR * .40 * (1 - .35 * d)) * fin
     brut = sortie.with_name(sortie.stem + "-brut.wav"); sf.write(brut, np.tanh(m * 1.1) / 1.1, SR)
     x = subprocess.run(["ffmpeg", "-nostdin", "-hide_banner", "-i", str(brut), "-af", "loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json", "-f", "null", "-"], capture_output=True, text=True, encoding="utf-8", errors="replace").stderr
     j = json.loads(x[x.rindex("{"):x.rindex("}") + 1])
+    if "inf" in j["input_i"]:                    # ni voix, ni musique, ni bruits : le film est muet, il n'y a rien à mettre au niveau
+        sortie.unlink(missing_ok=True); brut.rename(sortie); return
     subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", str(brut), "-af", f"loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={j['input_i']}:measured_TP={j['input_tp']}:measured_LRA={j['input_lra']}:measured_thresh={j['input_thresh']}:offset={j['target_offset']}:linear=true", "-ar", "48000", str(sortie)], check=True)
     brut.unlink()
 
@@ -86,4 +94,4 @@ def niveau(f):
     """(volume en LUFS, durée en secondes) du fichier fini."""
     x = subprocess.run(["ffmpeg", "-nostdin", "-hide_banner", "-i", str(f), "-af", "ebur128", "-f", "null", "-"], capture_output=True, text=True, encoding="utf-8", errors="replace").stderr
     d = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(f)], capture_output=True, text=True).stdout
-    return float(re.findall(r"I:\s+(-?[\d.]+) LUFS", x)[-1]), float(d)
+    n = re.findall(r"I:\s+(-?[\d.]+) LUFS", x); return (float(n[-1]) if n else -70.), float(d)

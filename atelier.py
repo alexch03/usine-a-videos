@@ -11,10 +11,11 @@ Ou étape par étape :
   python atelier.py essai savon                   une planche d'images, en quelques secondes
   python atelier.py film savon                    l'écran à filmer (1920 x 1080)
   python atelier.py film savon --vertical         la vidéo seule (1080 x 1920), prête à publier
+  python atelier.py film tuto --large             une vidéo YouTube (1920 x 1080), avec les scènes de moteur/large.js
   python atelier.py voir savon                    lecture dans le navigateur
   python atelier.py 3d savon objet.glb            (option) votre fichier 3D tourne vraiment ; demande Blender
 """
-import argparse, base64, functools, http.server, io, json, os, re, shutil, subprocess, sys, threading, time, unicodedata
+import argparse, base64, io, json, os, re, shutil, subprocess, sys, threading, time, unicodedata
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -168,7 +169,7 @@ def solide(*a, essais=3, **k):
 
 
 def navigateur(p):
-    args = ["--allow-file-access-from-files", "--disable-web-security", "--disable-lcd-text", "--disable-gpu-watchdog", "--enable-unsafe-swiftshader"]          # les deux derniers : sans vraie puce graphique, le navigateur se croit bloqué par une image longue et coupe la 3D
+    args = ["--allow-file-access-from-files", "--disable-lcd-text", "--disable-gpu-watchdog", "--enable-unsafe-swiftshader"]          # les deux derniers : sans vraie puce graphique, le navigateur se croit bloqué par une image longue et coupe la 3D
     if sys.platform == "linux":                  # sans ça, Chromium dessine la 3D avec le processeur : une planche ne finit pas en quatre minutes (mesuré le 29.12.2026)
         args += ["--use-angle=gl-egl", "--enable-gpu", "--ignore-gpu-blocklist"]
     if os.environ.get("ATELIER_PUCE") == "warp":
@@ -193,7 +194,7 @@ def page(p, nom, forme):
         if os.environ["ATELIER_PUCE"] == "warp":
             n.close()
             n = navigateur(p)
-    g = n.new_page(viewport=dict(width=1920, height=1080) if forme == "studio" else dict(width=1080, height=1920))
+    g = n.new_page(viewport=dict(width=1920, height=1080) if forme in ("studio", "large") else dict(width=1080, height=1920))
     g.on("pageerror", lambda e: print("⚠ page :", e))
     g.goto((ICI / "moteur/ecran.html").as_uri() + f"?film={nom}&format={forme}")
     g.wait_for_function("ETAT!==null", timeout=120000)
@@ -464,7 +465,35 @@ def voix(a):
     print(f"→ python atelier.py essai {a.nom}")
 
 
+def essai_large(a):
+    """La planche d'un film en 1920 x 1080 : chaque temps fort, une fois l'image posée."""
+    from PIL import Image
+    from playwright.sync_api import sync_playwright
+    d, F, _ = ecrire_donnees(a.nom)
+    (d / "sortie").mkdir(exist_ok=True)
+    with Garde(90) as garde, sync_playwright() as p:
+        garde.vivant("ouverture de la page", 150)
+        n, g, etat = page(p, a.nom, "large")
+        S = g.evaluate("PLAN.S.map(s=>({q:s.q,b:s.b}))")
+        x, y = ([int(v) for v in a.scenes.split("-")] * 2)[:2] if a.scenes else (1, len(S))
+        T = [(i, max(q + .05, min((s["q"] + [s["b"]])[j + 1] - .12, q + max(.9, ((s["q"] + [s["b"]])[j + 1] - q) * .8)))) for i, s in enumerate(S, 1) if x <= i <= y for j, q in enumerate(s["q"])]
+        n, g, im = photos(p, a.nom, "large", n, g, [t for _, t in T], garde)
+        n.close()
+    c, l, h = 4, 640, 360
+    P = Image.new("RGB", (c * (l + 6) + 6, -(-len(im) // c) * (h + 6) + 6), "#6b6b6b")
+    for k, z in enumerate(im):
+        P.paste(Image.open(io.BytesIO(z)).resize((l, h)), (6 + k % c * (l + 6), 6 + k // c * (h + 6)))
+    P.save(d / "sortie/essai-large.jpg", quality=88)
+    if a.miniature:          # une miniature YouTube : 1280 x 720, moins de 2 Mo
+        Image.open(io.BytesIO(im[a.miniature - 1])).convert("RGB").resize((1280, 720), Image.LANCZOS).save(d / "sortie/miniature.jpg", quality=93)
+        print(f"✓ films/{a.nom}/sortie/miniature.jpg  (l'image {a.miniature} de la planche, 1280 x 720)")
+    print(f"✓ films/{a.nom}/sortie/essai-large.jpg  ({len(S)} scènes, {S[-1]['b']:.0f} s ; images : " + ", ".join(f"{i} à {t:.1f}" for i, t in T) + ")")
+    dire(etat["avis"])
+
+
 def essai(a):
+    if a.large:
+        return essai_large(a)
     from PIL import Image
     from playwright.sync_api import sync_playwright
     d, F, _ = ecrire_donnees(a.nom)
@@ -662,7 +691,7 @@ def memoire_libre():
 def film(a):
     from playwright.sync_api import sync_playwright
     import son
-    forme, t0 = ("cote" if a.cote else "vertical" if a.vertical else "studio"), time.time()
+    forme, t0 = ("large" if a.large else "cote" if a.cote else "vertical" if a.vertical else "studio"), time.time()
     d, F, v = ecrire_donnees(a.nom)
     s = d / "sortie"
     tmp = s / f"tmp-{forme}"
@@ -670,7 +699,7 @@ def film(a):
     ensemble = int(os.environ.get("ATELIER_A_LA_FOIS") or max(1, min(6, (os.cpu_count() or 2) // 2, int(memoire_libre() / 1.2))))          # un morceau prend environ 1 Go (mesuré) : sur un portable de 8 Go, six à la fois s'arrêtaient tous
     with Garde(90) as garde, sync_playwright() as p:
         garde.vivant("ouverture de la page", 150)
-        n, g, etat = page(p, a.nom, "vertical")
+        n, g, etat = page(p, a.nom, "large" if a.large else "vertical")
         garde.vivant("contrôle des scènes")
         P = g.evaluate("PLAN")
         avis = etat["avis"] + controle_page(g, garde) + oublis(F)
@@ -699,11 +728,11 @@ def film(a):
     if any(q.result().returncode for q in Q):
         stop("Le rendu s'est arrêté en route (message ci-dessus).")
     (tmp / "liste.txt").write_text("".join(f"file '{f.name}'\n" for _, _, f in L), encoding="utf-8")
-    sortie = s / {"studio": "ecran-a-filmer.mp4", "vertical": "video-verticale.mp4", "cote": "video-atelier.mp4"}[forme]
+    sortie = s / {"studio": "ecran-a-filmer.mp4", "vertical": "video-verticale.mp4", "cote": "video-atelier.mp4", "large": "video-large.mp4"}[forme]
     ffmpeg("-f", "concat", "-safe", "0", "-i", tmp / "liste.txt", "-i", wav, "-c:v", "copy", "-c:a", "aac", "-b:a", "256k", "-shortest", "-movflags", "+faststart", sortie)
     shutil.rmtree(tmp)
     niveau, dur = son.niveau(sortie)
-    if abs(niveau + 14) > 1:
+    if abs(niveau + 14) > 1 and niveau > -69:      # -70 : film muet exprès
         avis.append(f"volume à {niveau:.1f} LUFS au lieu de -14")
     if abs(dur - N / IPS) > .15:
         avis.append(f"durée {dur:.1f} s au lieu de {N / IPS:.1f} s")
@@ -756,14 +785,11 @@ def objet3d(a):
 
 def voir(a):
     ecrire_donnees(a.nom)
-    class Muet(http.server.SimpleHTTPRequestHandler):
-        def log_message(self, *_):
-            pass
-
-    srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Muet, directory=str(ICI)))
+    sys.path.insert(0, str(ICI / "usine")); import navigateur as N, serveur as S          # le même serveur que l'usine : les mêmes fichiers, les mêmes portes fermées
+    srv = S.Serveur(("127.0.0.1", 0), S.H)
     u = f"http://127.0.0.1:{srv.server_port}/moteur/ecran.html?film={a.nom}&format={'vertical' if a.vertical else 'studio'}&voir"
     print(f"{u}\nPlein écran : F11. Pour arrêter : Ctrl + C.")
-    sys.path.insert(0, str(ICI / "usine")); import navigateur as N; threading.Timer(.4, N.ouvre, [u]).start()
+    threading.Timer(.4, N.ouvre, [u]).start()
     try:
         srv.serve_forever()
     except KeyboardInterrupt:
@@ -823,9 +849,9 @@ def main():
     x = s.add_parser("nouveau"); x.add_argument("nom"); x.add_argument("--photo"); x.add_argument("--modele", default="produit", choices=sorted(p.stem for p in (ICI / "moteur/modeles").glob("*.json")), help="le point de départ"); x.add_argument("--mot", help="le mot à écrire à la fin, en rapport avec le produit (sinon : le nom du film)"); x.set_defaults(f=nouveau)
     x = s.add_parser("texte"); x.add_argument("nom"); x.set_defaults(f=texte)
     x = s.add_parser("voix"); x.add_argument("nom"); x.add_argument("fichier"); x.add_argument("--modele", default="small"); x.set_defaults(f=voix)
-    x = s.add_parser("essai"); x.add_argument("nom"); x.set_defaults(f=essai)
+    x = s.add_parser("essai"); x.add_argument("nom"); x.add_argument("--large", action="store_true", help="la planche du film en 1920 x 1080"); x.add_argument("--scenes", help="seulement celles-ci : 3 ou 3-6 (avec --large)"); x.add_argument("--miniature", type=int, default=0, help="avec --large : garder cette image de la planche en 1280 x 720, pour YouTube"); x.set_defaults(f=essai)
     for c, f in (("film", film), ("voir", voir)):
-        x = s.add_parser(c); x.add_argument("nom"); x.add_argument("--vertical", action="store_true"); x.add_argument("--cote", action="store_true", help="la vidéo à côté de l'atelier qui la monte, 1080 x 1920"); x.set_defaults(f=f)
+        x = s.add_parser(c); x.add_argument("nom"); x.add_argument("--vertical", action="store_true"); x.add_argument("--cote", action="store_true", help="la vidéo à côté de l'atelier qui la monte, 1080 x 1920"); x.add_argument("--large", action="store_true", help="une vidéo YouTube, 1920 x 1080 (scènes de moteur/large.js)"); x.set_defaults(f=f)
     x = s.add_parser("3d"); x.add_argument("nom"); x.add_argument("fichier"); x.add_argument("--qualite", type=int, default=32); x.add_argument("--tourner", type=float, default=0, help="degrés, si l'objet ne montre pas sa bonne face"); x.set_defaults(f=objet3d)
     x = s.add_parser("usine", help="l'application, dans le navigateur"); x.add_argument("--muet", action="store_true", help="sans ouvrir le navigateur"); x.set_defaults(f=usine)
     x = s.add_parser("outil", help="ce que Claude utilise pour faire une vidéo"); x.add_argument("nom"); x.add_argument("fichier", nargs="?"); x.set_defaults(f=outil)

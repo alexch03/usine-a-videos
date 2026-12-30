@@ -62,7 +62,7 @@ function regle(f, s, g) {
   BASE = ctx.getTransform(); ctx.save(); ctx.globalAlpha *= Math.max(0, Math.min(1, o)); ctx.translate(540 + (g.x || 0), 960 + y); ctx.rotate(r); ctx.scale(k, k); ctx.translate(-540, -960); try { SCENES[s.type].dessin(t, s) } finally { ctx.restore(); BASE = null }
 }
 let EN_BOBINE = false; const cleBobine = () => ACCENT + JSON.stringify(PLAN.S.slice(0, 6).filter(s => SCENES[s.type].trois).slice(0, 4).map(s => [s.type, s.objet, s.temps]));
-function film(f) { if (!EN_BOBINE && typeof D3 != 'undefined' && D3 && ECRANS.has('ecran') && (!BOBINE3 || BOBINE3.cle != cleBobine())) { EN_BOBINE = true; ctx.save(); tourneBobine(); ctx.restore(); BOBINE3.cle = cleBobine(); EN_BOBINE = false } ctx.fillStyle = NUIT; ctx.fillRect(0, 0, 1080, 2100); const s = PLAN.S[scene(f)]; s.reglage ? regle(f, s, s.reglage) : SCENES[s.type].dessin(f, s); if (FILM.sous_titres !== false && (s.type != 'appel' || f < s.a + ((s.mot || '').length > 7 ? .9 : 3.2))) sousTitres(f) }
+function film(f) { if (!EN_BOBINE && typeof D3 != 'undefined' && D3 && ECRANS.has('ecran') && (!BOBINE3 || BOBINE3.cle != cleBobine())) { EN_BOBINE = true; ctx.save(); tourneBobine(); ctx.restore(); BOBINE3.cle = cleBobine(); EN_BOBINE = false } ctx.fillStyle = NUIT; ctx.fillRect(0, 0, 1080, 2100); const s = PLAN.S[scene(f)]; s.reglage ? regle(f, s, s.reglage) : SCENES[s.type].dessin(f, s); if (FILM.sous_titres !== false) sousTitres(f) }
 function panneauScene(f, t, cons) {
   const tr = FILM.langue == 'en' ? enAnglais : null; MOT = tr;
   R(X0 - 4, 66, SW + 16, 1002, 8, PAN, BORD, 1.2); T('SCÈNE', X0 + 8, 87, 12.5, CLAIR, { f: 'Mono', w: 700 }); T(`${scene(f) + 1} sur ${PLAN.S.length}, 1080x1920`, X0 + SW - 2, 87, 12, GRIS, { f: 'Mono', a: 'right' });

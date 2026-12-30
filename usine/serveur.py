@@ -147,6 +147,17 @@ def nom_de(sujet, langue="fr"):
     return n
 
 
+def nom_brouillon(sujet, langue="fr"):
+    """Le connecteur refait la vidéo du même sujet (un essai raté, une correction) : le brouillon que lui-même a posé, et qui n'a jamais été exporté, cède sa place au lieu de s'empiler en « -2 », « -3 ».
+    Il n'est pas effacé : il est rangé dans films/_brouillons/<nom> (un seul par nom). Une vidéo exportée, ou faite à la main, ne bouge jamais."""
+    n = nom_de(sujet, langue); b = re.sub(r"-\d+$", "", n)
+    for c in [b] + [f"{b}-{i}" for i in range(2, 200)]:
+        D = FILMS / c; m = D / "brouillon.json"
+        if D.is_dir() and m.exists() and json.loads(m.read_text(encoding="utf-8")).get("sujet") == sujet and not list((D / "sortie").glob("*.mp4")):
+            R_ = FILMS / "_brouillons" / c; shutil.rmtree(R_, ignore_errors=True); R_.parent.mkdir(exist_ok=True); shutil.move(str(D), str(R_)); return c
+    return n
+
+
 def scenes_dans(t):
     """Les scènes déjà complètes dans un JSON encore en train de s'écrire."""
     i = t.find('"scenes"'); i = t.find("[", i) if i >= 0 else -1; L = []; dec = json.JSONDecoder()
@@ -199,6 +210,8 @@ def objets(voulu="auto"): return {k: v for k, v in OBJETS.items() if v[0].is_dir
 
 def dossier(nom, sujet, photos):
     """Le dossier du film et les photos du client : « produit » d'abord, puis photo1, photo2…"""
+    for p in (photos or [])[:6]:          # ce dossier se lit depuis la page : on n'y copie que des images, jamais un autre fichier de l'ordinateur
+        if "chemin" in p and Path(p["chemin"]).suffix.lower() not in atelier.IMAGES: raise RuntimeError(f"Ce n'est pas une image : {Path(p['chemin']).name}. Donnez un fichier jpg, png ou webp.")
     D = FILMS / nom; (D / "voix").mkdir(parents=True); (D / "images").mkdir()
     for p in (photos or [])[:6]:
         n = re.sub(r"[^a-z0-9]", "", p["nom"].lower()) or "photo"
@@ -262,7 +275,7 @@ def choisit_langue(d, *textes):
 def creer(d, dit):
     licence.controle_voix(d.get("voix")); sujet = d["sujet"].strip()[:2500]; lg = choisit_langue(d, sujet); nom = nom_de(sujet, lg); sien = len(phrases(sujet)) >= 4 and len(sujet) > 110; D = dossier(nom, sujet, d.get("photos")); voix = voix_de(lg).choix(d.get("voix")); t0 = time.time(); dit(e="projet", nom=nom, langue=lg)
     base = f"Sujet : {sujet}\nCe qu'on sait : {d.get('faits') or 'rien de plus'}\nCe qu'on offre à qui répond : {d.get('offre') or '(rien : proposez seulement de répondre)'}" if lg == "fr" else f"Topic: {sujet}\nWhat we know: {d.get('faits') or EN_.SANS_FAIT}\nWhat we offer to those who reply: {d.get('offre') or EN_.SANS_OFFRE}"
-    scen = EN_.SCENARISTE if lg == "en" else (ICI / "scenariste.md").read_text(encoding="utf-8")
+    scen = (EN_.SCENARISTE + EN_.SORTIE) if lg == "en" else (ICI / "scenariste.md").read_text(encoding="utf-8") + SORTIE_FR
     t = "\n".join(phrases(sujet)) if sien else ""; u = ""
     P0 = photos(D); rec = d.get("recette") or "auto"; rec = None if sien or P0 or rec == "libre" or (d.get("objet") or "auto") not in ("auto", "3d", *EN3D) else RECETTES.get(rec) or RECETTES[choisit_recette(base)]
     if (mise := mise_du_pack(d, sujet, D)):      # une vidéo d'un pack métier arrive avec sa mise en scène : aucune IA à appeler
@@ -370,40 +383,69 @@ class Direct:
 DIRECT, PORT_REEL, MELANGE = Direct(), PORT, threading.Lock()
 
 
+SORTIE_FR = "\n\nTu rends UNIQUEMENT les phrases, une par ligne (9 ou 10 lignes), sans titre, sans numéro, sans guillemets, sans commentaire."
 TETE_FR = """# À lire d'abord
-Vous écrivez la vidéo entière dans un seul fichier, texte et scènes ensemble : 6 à 8 scènes, 55 à 70 mots dits en tout, 20 à 30 secondes. Les règles de style qui suivent ont été écrites pour une étape qui ne rend que des phrases : gardez le style, oubliez le nombre de lignes et la forme de la réponse.
+Vous écrivez la vidéo entière dans un seul fichier, texte et scènes ensemble : 6 à 8 scènes, une phrase dite par scène, 55 à 70 mots dits en tout, 20 à 30 secondes. Les règles de style qui suivent valent pour ce que la voix dit.
 L'appel ne promet que ce que la personne peut vraiment envoyer. Si elle n'en a rien dit, prenez une chose que tout commerce a (la carte, les horaires, une photo) et dites-le-lui à la fin.
 
 """
 TETE_EN = """# Read this first
-You write the whole video in one file, words and scenes together: 6 to 8 scenes, 55 to 70 spoken words in all, 20 to 30 seconds. The style rules below were written for a step that returns sentences only: keep the style, ignore the number of lines and the output format.
+You write the whole video in one file, words and scenes together: 6 to 8 scenes, one spoken sentence per scene, 55 to 70 spoken words in all, 20 to 30 seconds. The style rules below apply to what the voice says.
 The call only promises what the person can really send. If they said nothing about it, pick something any business has (the menu, the opening hours, a photo) and tell them so at the end.
-The scene formats, the recipes and the trade packs (`usine/packs`, `usine/packs-essai`) are written in French: the formats and recipes work for every language, the packs are for French videos only.
+The field names and scene types (`dit`, `ecrit`, `temps`, `sur`, `eclate`...) are the format and stay as written. The trade packs (`usine/packs`, `usine/packs-essai`) are in French only.
 
 """
+
+
+def mode_emploi(lg):
+    """Ce que lit Claude avant d'écrire une vidéo : le style, le format, les recettes, les voix. Une seule source par langue : scenariste (style, un fichier par langue), consigne.md (format, français) ou format-en.md (sa traduction, gardée à l'identique par essais/consigne.py), recettes.json (traduit par usine/en.json)."""
+    en = lg == "en"; O = "\n".join(f'- "{k}" : {LANG.tr(v[1], lg)}' for k, v in objets().items())
+    scen = EN_.SCENARISTE if en else (ICI / "scenariste.md").read_text(encoding="utf-8")
+    fmt = (R / ("moteur/format-en.md" if en else "moteur/consigne.md")).read_text(encoding="utf-8").split("# The format" if en else "# Le format", 1)[1]
+    tr = lambda s: LANG.tr(s, lg)
+    recettes = "\n".join((f"## {tr(x['nom'])} ({tr(x['ligne']).lower()}; for: {tr(x['but'])})\nSuggested heroes: {tr(x['objets'])}. Where it comes from: {tr(x['preuve'])}\n" if en else f"## {x['nom']} ({x['ligne'].lower()} ; pour : {x['but']})\nHéros conseillés : {x['objets']}. D'où elle vient : {x['preuve']}\n") + "\n".join(f"{i}. `{t}` : {tr(q)}" for i, (t, q) in enumerate(x["etapes"], 1)) for x in RECETTES.values())
+    voix = ", ".join(f"{v['id']} ({v['caractere']})" for v in voix_de(lg).liste())
+    if en: return TETE_EN + scen + "\n\n# The scenes\n" + fmt + "\n\n# The recipes: pick one, follow its scene order, one line of text per scene\n" + recettes + "\nThe proof is for you: do not quote it in the video, and never promise views.\n\n# The voices on this computer (the \"voix\" field of nouvelle_video)\n" + voix + "\n\n# Three more scenes, without an object\n- `saisie`: ecrit, champ (28 characters at most), bouton.   - `script`: ecrit, lignes (3 or 4).   - `onde`: ecrit.\n\n# Background\n\"fond\": nuit, papier, accent or blanc. Alternate.\n\n# Provided 3D objects\n" + O + "\n" + EN_.COUVERTURES
+    return TETE_FR + scen + "\n\n# Les scènes\n" + fmt + "\n\n# Les recettes : choisissez-en une, suivez son ordre de scènes, une ligne de texte par scène\n" + recettes + "\nLa preuve est pour vous : ne la citez pas dans la vidéo, et ne promettez jamais des vues.\n\n# Les voix de cet ordinateur (champ « voix » de nouvelle_video)\n" + voix + "\n\n# Trois scènes de plus, sans objet\n- `saisie` : ecrit, champ (28 signes au plus), bouton.   - `script` : ecrit, lignes (3 ou 4).   - `onde` : ecrit.\n\n# Décor\n\"fond\" : nuit, papier, accent ou blanc. Alternez.\n\n# Objets 3D fournis\n" + O + "\n" + COUVERTURES
+
+
+def pose_objets(f, d):
+    """Remplace (ou ajoute) des objets 3D du film ouvert : la page les redessine aussitôt, film.json les garde, rien d'autre ne bouge. Rend les défauts de ces objets."""
+    O = d.get("objets3d")
+    if not O and d.get("nom") and d.get("objet"): O = {d["nom"]: d["objet"]}
+    O = json.loads(O) if isinstance(O, str) else O
+    if not isinstance(O, dict) or not O: raise RuntimeError("Il manque « objets3d » : { \"nom\": { \"pieces\": [ … ] } }, ou « nom » et « objet ».")
+    O = {k: (json.loads(v) if isinstance(v, str) else v) for k, v in O.items()}
+    r = DIRECT.demande(30, e="objets", O=O); j = f["D"] / "film.json"
+    if j.exists(): F = json.loads(j.read_text(encoding="utf-8")); F["objets3d"] = {**(F.get("objets3d") or {}), **O}; j.write_text(atelier.ecrire_film(F), encoding="utf-8")
+    return dict(objets=sorted(O), a_corriger=r)
 
 
 def pilote(d):
     q = d.get("quoi"); X = DIRECT
     if q == "guide":
-        O = "\n".join(f'- "{k}" : {v[1]}' for k, v in objets().items()); lg = LANG.normalise(d.get("langue"))
-        return dict(texte=(TETE_EN if lg == "en" else TETE_FR) + (EN_.CONSIGNE + EN_.SCENARISTE if lg == "en" else (ICI / "scenariste.md").read_text(encoding="utf-8")) + "\n\n# Les scènes\n" + (R / "moteur/consigne.md").read_text(encoding="utf-8").split("# Le format", 1)[1] + "\n\n# Les recettes : choisissez-en une, suivez son ordre de scènes, une ligne de texte par scène\n" + "\n".join(f"## {x['nom']} ({x['ligne'].lower()} ; pour : {x['but']})\nHéros conseillés : {x['objets']}. D'où elle vient : {x['preuve']}\n" + "\n".join(f"{i}. `{t}` : {q}" for i, (t, q) in enumerate(x["etapes"], 1)) for x in RECETTES.values()) + "\nLa preuve est pour vous : ne la citez pas dans la vidéo, et ne promettez jamais des vues.\n\n# Les voix de cet ordinateur (champ « voix » de nouvelle_video)\n" + ", ".join(f"{v['id']} ({v['caractere']})" for v in voix_de(lg).liste()) + f"\n\n# Trois scènes de plus, sans objet\n- `saisie` : ecrit, champ (28 signes au plus), bouton.   - `script` : ecrit, lignes (3 ou 4).   - `onde` : ecrit.\n\n# Décor\n\"fond\" : nuit, papier, accent ou blanc. Alternez.\n\n# Objets 3D fournis\n{O}\n{COUVERTURES}")
+        return dict(texte=mode_emploi(LANG.normalise(d.get("langue"))))
     if q == "liste": return dict(films=[p.parent.name for p in sorted(FILMS.glob("*/film.json"), key=lambda p: -p.stat().st_mtime) if (p.parent / "voix").is_dir()][:20])
     if q == "nouveau":
-        X.page(); lg = choisit_langue(d, d["sujet"], d.get("titre")); X.langue = lg; nom = nom_de(d["sujet"], lg); D = dossier(nom, d["sujet"], [dict(nom=f"photo{i}" if i else "produit", chemin=c) for i, c in enumerate(d.get("photos") or [])]); o = d.get("objet") or ""; o = o if o in objets() and not photos(D) else ""; licence.controle_voix(d.get("voix")); voix = voix_de(lg).choix(d.get("voix"))
+        X.page(); lg = choisit_langue(d, d["sujet"], d.get("titre")); X.langue = lg; nom = nom_brouillon(d["sujet"], lg); D = dossier(nom, d["sujet"], [dict(nom=f"photo{i}" if i else "produit", chemin=c) for i, c in enumerate(d.get("photos") or [])]); (D / "brouillon.json").write_text(json.dumps(dict(sujet=d["sujet"]), ensure_ascii=False), encoding="utf-8"); o = d.get("objet") or ""; o = o if o in objets() and not photos(D) else ""; licence.controle_voix(d.get("voix")); voix = voix_de(lg).choix(d.get("voix"))
         F = tete_de(D, nom, o, d.get("couleur") or "", d.get("titre") or "", d.get("marque") or "", d.get("couvertures"), d.get("heros") or ("" if o or photos(D) else "camera"), d.get("objets3d"), lg); X.film = dict(nom=nom, D=D, V=Parleur(D, voix, X.dit, lg), n=0, langue=lg); X.dit(e="projet", nom=nom, sujet=d["sujet"], voix=voix, langue=lg); X.dit(e="film", F=F, suites=suites(D), photos=photos(D)); X.dit(e="agent", a="scènes", m="Claude découpe le film")
         return dict(nom=nom, langue=lg, voix=voix, page=f"http://localhost:{PORT_REEL}", vues=sorted(suites(D)) or (["hero", "macro1", "macro2", "eclate", "fil", "couleurs"] if photos(D) else []), photos=sorted(photos(D)))
     if q == "ouvrir": X.page(); D = FILMS / re.sub(r"[^a-z0-9-]", "", d["nom"]); F = X.demande(e="ouvre", nom=D.name); J = json.loads((D / "film.json").read_text(encoding="utf-8")); lg = LANG.normalise(J.get("langue")); X.langue = lg; X.film = dict(nom=D.name, D=D, V=Parleur(D, J.get("voix") or "conteur", X.dit, lg), n=len(F["scenes"]), langue=lg); return dict(nom=D.name, scenes=F["scenes"])
     if not X.film: raise RuntimeError("Commencez par une nouvelle vidéo, ou ouvrez-en une.")
     f = X.film
+    if q == "objet" or q == "scene" and d.get("objets3d"): r = pose_objets(f, d)          # corriger l'objet seulement : il est redessiné tout de suite, le film ne change pas
+    if q == "objet": return r
     if q == "scene":
         i = int(d["numero"]) - 1 if d.get("numero") else f["n"]
         if not 0 <= i <= f["n"]: raise RuntimeError(f"Il y a {f['n']} scènes ; la prochaine porte le numéro {f['n'] + 1}.")
         s = d["scene"]; s = json.loads(s) if isinstance(s, str) else s
         if not str(s.get("dit") or "").strip(): raise RuntimeError("Il manque « dit », la phrase prononcée.")
-        f["n"] = max(f["n"], i + 1); r = X.demande(20, e="scene", i=i, s=s); f["V"].ajoute(i, s["dit"]); return dict(numero=i + 1, a_corriger=r)
+        f["n"] = max(f["n"], i + 1); a = X.demande(20, e="scene", i=i, s=s); f["V"].ajoute(i, s["dit"]); return dict(numero=i + 1, a_corriger=a) | ({"objets": r} if q == "scene" and d.get("objets3d") else {})
     if q == "terminer": X.dit(e="compte", n=f["n"]); f["V"].fini(); return X.demande(90, e="fin")
-    if q == "regarder": return dict(image=X.demande(40, e="voir"))
+    if q == "regarder":
+        r = X.demande(180 if d.get("objet") or d.get("scene") else 40, e="voir", objet=d.get("objet"), scene=d.get("scene"), temps=d.get("temps"))          # de près : l'objet sous quatre angles (« objet »), ou une scène en grand, temps par temps (« scene »)
+        if isinstance(r, dict): raise RuntimeError(r.get("erreur", "Rien à regarder."))
+        return dict(image=r)
     if q == "textes": (f["D"] / "sortie").mkdir(exist_ok=True); (f["D"] / "sortie/legende.txt").write_text(d.get("legende", "") + ("\n\n--- Message à ceux qui commentent\n" if f.get("langue", "fr") == "fr" else "\n\n--- Message to people who comment\n") + d.get("reponse", ""), encoding="utf-8"); X.dit(e="textes", legende=d.get("legende", ""), reponse=d.get("reponse", "")); return dict(ok=True)
     if q == "exporter":
         f["V"].fini(); time.sleep(1); forme = "atelier" if d.get("forme") == "atelier" else ""; exporter(dict(nom=f["nom"], forme=forme), lambda **x: X.dit(**(x | dict(e="exporte")))); return dict(fichier=str(f["D"] / ("sortie/ecran-a-filmer.mp4" if forme else "sortie/video-verticale.mp4")))
@@ -436,9 +478,20 @@ def exporter(d, dit):
     dit(e="export", p=1, fini=f"/films/{nom}/sortie/{sortie}", s=round(time.time() - t0))
 
 
+HOTES = {"localhost", "127.0.0.1", "[::1]"} | {x.strip().lower() for x in os.environ.get("USINE_HOTES", "").split(",") if x.strip()}
+
+
 class H(http.server.SimpleHTTPRequestHandler):
     protocol_version = "HTTP/1.1"
     def log_message(self, *_): pass
+    def parse_request(self):
+        """La page ne répond qu'à cet ordinateur. Un site malveillant peut faire croire au navigateur que son nom mène ici (« DNS rebinding ») et lire alors la clé d'IA ; mais son nom reste écrit dans « Host ». USINE_HOTES ajoute d'autres noms (« mon-pc,mon-pc.local »).
+        Un autre site ouvert à côté peut mener à la page par un lien, mais ne lui demande rien en cachette (il prendrait la place de la page dans /api/direct)."""
+        if not super().parse_request(): return False
+        ailleurs = self.headers.get("Sec-Fetch-Site") in ("cross-site", "same-site") and not (self.headers.get("Sec-Fetch-Dest") == "document" and self.path.split("?")[0] == "/")
+        if re.sub(r":\d+$", "", self.headers.get("Host", "").lower()) in HOTES and not ailleurs: return True
+        self.close_connection = True; self.send_error(403); return False
+    def do_HEAD(self): self.send_error(405)          # celui de Python montrerait la taille des fichiers du dossier où l'usine est lancée
     def rend(self, x, code=200): b = json.dumps(x, ensure_ascii=False).encode(); self.send_response(code); self.send_header("Content-Type", "application/json"); self.send_header("Content-Length", str(len(b))); self.end_headers(); self.wfile.write(b)
     def do_GET(self):
         u = urllib.parse.unquote(self.path.split("?")[0])
@@ -449,8 +502,9 @@ class H(http.server.SimpleHTTPRequestHandler):
         if u == "/api/licence": return self.rend(licence.etat())
         if u.startswith("/api/projet/"):
             D = FILMS / re.sub(r"[^a-z0-9-]", "", u.split("/")[-1]); V = {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in (D / "voix").glob("*.json")}; return self.rend(dict(nom=D.name, film=json.loads((D / "film.json").read_text(encoding="utf-8")), suites=suites(D), photos=photos(D), voix=V))
+        if set(u) & set("\\:\0"): return self.rend(dict(erreur="introuvable"), 404)          # « \\serveur\partage » : rien qu'en cherchant le fichier, Windows irait frapper chez ce serveur avec l'empreinte du mot de passe
         f = (ICI / "index.html" if u == "/" else R / u.lstrip("/")).resolve()
-        if not f.is_file() or not any(f.is_relative_to(R / x) for x in ("usine", "moteur", "films")) or f.suffix not in TYPES: return self.rend(dict(erreur="introuvable"), 404)
+        if not f.is_file() or not any(f.is_relative_to(R / x) for x in ("usine", "moteur", "films")) or f.suffix not in TYPES or f.suffix == ".json" and f.is_relative_to(ICI) and f != ICI / "en.json": return self.rend(dict(erreur="introuvable"), 404)          # usine/reglages.json contient la clé d'IA : de tout ce dossier, la page n'a besoin que de sa table anglaise
         n = f.stat().st_size; a, b = 0, n - 1; m = re.match(r"bytes=(\d+)-(\d*)", self.headers.get("Range", ""))
         if m: a = int(m[1]); b = min(b, int(m[2] or b))
         self.send_response(206 if m else 200); self.send_header("Content-Type", TYPES[f.suffix]); self.send_header("Content-Length", str(b - a + 1)); self.send_header("Accept-Ranges", "bytes"); self.send_header("Cache-Control", "max-age=3600" if f.suffix in (".webp", ".woff2") else "no-store")
@@ -484,7 +538,9 @@ class H(http.server.SimpleHTTPRequestHandler):
             return
         try:
             if u == "/api/reglages":
-                g = reglages(); n = {k: str(d[k]).strip() for k in ("ia", "adresse", "modele") if k in d}; n["cle"] = d["cle"].strip() if d.get("cle") else g["cle"] if n.get("ia") == g["ia"] else ""; REGLAGES.write_text(json.dumps(g | n, ensure_ascii=False, indent=2), encoding="utf-8"); g |= n; M = modeles(g)
+                g = reglages(); n = {k: str(d[k]).strip() for k in ("ia", "adresse", "modele") if k in d}
+                if g["cle"] and not d.get("cle") and n.get("ia") == g["ia"] and n.get("adresse", g["adresse"]) != g["adresse"]: raise RuntimeError("L'adresse a changé : collez votre clé de nouveau. L'ancienne ne part jamais à une autre adresse.")
+                n["cle"] = d["cle"].strip() if d.get("cle") else g["cle"] if n.get("ia") == g["ia"] else ""; REGLAGES.write_text(json.dumps(g | n, ensure_ascii=False, indent=2), encoding="utf-8"); g |= n; M = modeles(g)
                 if not g["modele"]: g["modele"] = next((m for m in M if "sonnet" in m), M[0]); REGLAGES.write_text(json.dumps(g, ensure_ascii=False, indent=2), encoding="utf-8")
                 return self.rend(dict(ok="".join(pense("Réponds par un seul mot.", "Dis : prêt"))[:40], modeles=M, modele=g["modele"]))
             if u == "/api/licence":

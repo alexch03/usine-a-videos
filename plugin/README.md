@@ -10,7 +10,7 @@ claude plugin install video-studio --marketplace alexch03/usine-a-videos
 
 Or, inside Claude Code: `/plugin marketplace add alexch03/usine-a-videos`, then `/plugin install video-studio@kibernai`.
 
-The studio itself updates on its own, once per conversation. To update this small plugin: `claude plugin marketplace update kibernai`, then `claude plugin update video-studio@kibernai`.
+When a new version of the studio is out, Claude tells you and installs it only if you say yes. To update this small plugin: `claude plugin marketplace update kibernai`, then `claude plugin update video-studio@kibernai`.
 
 ## Ask
 
@@ -23,9 +23,10 @@ No idea? [250 sentences ready to copy, for 25 kinds of work](https://kibernai.ch
 ## What it does on your computer
 
 - This plugin holds one skill and nothing else: no server, no hook, no tracking.
-- The first time, after asking you, Claude downloads the studio from [its GitHub page](https://github.com/alexch03/usine-a-videos) into your home folder, then Python, FFmpeg and a voice model (1 to 2 GB in all).
+- The first time, after asking you, Claude downloads the studio from [its GitHub page](https://github.com/alexch03/usine-a-videos) into your home folder, then Python, FFmpeg and a voice model (1 to 2 GB in all), and puts a shortcut on your desktop.
 - The voice, the editing and the export run on your computer. Your topic and your photos go only to the AI you already use, Claude.
-- The studio publishes nothing and sends us nothing. Even a Premium key is checked on your computer, offline.
+- The studio publishes nothing and sends us nothing about you or your videos. If you buy a key, it is checked on your computer; the studio then contacts kibernai.ch only to fetch that key, to renew a monthly one, and to download your trade pack.
+- Not sure? Ask Claude before you run it: "Read this folder before I run it. Is anything risky?"
 
 You need a Claude plan that includes Claude Code, and Google Chrome.
 

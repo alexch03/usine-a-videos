@@ -18,6 +18,8 @@ try {
     if (-not $py) { Avec-Winget 'Python.Python.3.12' @('--scope', 'user'); $py = Trouver-Python }
     if (-not $py) {          # pas de winget (Windows 10 ancien, PC d'entreprise) : l'installateur officiel de python.org, sans droits d'administrateur
         $f = Join-Path $env:TEMP 'python-3.12.10-amd64.exe'; Telecharger 'https://www.python.org/ftp/python/3.12.10/python-3.12.10-amd64.exe' $f
+        $s = Get-AuthenticodeSignature $f          # on ne lance que le vrai : signé par la fondation Python, et pas abîmé en route
+        if ($s.Status -ne 'Valid' -or $s.SignerCertificate.Subject -notmatch 'Python Software Foundation') { Remove-Item $f -Force; throw (M "Le fichier de Python reçu n'est pas le bon. Relancez, ou installez Python depuis python.org/downloads." 'The Python file we received is not the real one. Run this again, or install Python from python.org/downloads.') }
         Start-Process $f -ArgumentList '/quiet InstallAllUsers=0 PrependPath=0 Include_launcher=0 Include_test=0' -Wait; $py = Trouver-Python
     }
     if (-not $py) { throw (M "Python ne s'est pas installé. Installez-le depuis python.org/downloads, puis relancez ce fichier." 'Python could not be installed. Install it from python.org/downloads, then run this file again.') }
@@ -25,7 +27,9 @@ try {
     $o = Join-Path $R '.outils\bin'; $lien = "$env:LOCALAPPDATA\Microsoft\WinGet\Links"; $env:Path = "$env:Path;$o;$lien"
     if (-not (Get-Command ffprobe -ErrorAction SilentlyContinue)) { Avec-Winget 'Gyan.FFmpeg' @(); $env:Path = "$env:Path;$o;$lien" }
     if (-not (Get-Command ffprobe -ErrorAction SilentlyContinue)) {          # sans winget : le même FFmpeg, rangé dans ce dossier
-        $z = Join-Path $env:TEMP 'ffmpeg-usine.zip'; $t = Join-Path $env:TEMP 'ffmpeg-usine'; Telecharger 'https://www.gyan.dev/ffmpeg/builds/ffmpeg-release-essentials.zip' $z
+        $z = Join-Path $env:TEMP 'ffmpeg-usine.zip'; $t = Join-Path $env:TEMP 'ffmpeg-usine'; $u = 'https://www.gyan.dev/ffmpeg/builds/ffmpeg-release-essentials.zip'; Telecharger $u $z; Telecharger "$u.sha256" "$z.sha256"
+        $attendue = (Get-Content "$z.sha256" -Raw).Trim().Split(' ')[0]; Remove-Item "$z.sha256" -Force          # la somme publiée par l'auteur : un fichier abîmé en route ne s'installe pas
+        if ((Get-FileHash $z -Algorithm SHA256).Hash -ne $attendue) { Remove-Item $z -Force; throw (M "Le fichier de FFmpeg est arrivé abîmé. Relancez ce fichier." 'The FFmpeg file arrived damaged. Run this file again.') }
         Expand-Archive $z $t -Force; New-Item -ItemType Directory -Force $o | Out-Null; Get-ChildItem $t -Recurse -Include ffmpeg.exe, ffprobe.exe | Copy-Item -Destination $o -Force; Remove-Item $z, $t -Recurse -Force
     }
     if (-not (Get-Command ffprobe -ErrorAction SilentlyContinue)) { throw (M "FFmpeg ne s'est pas installé." 'FFmpeg could not be installed.') }

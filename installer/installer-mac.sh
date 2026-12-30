@@ -13,9 +13,11 @@ case "$(uname -s)-$(uname -m)" in Darwin-arm64) P=osx-arm64;; Darwin-x86_64) P=o
 etape 1 "Python et FFmpeg, rangés dans ce dossier" "Python and FFmpeg, kept inside this folder"
 if [ ! -x .outils/bin/ffprobe ] || [ ! -x .outils/bin/python3 ]; then
   rm -rf .outils .outils-depart; mkdir -p .outils-depart
-  curl -fsSL --retry 3 "https://micro.mamba.pm/api/micromamba/$P/latest" -o .outils-depart/m.tar.bz2 && tar xjf .outils-depart/m.tar.bz2 -C .outils-depart bin/micromamba \
+  M=.outils-depart/micromamba; U="https://github.com/mamba-org/micromamba-releases/releases/latest/download/micromamba-$P"
+  curl -fsSL --retry 3 "$U" -o $M && curl -fsSL --retry 3 "$U.sha256" -o $M.sha256 && chmod +x $M \
     || rate "Le téléchargement n'a pas marché. Internet est-il bien branché ?" "The download failed. Is the internet connection on?"
-  MAMBA_ROOT_PREFIX="$R/.outils-depart" .outils-depart/bin/micromamba create -y -q -p "$R/.outils" --override-channels -c conda-forge python=3.12 ffmpeg > .outils-depart/journal.txt 2>&1 \
+  [ "$( (shasum -a 256 $M 2> /dev/null || sha256sum $M) | cut -c1-64)" = "$(cut -c1-64 $M.sha256)" ] || rate "Le fichier est arrivé abîmé." "The file arrived damaged."          # la somme publiée par ses auteurs
+  MAMBA_ROOT_PREFIX="$R/.outils-depart" $M create -y -q -p "$R/.outils" --override-channels -c conda-forge python=3.12 ffmpeg > .outils-depart/journal.txt 2>&1 \
     || { tail -5 .outils-depart/journal.txt; rate "Python ou FFmpeg n'a pas pu s'installer." "Python or FFmpeg could not be installed."; }
   rm -rf .outils-depart
 fi
@@ -25,6 +27,7 @@ etape 2 "L'usine et sa voix (1 à 2 Go, quelques minutes)" "The studio and its v
 V=.venv/bin/python
 [ -x $V ] || .outils/bin/python3 -m venv .venv || rate "La préparation n'a pas marché." "The setup failed."
 $V -m pip install --quiet --disable-pip-version-check -r requirements.txt || rate "Le téléchargement de l'usine n'a pas marché." "The studio could not be downloaded."
+[ "$(uname -s)" = Linux ] && $V -m pip install --quiet --disable-pip-version-check torch --index-url https://download.pytorch.org/whl/cpu          # sous Linux, la version ordinaire pèse 2 Go de plus pour une carte graphique
 if $V -m pip install --quiet --disable-pip-version-check -r requirements-voix.txt; then VOIX=1; else dis "La voix automatique ne s'installe pas sur cet ordinateur (c'est le cas des Mac Intel). Tout le reste marche : enregistrez votre voix, ou laissez la musique." \
   "The automatic voice cannot be installed on this computer (this is the case on Intel Macs). Everything else works: record your own voice, or keep the music."; fi
 if [ ! -d "/Applications/Google Chrome.app" ] && [ ! -d "$HOME/Applications/Google Chrome.app" ] && ! command -v google-chrome > /dev/null; then $V -m playwright install chromium > /dev/null || rate "Le navigateur n'a pas pu s'installer." "The browser could not be installed."; fi
