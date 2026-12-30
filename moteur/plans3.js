@@ -115,7 +115,9 @@ eclate: { geste: 'ressort', trois: true, dessin(t, s) {
 } },
 // un mot géant frappe devant l'objet, qui recule sous le choc
 frappe: scene3('pop', (t, s, u, c) => {
-  const i = quel(t, s), v = sec(t, s, i), K = coup(t, s); regle3(objet3(obj3(s, i)), { t, y: .55, z: -.6 - K * 1.1, ry: -.35 + (i % 2 ? .7 : 0) + v * .42, rx: K * .5, s: 1.12 }); camera3((i % 2 ? .5 : -.5) * (1 - v * .3), .15, 9 - Math.min(1.8, v * 1.1), { t, large: .86, choc: K, roulis: (i % 2 ? 1 : -1) * .035 }); s.temps.forEach((p, j) => dit3(p, j, sec(t, s, j), finT(s, j) - t, D3.nuit ? (j % 2 ? 'blanc' : 'clair') : c, { ...(L => L.length > 2 ? { taille: .88, y: -.78 } : L.length > 1 ? { taille: 1.18, y: -.86 } : String(L[0] || '').length < 6 ? { taille: 1.05, y: -1.0 } : { taille: 1.18, y: -1.0 })([].concat(p.ecrit || '')), mode: 'frappe' }));
+  // un titre de deux lignes monte plus haut : l'objet lui laisse la place, et un objet haut et profond (le cadeau) rapetisse un peu
+  const i = quel(t, s), v = sec(t, s, i), K = coup(t, s), o = objet3(obj3(s, i)), deux = [].concat((s.temps[i] || {}).ecrit || '').length > 1, gros = deux ? Math.min(1, 1.36 / (o.dim.y * o.z / 2 * (1 + o.dim.z * o.z * .085))) : 1;
+  regle3(o, { t, y: (deux && !seize9() ? .66 : .55) + (1 - gros) * 1.6, z: -.6 - K * 1.1, ry: -.35 + (i % 2 ? .7 : 0) + v * .42, rx: K * .5, s: 1.12 * gros }); camera3((i % 2 ? .5 : -.5) * (1 - v * .3), .15, 9 - Math.min(1.8, v * 1.1), { t, large: .86, choc: K, roulis: (i % 2 ? 1 : -1) * .035 }); s.temps.forEach((p, j) => dit3(p, j, sec(t, s, j), finT(s, j) - t, D3.nuit ? (j % 2 ? 'blanc' : 'clair') : c, { ...(L => L.length > 2 ? { taille: .88, y: -.78 } : L.length > 1 ? { taille: 1.18, y: -1.04 } : String(L[0] || '').length < 6 ? { taille: 1.05, y: -1.0 } : { taille: 1.18, y: -1.0 })([].concat(p.ecrit || '')), mode: 'frappe' }));
 }),
 // chaque mot amène son objet ; le précédent est chassé
 defile: scene3('monte', (t, s, u, c) => {
