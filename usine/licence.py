@@ -2,7 +2,7 @@
 Les marches : gratuit (vidéos illimitées, signature) ; un pack 10 (dix vidéos sans signature, plusieurs packs s'additionnent) ; Premium, une fois ou au mois (sans signature et sans limite, sa propre signature, les séries). La clé au mois porte sa date de fin et se renouvelle seule.
 Une clé est signée (Ed25519) par le Worker de vente ; on la vérifie ici, hors ligne, avec la clé publique de usine/cle-publique.txt.
 Ce que ça empêche : l'usage courant sans payer. Ce que ça n'empêche pas : quelqu'un qui lit ce code (il est lisible) et le modifie. C'est voulu : pas de réseau, pas de compte, pas de surveillance. Rien ne bloque jamais le travail."""
-import base64, hashlib, json, os, re, subprocess, sys, time
+import base64, hashlib, json, os, re, struct, subprocess, sys, time
 from pathlib import Path
 
 ICI = Path(__file__).resolve().parent
@@ -209,20 +209,26 @@ def langue_de(mp4: Path) -> str:
 
 def _image_signature(texte: str = "", sortie: Path = None, langue: str = "fr") -> Path:
     """La signature en image transparente, dessinée une fois par le navigateur déjà installé pour l'usine, avec la police Inter de l'usine. Sans texte : « Fait avec Kibernai »."""
-    png = sortie or ICI / ("tmp/signature.png" if langue != "en" else "tmp/signature-en.png")
+    png = sortie or ICI / ("tmp/signature-fine.png" if langue != "en" else "tmp/signature-fine-en.png")
     if not texte and png.exists(): return png
     png.parent.mkdir(exist_ok=True); sys.path[:0] = [str(ICI.parent)]; import atelier; from playwright.sync_api import sync_playwright; import html as h
     corps = h.escape(texte) if texte else SIGNATURES.get(langue, SIGNATURE).replace("Kibernai", "<b>Kibernai</b>")
     page = png.with_name("sig-" + png.stem + ".html")
-    page.write_text(f"<style>@font-face{{font-family:I;src:url('{(ICI.parent / 'moteur/polices/inter.woff2').as_uri()}')}}html,body{{margin:0;background:transparent}}#s{{display:inline-block;margin:0;padding:22px 44px;border-radius:60px;background:#000c;color:#fff;font:700 46px I,sans-serif;letter-spacing:-.01em}}#s b{{color:#e5202e}}</style><div id=s>{corps}</div>", encoding="utf-8")
+    page.write_text(f"<style>@font-face{{font-family:I;src:url('{(ICI.parent / 'moteur/polices/inter.woff2').as_uri()}')}}html,body{{margin:0;background:transparent}}#s{{display:inline-block;margin:0;padding:8px 30px;border-radius:60px;background:#000c;color:#fff;font:700 46px I,sans-serif;letter-spacing:-.01em}}#s b{{color:#e5202e}}</style><div id=s>{corps}</div>", encoding="utf-8")
     with sync_playwright() as p:
         n = atelier.navigateur(p); pg = n.new_page(viewport=dict(width=1080, height=260)); pg.goto(page.as_uri()); pg.evaluate("document.fonts.ready.then(() => document.fonts.load('700 46px I'))"); pg.locator("#s").screenshot(path=str(png), omit_background=True); n.close()
     page.unlink(missing_ok=True); return png
 def signer(mp4: Path, png: Path = None, langue: str = "fr"):
-    """Colle la signature sur les 2,5 dernières secondes, en haut : sous la zone que les réseaux recouvrent, au-dessus de l'objet de l'appel. En bas, elle cachait les sous-titres et le mot à commenter. Le son n'est pas retouché."""
+    """Colle la signature sur les 2,5 dernières secondes. Le son n'est pas retouché.
+    Une ligne de texte tient juste sous les sous-titres (ils finissent à 1 638 px, le nom du compte Instagram commence à 1 698) : le 30.12.2026, l'ancienne, plus grosse, cachait le dernier. Un logo, trop haut pour cette bande, va en haut, du côté le plus vide de l'image."""
     png = png or _image_signature("", None, langue); tmp = mp4.with_name("signe-" + mp4.name)
     d = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(mp4)], capture_output=True, text=True, check=True).stdout.strip())
-    f = f"[1:v]scale=640:-1,format=rgba,fade=t=in:st={max(0, d - 2.5):.2f}:d=0.35:alpha=1[s];[0:v][s]overlay=x=(W-w)/2:y=250:enable='gte(t,{max(0, d - 2.5):.2f})':format=auto,format=yuv420p"
+    l, h = struct.unpack(">II", png.read_bytes()[16:24]); ligne = l / h >= 4.5; L, H = (780, 52) if ligne else (320, 150); k = min(L / l, H / h); l, h = round(l * k), round(h * k); x, y = (1080 - l) // 2, 1645
+    if not ligne:
+        import numpy as np
+        b = subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-ss", f"{max(0, d - .6):.2f}", "-i", str(mp4), "-frames:v", "1", "-vf", "scale=1080:1920", "-f", "rawvideo", "-pix_fmt", "gray", "-"], capture_output=True).stdout
+        y = 230; I = np.frombuffer(b, np.uint8).reshape(1920, 1080) if len(b) == 1920 * 1080 else np.zeros((1920, 1080)); x = min(((1080 - l) // 2, 60, 1020 - l), key=lambda v: round(float(I[y:y + h, v:v + l].std())))
+    f = f"[1:v]scale={l}:{h}:flags=lanczos,format=rgba,fade=t=in:st={max(0, d - 2.5):.2f}:d=0.35:alpha=1[s];[0:v][s]overlay=x={x}:y={y}:enable='gte(t,{max(0, d - 2.5):.2f})':format=auto,format=yuv420p"
     r = subprocess.run(["ffmpeg", "-nostdin", "-hide_banner", "-y", "-v", "error", "-i", str(mp4), "-loop", "1", "-i", str(png), "-filter_complex", f, "-t", f"{d:.3f}", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-c:a", "copy", "-movflags", "+faststart", str(tmp)], capture_output=True, text=True)
     if r.returncode: raise RuntimeError("La signature n'a pas pu être posée : " + r.stderr[-200:])
     os.replace(tmp, mp4)

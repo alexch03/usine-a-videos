@@ -14,11 +14,13 @@ Ou étape par étape :
   python atelier.py voir savon                    lecture dans le navigateur
   python atelier.py 3d savon objet.glb            (option) votre fichier 3D tourne vraiment ; demande Blender
 """
-import argparse, base64, functools, http.server, io, json, os, re, shutil, subprocess, sys, threading, time, unicodedata, webbrowser
+import argparse, base64, functools, http.server, io, json, os, re, shutil, subprocess, sys, threading, time, unicodedata
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ICI = Path(__file__).resolve().parent
+for _o in (ICI / ".outils/bin", Path(os.environ.get("LOCALAPPDATA", "?")) / "Microsoft/WinGet/Links"):          # FFmpeg rangé par l'installateur : le trouver même dans une fenêtre (ou un Claude) ouverte avant l'installation
+    if _o.is_dir(): os.environ["PATH"] = os.environ.get("PATH", "") + os.pathsep + str(_o)
 FILMS = ICI / "films"
 IPS = 30
 VOIX = {"fr": ["--language", "french_24l"], "en": ["--language", "english", "--voice", "eponine"], "de": ["--language", "german_24l"], "it": ["--language", "italian"], "es": ["--language", "spanish"], "pt": ["--language", "portuguese_24l"]}
@@ -134,16 +136,18 @@ class Garde:
     MUET = 17
 
     def __init__(self, delai=60):
-        self.delai, self.t, self.fini = delai, time.time(), False
+        self.delai, self.t, self.fini, self.quoi, self.large = delai, time.time(), False, "le démarrage", delai
         threading.Thread(target=self.veille, daemon=True).start()
 
-    def vivant(self):
-        self.t = time.time()
+    def vivant(self, quoi="", large=0):
+        """Tout va bien ; et voici ce qui commence (dit à l'écran si ça ne revient jamais). `large` : secondes laissées à cette étape-là seulement."""
+        self.t, self.quoi, self.large = time.time(), quoi or self.quoi, large or self.delai
 
     def veille(self):
         while not self.fini:
             time.sleep(.5)
-            if time.time() - self.t > self.delai:
+            if time.time() - self.t > self.large:
+                print(f"· Plus de nouvelles du navigateur depuis {self.large:.0f} s ({self.quoi}).", flush=True)
                 os._exit(Garde.MUET)
 
     def __enter__(self):
@@ -156,7 +160,7 @@ class Garde:
 def solide(*a, essais=3, **k):
     """Lance une étape de l'atelier à part, et la recommence si le navigateur est resté muet."""
     for n in range(essais):
-        r = subprocess.run([sys.executable, "-X", "utf8", str(ICI / "atelier.py"), *map(str, a)], env={**os.environ, "ATELIER_ETAPE": "1"}, **k)
+        r = subprocess.run([sys.executable, "-X", "utf8", str(ICI / "atelier.py"), *map(str, a)], env={"OPENBLAS_NUM_THREADS": "1", **os.environ, "ATELIER_ETAPE": "1"}, **k)
         if r.returncode != Garde.MUET:
             return r
         print("· Une étape s'est arrêtée en route : je la recommence.", flush=True)
@@ -164,9 +168,13 @@ def solide(*a, essais=3, **k):
 
 
 def navigateur(p):
-    args = ["--allow-file-access-from-files", "--disable-web-security", "--disable-lcd-text"]
+    args = ["--allow-file-access-from-files", "--disable-web-security", "--disable-lcd-text", "--disable-gpu-watchdog", "--enable-unsafe-swiftshader"]          # les deux derniers : sans vraie puce graphique, le navigateur se croit bloqué par une image longue et coupe la 3D
     if sys.platform == "linux":                  # sans ça, Chromium dessine la 3D avec le processeur : une planche ne finit pas en quatre minutes (mesuré le 29.12.2026)
         args += ["--use-angle=gl-egl", "--enable-gpu", "--ignore-gpu-blocklist"]
+    if os.environ.get("ATELIER_PUCE") == "warp":
+        args += ["--use-angle=d3d11-warp", "--enable-gpu", "--ignore-gpu-blocklist"]
+    elif os.environ.get("ATELIER_SANS_PUCE"):    # pour essayer ici ce que vivra un ordinateur sans carte graphique
+        args += ["--disable-gpu", "--use-angle=swiftshader"]
     for canal in ("chrome", "msedge", None):
         try:
             return p.chromium.launch(channel=canal, args=args) if canal else p.chromium.launch(args=args)
@@ -177,6 +185,14 @@ def navigateur(p):
 
 def page(p, nom, forme):
     n = navigateur(p)
+    if os.name == "nt" and not os.environ.get("ATELIER_PUCE"):          # sans carte graphique, le navigateur caché prend un dessinateur logiciel (SwiftShader) bien plus lent que celui de Windows (WARP) : dix secondes par image sur un Windows neuf, une avec l'autre (30.12.2026)
+        g = n.new_page()
+        puce = g.evaluate("(()=>{const c=document.createElement('canvas').getContext('webgl'),e=c&&c.getExtension('WEBGL_debug_renderer_info');return e?c.getParameter(e.UNMASKED_RENDERER_WEBGL):''})()")
+        os.environ["ATELIER_PUCE"] = "warp" if not puce or "SwiftShader" in puce else "carte"
+        g.close()
+        if os.environ["ATELIER_PUCE"] == "warp":
+            n.close()
+            n = navigateur(p)
     g = n.new_page(viewport=dict(width=1920, height=1080) if forme == "studio" else dict(width=1080, height=1920))
     g.on("pageerror", lambda e: print("⚠ page :", e))
     g.goto((ICI / "moteur/ecran.html").as_uri() + f"?film={nom}&format={forme}")
@@ -202,7 +218,7 @@ def verifier(_=None):
         print(("✓ " if bon else "✗ ") + nom + ("" if bon else "  →  " + aide))
 
     ligne(sys.version_info >= (3, 10), f"Python {sys.version.split()[0]}", "il faut Python 3.10 ou plus récent : python.org")
-    ligne(shutil.which("ffmpeg") and shutil.which("ffprobe"), "FFmpeg", "Windows : winget install Gyan.FFmpeg   Mac : brew install ffmpeg   (puis rouvrez le terminal)")
+    ligne(shutil.which("ffmpeg") and shutil.which("ffprobe"), "FFmpeg", "relancez l'installateur : INSTALLER.cmd (Windows), bash installer/installer-mac.sh (Mac)")
     for m, nom in (("numpy", "numpy"), ("scipy", "scipy"), ("soundfile", "soundfile"), ("PIL", "Pillow"), ("playwright", "playwright")):
         try:
             __import__(m)
@@ -455,12 +471,13 @@ def essai(a):
     (d / "sortie").mkdir(exist_ok=True)
     petite = lambda x, taille: Image.open(io.BytesIO(x)).resize(taille)
     with Garde(90) as garde, sync_playwright() as p:
+        garde.vivant("ouverture de la page", 150)      # un navigateur qui démarre sur un vieux portable est bien plus lent qu'ensuite
         n, g, etat = page(p, a.nom, "vertical")
         S = g.evaluate("PLAN.S.map(s=>({q:s.q,b:s.b}))")
         T = [((s["q"] + [s["b"]])[j] * .25 + (s["q"] + [s["b"]])[j + 1] * .75) for s in S for j in range(len(s["q"]))]
         n, g, im = photos(p, a.nom, "vertical", n, g, T, garde)
         for _ in range(3):
-            controle = controle_page(g)
+            controle = controle_page(g, garde)
             garde.vivant()
             if not g.evaluate(PERDUE):
                 break
@@ -468,6 +485,7 @@ def essai(a):
             n, g, _ = page(p, a.nom, "vertical")
         avis = etat["avis"] + controle + oublis(F)
         n.close()
+        garde.vivant("ouverture de l'atelier", 150)
         n, g, _ = page(p, a.nom, "studio")
         n, g, ec = photos(p, a.nom, "studio", n, g, [2.6, g.evaluate("CONS") + T[0]], garde)
         n.close()
@@ -494,7 +512,7 @@ def photos(p, nom, forme, n, g, temps, garde):
                 g.wait_for_timeout(300)          # le navigateur apprend la perte avec un peu de retard
             perdue = g.evaluate(PERDUE)
         except Exception as e:
-            if "Timeout" not in type(e).__name__:
+            if "Timeout" not in type(e).__name__ and "capture screenshot" not in str(e):
                 raise
             perdue = True
         garde.vivant()
@@ -509,15 +527,22 @@ def photos(p, nom, forme, n, g, temps, garde):
     return n, g, V
 
 
-def controle_page(g):
-    """Ce que l'œil rate : une scène trop courte, un titre trop long, une image vide ou immobile plus de 2 secondes."""
-    return g.evaluate("""async()=>{
+def controle_page(g, garde=None):
+    """Ce que l'œil rate : une scène trop courte, un titre trop long, une image vide ou immobile plus de 2 secondes.
+    Par petites tranches : sans puce graphique le tout prend plus de 90 s, et la garde croyait le navigateur mort (trois essais, trois arrêts, le 30.12.2026)."""
+    g.evaluate("""()=>{
       const A=[];for(const[i,s]of PLAN.S.entries()){const o=`scène ${i+1} (${s.nom})`;if(s.d<.7)A.push(`${o} : ${s.d.toFixed(1)} s seulement, on n'aura pas le temps de la voir`);
         s.q.forEach((q,j)=>{const b=s.q[j+1]??s.b;if(s.q.length>1&&b-q<.2)A.push(`${o} : le temps fort ${j+1} ne dure que ${(b-q).toFixed(2)} s`)});}
-      const c=document.createElement('canvas');c.width=54;c.height=96;const h=c.getContext('2d',{willReadFrequently:true});let av=null,fige=0;
-      for(let t=0;t<DUR;t+=.2){await dessineA(t);h.drawImage(ctx.canvas,0,0,54,96);const d=h.getImageData(0,0,54,96).data;let m=0,e=0;for(let i=0;i<d.length;i+=4){m+=d[i]+d[i+1]+d[i+2];if(av)e+=Math.abs(d[i]-av[i])+Math.abs(d[i+1]-av[i+1])}
+      const c=document.createElement('canvas');c.width=54;c.height=96;const h=c.getContext('2d',{willReadFrequently:true});let av=null,fige=0,t=0;
+      window.CONTROLE=async()=>{for(const fin=t+.4;t<DUR&&t<fin-.01;t+=.2){await dessineA(t);h.drawImage(ctx.canvas,0,0,54,96);const d=h.getImageData(0,0,54,96).data;let m=0,e=0;for(let i=0;i<d.length;i+=4){m+=d[i]+d[i+1]+d[i+2];if(av)e+=Math.abs(d[i]-av[i])+Math.abs(d[i+1]-av[i+1])}
         if(m/(54*96*3)<3)A.push(`image presque noire à ${t.toFixed(1)} s`);fige=av&&e/(54*96*2)<.12?fige+.2:0;if(Math.abs(fige-2)<.05)A.push(`rien ne bouge pendant 2 s vers ${t.toFixed(1)} s`);av=d}
-      return A}""")
+      return t<DUR?null:A}}""")
+    while (r := g.evaluate("CONTROLE()")) is None:          # chaque tranche donne signe de vie
+        if garde:
+            garde.vivant()
+    if garde:
+        garde.vivant()
+    return r
 
 
 def oublis(F):
@@ -537,14 +562,42 @@ def dire(avis):
 PERDUE = "!!((typeof D3 == 'object' && D3 && D3.g.getContext().isContextLost()) || (ctx.isContextLost && ctx.isContextLost()))"
 
 
+def finesse(g, garde, images, ensemble):
+    """Combien de poses par image pour CET ordinateur, faut-il alléger la scène, et combien de secondes laisser à une image. Une vraie puce graphique garde les seize poses ; un vieux portable en fait moins, au lieu de s'arrêter en route.
+    Réglage : ATELIER_MINUTES, le temps qu'une vidéo peut prendre avant qu'on baisse la finesse (8 par défaut)."""
+    if not g.evaluate("typeof RENDU == 'object' && !!D3"):
+        return 16, 60, False
+    def cout(poses):
+        T = []
+        for x in (.2, .5, .8):
+            garde.vivant("mesure de l'ordinateur", 240); t = time.time(); g.evaluate(f"RENDU.passes = {poses}; render({x} * PLAN.DUR)"); g.screenshot(type="jpeg", quality=95, timeout=120000); T.append(time.time() - t)
+        return sum(T) / 3, max(T)
+    place = float(os.environ.get("ATELIER_MINUTES") or 8) * 60 / images
+    def mesure():
+        cout(1); (une, _), (trois, pire) = cout(1), cout(3)                      # le premier tour prépare les matières, il ne compte pas
+        pose = max((trois - une) / 2, .0005)
+        return max(1, min(16, int((place - une) / pose) + 1)), une, trois, pire
+    poses, une, trois, pire = mesure(); leger = poses < 8
+    if leger:
+        g.evaluate("allege()"); poses, une, trois, pire = mesure()
+    if poses < 16:                               # 1,7 : ouvrir chaque morceau, contrôler et coller le son s'ajoutent au dessin (deux Windows neufs, 30.12.2026 : 8 minutes de dessin, 14 en tout)
+        puce = g.evaluate("(()=>{const c=D3.g.getContext(),e=c.getExtension('WEBGL_debug_renderer_info');return e?c.getParameter(e.UNMASKED_RENDERER_WEBGL):''})()")
+        print(f"  (puce : {puce} ; une pose {une:.1f} s, trois {trois:.1f} s, la pire {pire:.1f} s{', scène allégée' if leger else ''})", flush=True)
+        print(f"· Cet ordinateur dessine la 3D lentement : {poses} pose{'s' if poses > 1 else ''} par image au lieu de 16. Comptez environ {max(1, round(images * (une + (trois - une) / 2 * (poses - 1)) / 60 * 1.7))} minutes.", flush=True)
+    return poses, max(60, round(4 * ensemble * pire * max(1, poses / 3))), leger          # la plus lourde des trois images, à plusieurs en même temps, quatre fois large
+
+
 def morceau(a):
     from collections import deque
     from playwright.sync_api import sync_playwright
-    with Garde(60) as garde, sync_playwright() as p:
+    poses, delai = int(os.environ.get("ATELIER_POSES") or 16), int(os.environ.get("ATELIER_DELAI") or 60)          # mesurés par film() sur cet ordinateur
+    with Garde(delai) as garde, sync_playwright() as p:
         def ouvre():
+            garde.vivant("ouverture de la page", max(delai, 150))
             n, g, _ = page(p, a.nom, a.forme)
-            g.evaluate("typeof RENDU == 'object' && (RENDU.passes = 16)")      # à l'export, seize poses par image : le flou de mouvement et la netteté
-            garde.vivant()
+            g.evaluate("(l) => l && allege()", bool(os.environ.get("ATELIER_LEGER")))
+            g.evaluate(f"typeof RENDU == 'object' && (RENDU.passes = {poses})")      # à l'export, seize poses par image : le flou de mouvement et la netteté
+            garde.vivant("première image", max(delai, 150))
             return n, g
 
         def ecrit(image):
@@ -560,12 +613,12 @@ def morceau(a):
         while i < a.fin:
             try:
                 g.evaluate(f"render({i / IPS})")
-                main.append((i, g.screenshot(type="jpeg", quality=95)))
+                main.append((i, g.screenshot(type="jpeg", quality=95, timeout=delai * 500)))
                 if i == a.fin - 1:               # la dernière image : on laisse au navigateur le temps d'apprendre une perte
                     g.wait_for_timeout(300)
                 perdue = g.evaluate(PERDUE)
             except Exception as e:               # une photo qui n'arrive pas en trente secondes : la puce graphique est débordée, on rouvre aussi
-                if "Timeout" not in type(e).__name__:
+                if "Timeout" not in type(e).__name__ and "capture screenshot" not in str(e):
                     raise
                 perdue = True
             if perdue:                           # on rouvre, et on refait depuis la plus ancienne image encore en main
@@ -581,12 +634,29 @@ def morceau(a):
             i += 1
             if len(main) > 8:
                 ecrit(main.popleft()[1])
-            garde.vivant()
+            garde.vivant(f"image {i}")
         for _, image in main:
             ecrit(image)
         x.stdin.close()
         code = x.wait()
     sys.exit(Garde.MUET if code else 0)
+
+
+def memoire_libre():
+    """Les Go encore disponibles sur cet ordinateur ; beaucoup si on ne sait pas les lire."""
+    try:
+        if os.name == "nt":
+            import ctypes
+            m = (ctypes.c_ulonglong * 8)(); m[0] = 64          # dwLength ; dans l'ordre ensuite : mémoire totale, libre, engagement total, engagement libre
+            ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(m))
+            return min(m[2], m[4]) / 2 ** 30
+        if sys.platform == "darwin":
+            t = subprocess.run(["vm_stat"], capture_output=True, text=True).stdout
+            n = {k: int(v) for k, v in re.findall(r"^(Pages [a-z]+):\s+(\d+)", t, re.M)}
+            return sum(n.get("Pages " + k, 0) for k in ("free", "inactive", "speculative", "purgeable")) * int(re.search(r"page size of (\d+)", t)[1]) / 2 ** 30
+        return int(re.search(r"MemAvailable:\s+(\d+)", Path("/proc/meminfo").read_text())[1]) / 2 ** 20
+    except (OSError, TypeError, ValueError, AttributeError):
+        return 99
 
 
 def film(a):
@@ -597,18 +667,30 @@ def film(a):
     s = d / "sortie"
     tmp = s / f"tmp-{forme}"
     tmp.mkdir(parents=True, exist_ok=True)
-    with Garde(90), sync_playwright() as p:
+    ensemble = int(os.environ.get("ATELIER_A_LA_FOIS") or max(1, min(6, (os.cpu_count() or 2) // 2, int(memoire_libre() / 1.2))))          # un morceau prend environ 1 Go (mesuré) : sur un portable de 8 Go, six à la fois s'arrêtaient tous
+    with Garde(90) as garde, sync_playwright() as p:
+        garde.vivant("ouverture de la page", 150)
         n, g, etat = page(p, a.nom, "vertical")
+        garde.vivant("contrôle des scènes")
         P = g.evaluate("PLAN")
-        avis = etat["avis"] + controle_page(g) + oublis(F)
+        avis = etat["avis"] + controle_page(g, garde) + oublis(F)
+        avance = P["CONS"] if forme == "studio" else 0
+        poses, delai, leger = finesse(g, garde, round((avance + P["DUR"]) * IPS), ensemble)
         n.close()
-    avance = P["CONS"] if forme == "studio" else 0
+    os.environ |= dict(ATELIER_POSES=str(poses), ATELIER_DELAI=str(delai), ATELIER_LEGER="1" if leger else "")
     (s / "plan.json").write_text(json.dumps(P, ensure_ascii=False), encoding="utf-8")
-    N, K = round((avance + P["DUR"]) * IPS), int(os.environ.get("ATELIER_A_LA_FOIS") or max(1, min(6, (os.cpu_count() or 2) // 2)))
-    print(f"{N} images à dessiner, {K} à la fois…", flush=True)
+    N = round((avance + P["DUR"]) * IPS); K = ensemble
+    if leger:                                    # le processeur fait tout, un morceau l'occupe en entier : un seul à la fois, et courts, pour ne presque rien refaire si l'un s'arrête
+        ensemble, K = 1, max(ensemble, round(N / 60))
+    print(f"{N} images à dessiner, {ensemble} à la fois…", flush=True)
     L = [(k * N // K, (k + 1) * N // K, tmp / f"m{k}.mp4") for k in range(K)]
-    with ThreadPoolExecutor(K) as file:
-        Q = [file.submit(solide, "morceau", a.nom, forme, x, y, f) for x, y, f in L]
+    def un(k, *m):
+        r = solide(*m)
+        if leger:
+            print(f"  morceau {k + 1} sur {K}", flush=True)
+        return r
+    with ThreadPoolExecutor(ensemble) as file:
+        Q = [file.submit(un, k, "morceau", a.nom, forme, x, y, f) for k, (x, y, f) in enumerate(L)]
         wav = s / f"son-{forme}.wav"
         son.fabriquer(P, d / "voix.wav" if v else None, wav, avance)
     for q in Q:
@@ -681,7 +763,7 @@ def voir(a):
     srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Muet, directory=str(ICI)))
     u = f"http://127.0.0.1:{srv.server_port}/moteur/ecran.html?film={a.nom}&format={'vertical' if a.vertical else 'studio'}&voir"
     print(f"{u}\nPlein écran : F11. Pour arrêter : Ctrl + C.")
-    threading.Timer(.4, webbrowser.open, [u]).start()
+    sys.path.insert(0, str(ICI / "usine")); import navigateur as N; threading.Timer(.4, N.ouvre, [u]).start()
     try:
         srv.serve_forever()
     except KeyboardInterrupt:
@@ -693,7 +775,7 @@ def usine(a):
     sys.path.insert(0, str(ICI / "usine")); import json as j, urllib.request
     try:                                              # déjà ouverte : on montre sa page
         port = (ICI / "usine/tmp/port").read_text().strip()
-        if j.load(urllib.request.urlopen(f"http://127.0.0.1:{port}/api/etat", timeout=2)).get("usine"): return webbrowser.open(f"http://localhost:{port}")
+        if j.load(urllib.request.urlopen(f"http://127.0.0.1:{port}/api/etat", timeout=2)).get("usine"): import navigateur as N; return N.ouvre(f"http://localhost:{port}")
     except (OSError, ValueError): pass
     import serveur
     serveur.lancer(not a.muet)

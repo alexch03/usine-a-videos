@@ -391,5 +391,10 @@
  "Les 30 vidéos de restaurant déjà écrites": "The 30 restaurant videos, already written",
  "Votre pack arrive à sa fin. Avec Premium, plus rien ne se compte.": "Your pack is nearly used up. With Premium, nothing is counted.",
  "Premium est ouvert sur cet ordinateur : aucune signature, pas de limite, séries et packs métier ouverts.": "Premium is on for this computer: no signature, no limit, series and trade packs unlocked.",
- "Premium se paie au mois, ou une seule fois. Lite reste gratuite pour toujours : toute l’usine, autant de vidéos que vous voulez, avec « Fait avec Kibernai » à la fin. Vos vidéos restent à vous, clé ou pas.": "Premium is paid monthly, or once. Lite stays free forever: the whole studio, as many videos as you want, with “Made with Kibernai” at the end. Your videos stay yours, key or not."
+ "Premium se paie au mois, ou une seule fois. Lite reste gratuite pour toujours : toute l’usine, autant de vidéos que vous voulez, avec « Fait avec Kibernai » à la fin. Vos vidéos restent à vous, clé ou pas.": "Premium is paid monthly, or once. Lite stays free forever: the whole studio, as many videos as you want, with “Made with Kibernai” at the end. Your videos stay yours, key or not.",
+ "La même étape s'est arrêtée trois fois. Vérifiez la place sur le disque, fermez les programmes lourds, puis relancez la même commande.": "The same step stopped three times. Check your free disk space, close heavy programs, then run the same command again.",
+ "Le rendu s'est arrêté en route (message ci-dessus).": "The rendering stopped along the way (see the message above).",
+ "Aucun navigateur trouvé. Installez Google Chrome, ou lancez : python -m playwright install chromium": "No browser found. Install Google Chrome, or run: python -m playwright install chromium",
+ "La planche n'est pas sortie.": "The contact sheet did not come out.",
+ "Je dessine chaque image (environ {} min sur cet ordinateur)": "Drawing every frame (about {} min on this computer)"
 }

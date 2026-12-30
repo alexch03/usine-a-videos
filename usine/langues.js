@@ -15,7 +15,7 @@
   // ── l'anglais
   let X = {}; try { const r = new XMLHttpRequest(); r.open('GET', '/usine/en.json', false); r.send(); X = JSON.parse(r.responseText) } catch { }
   const n = s => s.replace(/\u2019/g, "'"), exact = new Map(), modeles = [];
-  for (const [k, v] of Object.entries(X)) { const c = n(k).trim(); if (c.includes('{}')) modeles.push([new RegExp('^' + c.replace(/[.*+?^$()|[\]\\]/g, '\\$&').replace(/\{\}/g, '(.+?)') + '$', 's'), v]); else exact.set(c, v) }
+  for (const [k, v] of Object.entries(X)) { const c = n(k).trim(); if (c.includes('{}')) modeles.push([new RegExp('^' + c.replace(/[.*+?^$()|[\]\\]/g, '\\$&').replace(/\{\}/g, c == '{} sur {}' ? '(\\d+)' : '(.+?)') + '$', 's'), v]); else exact.set(c, v) }
   const cache = new Map();
   const tr = s => {
     if (typeof s != 'string' || !/[A-Za-zÀ-ÿ]/.test(s)) return s; const m = /^(\s*)([\s\S]*?)(\s*)$/.exec(s), c = n(m[2]); if (!c) return s;

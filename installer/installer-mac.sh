@@ -1,0 +1,40 @@
+#!/bin/bash
+# Installe l'usine à vidéos sur un Mac (ou sous Linux). Rien à installer avant, pas de mot de passe : tout reste dans ce dossier.
+#   Terminal :  bash installer/installer-mac.sh        (anglais : bash installer/installer-mac.sh en)
+cd "$(dirname "$0")/.." || exit 1
+R="$PWD"; export PYTHONUTF8=1; [ "$1" = en ] && EN=1
+dis() { if [ -n "$EN" ]; then printf '%s\n' "$2"; else printf '%s\n' "$1"; fi; }
+etape() { printf '\n\033[33m'; dis "$1 sur 4  $2" "Step $1 of 4  $3"; printf '\033[0m'; }
+rate() { printf '\n\033[31m'; dis "$1" "$2"; printf '\033[0m'; dis "Rien n'est cassé : relancez la même commande, elle reprend où elle en était. Toujours bloqué ? support@kibernai.ch, avec une photo de cette fenêtre." \
+  "Nothing is broken: run the same command again, it picks up where it stopped. Still stuck? support@kibernai.ch, with a picture of this window."; exit 1; }
+
+case "$(uname -s)-$(uname -m)" in Darwin-arm64) P=osx-arm64;; Darwin-x86_64) P=osx-64;; Linux-x86_64) P=linux-64;; Linux-aarch64) P=linux-aarch64;; *) rate "Cet ordinateur n'est pas pris en charge." "This computer is not supported.";; esac
+
+etape 1 "Python et FFmpeg, rangés dans ce dossier" "Python and FFmpeg, kept inside this folder"
+if [ ! -x .outils/bin/ffprobe ] || [ ! -x .outils/bin/python3 ]; then
+  rm -rf .outils .outils-depart; mkdir -p .outils-depart
+  curl -fsSL --retry 3 "https://micro.mamba.pm/api/micromamba/$P/latest" -o .outils-depart/m.tar.bz2 && tar xjf .outils-depart/m.tar.bz2 -C .outils-depart bin/micromamba \
+    || rate "Le téléchargement n'a pas marché. Internet est-il bien branché ?" "The download failed. Is the internet connection on?"
+  MAMBA_ROOT_PREFIX="$R/.outils-depart" .outils-depart/bin/micromamba create -y -q -p "$R/.outils" --override-channels -c conda-forge python=3.12 ffmpeg > .outils-depart/journal.txt 2>&1 \
+    || { tail -5 .outils-depart/journal.txt; rate "Python ou FFmpeg n'a pas pu s'installer." "Python or FFmpeg could not be installed."; }
+  rm -rf .outils-depart
+fi
+export PATH="$R/.outils/bin:$PATH"
+
+etape 2 "L'usine et sa voix (1 à 2 Go, quelques minutes)" "The studio and its voice (1 to 2 GB, a few minutes)"
+V=.venv/bin/python
+[ -x $V ] || .outils/bin/python3 -m venv .venv || rate "La préparation n'a pas marché." "The setup failed."
+$V -m pip install --quiet --disable-pip-version-check -r requirements.txt || rate "Le téléchargement de l'usine n'a pas marché." "The studio could not be downloaded."
+if $V -m pip install --quiet --disable-pip-version-check -r requirements-voix.txt; then VOIX=1; else dis "La voix automatique ne s'installe pas sur cet ordinateur (c'est le cas des Mac Intel). Tout le reste marche : enregistrez votre voix, ou laissez la musique." \
+  "The automatic voice cannot be installed on this computer (this is the case on Intel Macs). Everything else works: record your own voice, or keep the music."; fi
+if [ ! -d "/Applications/Google Chrome.app" ] && [ ! -d "$HOME/Applications/Google Chrome.app" ] && ! command -v google-chrome > /dev/null; then $V -m playwright install chromium > /dev/null || rate "Le navigateur n'a pas pu s'installer." "The browser could not be installed."; fi
+
+etape 3 "Premier essai" "First test"
+if [ -n "$VOIX" ]; then $V installer/essai.py ${EN:+en} || rate "L'essai n'a pas marché." "The test failed."; else $V -X utf8 atelier.py verifier; fi
+
+etape 4 "Le raccourci sur le Bureau, et le branchement à Claude" "The desktop shortcut, and the link to Claude"
+B="$HOME/Desktop"; [ -d "$B" ] || B="$R"; F="$B/$(dis "L'usine à vidéos" "The Video Studio").command"
+printf '#!/bin/bash\ncd %q && exec .venv/bin/python -X utf8 atelier.py usine\n' "$R" > "$F" && chmod +x "$F"
+$V -X utf8 atelier.py claude ${EN:+--langue en} || rate "Le connecteur n'a pas pu se préparer." "The connector could not be prepared."
+printf '\n\033[32m'; dis "C'est prêt." "It's ready."; printf '\033[0m'
+dis "Double-cliquez « L'usine à vidéos » sur votre Bureau." 'Double-click "The Video Studio" on your Desktop.'

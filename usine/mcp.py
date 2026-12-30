@@ -17,7 +17,7 @@ QUOI = dict(mode_emploi="guide", nouvelle_video="nouveau", scene="scene", termin
 CONSIGNE = "L'usine à vidéos fabrique des vidéos courtes montées, avec voix, sur l'ordinateur de la personne. Marche à suivre : mode_emploi, nouvelle_video, une scene par appel (6 à 8), terminer, regarder, corriger avec scene + numero, textes, puis exporter. Écrivez vous-même le texte et les scènes. Pour une série : recommencez avec un autre sujet. N'inventez ni chiffre, ni avis, ni promesse de revenu."
 
 
-def appelle(chemin, d=None, delai=300):
+def appelle(chemin, d=None, delai=600):          # plus long que toutes les attentes du serveur : c'est lui qui dit ce qui ne va pas
     port = os.environ.get("USINE_PORT") or ((ICI / "tmp/port").read_text().strip() if (ICI / "tmp/port").exists() else "4870")
     return json.load(urllib.request.urlopen(urllib.request.Request(f"http://127.0.0.1:{port}{chemin}", None if d is None else json.dumps(d).encode(), {"Content-Type": "application/json"}), timeout=delai))
 
@@ -28,7 +28,8 @@ def allume():
         try: e = appelle("/api/etat", delai=3); return e.get("usine") and e.get("dossier") == str(ICI)      # la nôtre, pas celle d'un autre dossier
         except Exception: return False
     if vivante(): return
-    (ICI / "tmp").mkdir(exist_ok=True); j = open(ICI / "tmp/journal.txt", "w", encoding="utf-8"); k = dict(creationflags=0x00000008 | 0x00000200) if os.name == "nt" else dict(start_new_session=True)
+    # sous Windows : un écran caché, dont héritent la voix et FFmpeg. « Détaché » n'en donnait aucun, et chaque programme lancé ouvrait alors sa fenêtre de terminal
+    (ICI / "tmp").mkdir(exist_ok=True); j = open(ICI / "tmp/journal.txt", "w", encoding="utf-8"); k = dict(creationflags=0x08000000 | 0x00000200) if os.name == "nt" else dict(start_new_session=True)
     subprocess.Popen([os.environ.get("USINE_PYTHON") or next((str(p) for p in (ICI.parent / ".venv/Scripts/python.exe", ICI.parent / ".venv/bin/python") if p.exists()), sys.executable), "-X", "utf8", str(ICI / "serveur.py"), "--muet"], stdin=subprocess.DEVNULL, stdout=j, stderr=j, **k)
     for _ in range(120):
         time.sleep(.5)
@@ -38,7 +39,7 @@ def allume():
 
 def fait(nom, a):
     allume()
-    try: r = appelle("/api/pilote", dict(a or {}, quoi=QUOI[nom]))
+    try: r = appelle("/api/pilote", dict(a or {}, quoi=QUOI[nom]), delai=None if nom in ("exporter", "regarder") else 600)          # l'export prend le temps de l'ordinateur : une minute, ou une demi-heure sur un vieux portable
     except urllib.error.HTTPError as x: raise RuntimeError(json.load(x).get("erreur", str(x)))
     if nom == "mode_emploi": return [dict(type="text", text=r["texte"])]
     if nom == "regarder": t, b = r["image"].split(",", 1); return [dict(type="image", data=b, mimeType=t[5:].split(";")[0])]

@@ -5,7 +5,7 @@ from pathlib import Path
 import numpy as np, soundfile as sf
 from scipy.signal import resample_poly
 ICI = Path(__file__).resolve().parent; R = ICI.parent; sys.path[:0] = [str(R), str(R / "moteur")]
-import atelier, licence, son, voix as calage, langue as LANG, ecrire_en as EN_  # noqa: E402
+import atelier, licence, navigateur, son, voix as calage, langue as LANG, ecrire_en as EN_  # noqa: E402
 PORT = int(os.environ.get("USINE_PORT", 4870)); REGLAGES = Path(os.environ.get("USINE_REGLAGES", ICI / "reglages.json"))      # ne quitte jamais cet ordinateur (hors du dépôt)
 FILMS = atelier.FILMS; OBJETS = {"telephone": (R / "objets/telephone/images", "un téléphone qui affiche un reel, puis s'ouvre en étages : texte, voix, montage, publication, réponse. Vue en plus : \"mur\" = dix téléphones, dix chaînes"), "cafetiere": (R / "films/cafetiere/images", "une cafetière italienne en métal, qui se démonte pièce par pièce")}; ACCENTS = {"telephone": ("#FFC629", "#36E39A", "#7FE3FF")}      # lisibles sur l'objet
 
@@ -31,7 +31,7 @@ class Voix:
     def chauffe(self):
         v = reglages()["voix"] if self.langue == "fr" else "processeur"; (ICI / "tmp").mkdir(exist_ok=True); q = Path(v)          # « processeur », ou le dossier d'une voix Qwen3 si vous avez une carte graphique (français seulement)
         c = [os.environ.get("USINE_PYTHON_VOIX", sys.executable), "-X", "utf8", str(ICI / "voix_pocket.py"), *([] if self.langue == "fr" else [self.langue])] if v == "processeur" else [str(q / ".venv/Scripts/python.exe"), "-X", "utf8", str(ICI / "voix_qwen.py"), str(q), str(ICI / "tmp")]
-        self.p = subprocess.Popen(c, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True, encoding="utf-8")
+        self.p = subprocess.Popen(c, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True, encoding="utf-8", creationflags=0x08000000 if os.name == "nt" else 0)          # aucune fenêtre de terminal
         l = self.p.stdout.readline(); self.erreur = "" if l else "la voix ne démarre pas (python -m pip install -r requirements-voix.txt)"
         try: self.noms = json.loads(l)["pret"]
         except (ValueError, KeyError, TypeError): self.noms = self.noms or ["conteur", "elle"]
@@ -349,8 +349,10 @@ class Direct:
             if self.cible not in self.pages: self.cible = self.pages[-1] if self.pages else None      # une vidéo reste dans la page où elle a commencé, même si une autre s'ouvre
             if self.cible: self.cible.put(x)
     def page(self, delai=25):
-        if not self.pages: webbrowser.open(f"http://localhost:{PORT_REEL}")
+        if not self.pages: navigateur.ouvre(f"http://localhost:{PORT_REEL}")
         t = time.time()
+        while not self.pages and time.time() - t < delai: time.sleep(.1)
+        if not self.pages: webbrowser.open(f"http://localhost:{PORT_REEL}"); t = time.time()          # le navigateur choisi ne vient pas : celui de l'ordinateur
         while not self.pages and time.time() - t < delai: time.sleep(.1)
         if not self.pages: raise RuntimeError(f"La page n'est pas ouverte. Ouvrez http://localhost:{PORT_REEL} dans un navigateur.")
         self.cible = self.pages[-1]
@@ -423,8 +425,13 @@ def monter(d):
 def exporter(d, dit):
     nom = re.fullmatch(r"[a-z0-9-]+", d["nom"]).group(0); D = FILMS / nom; atelier_vu = d.get("forme") == "atelier"; sortie = "ecran-a-filmer.mp4" if atelier_vu else "video-verticale.mp4"; dit(e="export", m="Je dessine chaque image", p=.03); t0 = time.time(); p = subprocess.Popen([sys.executable, "-X", "utf8", str(R / "atelier.py"), "film", nom, *([] if atelier_vu else ["--vertical"])], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace"); S = []
     threading.Thread(target=lambda: S.extend(p.stdout), daemon=True).start(); tmp = D / ("sortie/tmp-studio" if atelier_vu else "sortie/tmp-vertical"); duree = d.get("duree", 25)
-    while p.poll() is None: time.sleep(.4); k = min(.95, (time.time() - t0) / (12 + duree * 1.3)); dit(e="export", m="Je dessine chaque image" if tmp.exists() else "Je colle le son", p=round(k, 3))
-    if p.returncode: raise RuntimeError("".join(S)[-300:])
+    t1 = k = 0
+    while p.poll() is None:
+        time.sleep(.4); s = time.time() - t0; n = next((int(x[1]) for l in list(S) if (x := re.search(r"Comptez environ (\d+) minute", l))), 0)          # sans carte graphique, une vidéo prend des minutes : la barre le dit, et ne recule jamais
+        if not t1 and any("images à dessiner" in l for l in list(S)): t1 = s
+        k = max(k, .03 + .07 * min(1, s / 40) if not t1 else min(.95, .1 + .85 * (s - t1) / (n * 60 or 8 + duree * 1.3))); dit(e="export", m=f"Je dessine chaque image (environ {n} min sur cet ordinateur)" if n and tmp.exists() else "Je dessine chaque image" if tmp.exists() else "Je colle le son", p=round(k, 3))
+    (D / "sortie").mkdir(exist_ok=True); (D / "sortie/journal.txt").write_text(time.strftime("%d.%m.%Y %H:%M  ") + f"code {p.returncode}\n" + "".join(S), encoding="utf-8")          # ce que le support demande quand un export s'arrête
+    if p.returncode: t = "".join(S); i = t.rfind("✗"); raise RuntimeError(t[i + 1:].strip()[:600] if i >= 0 else t[-300:])
     if not atelier_vu: licence.apres_export(nom, D / "sortie" / sortie, dit)      # l'écran à filmer n'est pas signé : on y voit déjà l'atelier
     dit(e="export", p=1, fini=f"/films/{nom}/sortie/{sortie}", s=round(time.time() - t0))
 
@@ -529,7 +536,7 @@ def lancer(ouvrir=True):
         except OSError: continue
     port = PORT_REEL = s.server_address[1]; (ICI / "tmp").mkdir(exist_ok=True); "USINE_PORT" in os.environ or (ICI / "tmp/port").write_text(str(port)); print(f"✓ L'usine tourne : http://localhost:{port}", flush=True)
     threading.Thread(target=licence.rafraichir, daemon=True).start()
-    if ouvrir: webbrowser.open(f"http://localhost:{port}")
+    if ouvrir: navigateur.ouvre(f"http://localhost:{port}")
     try: s.serve_forever()
     except KeyboardInterrupt: pass
     finally:

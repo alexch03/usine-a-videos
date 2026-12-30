@@ -4,19 +4,35 @@ $ErrorActionPreference = 'Stop'; $R = Split-Path $PSScriptRoot -Parent; Set-Loca
 $en = $Langue -eq 'en'; function M($fr, $an) { if ($en) { $an } else { $fr } }
 function Etape($n, $t) { Write-Host ''; Write-Host (M "$n sur 5  $t" "Step $n of 5  $t") -ForegroundColor Yellow }
 function Rafraichir { $env:Path = [Environment]::GetEnvironmentVariable('Path', 'Machine') + ';' + [Environment]::GetEnvironmentVariable('Path', 'User') }
-function Trouver-Python { foreach ($v in '3.12', '3.13', '3.11', '3.10') { try { $p = & py "-$v" -c 'import sys; print(sys.executable)' 2>$null; if ($LASTEXITCODE -eq 0 -and $p) { return $p } } catch {} } return $null }
-function Lancer($exe, $a, $quoi) { & $exe @a; if ($LASTEXITCODE -ne 0) { throw "$quoi n'a pas marché." } }
+function Trouver-Python {          # le lanceur « py », puis les dossiers où Python s'installe : juste après l'installation, Windows ne le voit pas toujours
+    foreach ($v in '3.12', '3.13', '3.11', '3.10') { try { $p = & py "-$v" -c 'import sys; print(sys.executable)' 2>$null; if ($LASTEXITCODE -eq 0 -and $p) { return $p } } catch {} }
+    foreach ($v in '312', '313', '311', '310') { foreach ($d in "$env:LOCALAPPDATA\Programs\Python\Python$v", "$env:ProgramFiles\Python$v") { if (Test-Path "$d\python.exe") { return "$d\python.exe" } } }
+    return $null
+}
+function Telecharger($u, $f) { $ProgressPreference = 'SilentlyContinue'; [Net.ServicePointManager]::SecurityProtocol = 'Tls12'; Invoke-WebRequest -UseBasicParsing -Uri $u -OutFile $f }
+function Avec-Winget($id, $plus) { if (Get-Command winget -ErrorAction SilentlyContinue) { try { & winget @(@('install', '-e', '--id', $id, '--source', 'winget', '--accept-source-agreements', '--accept-package-agreements', '--disable-interactivity') + $plus) | Out-Host } catch {}; Rafraichir } }
+function Lancer($exe, $a, $quoi) { & $exe @a; if ($LASTEXITCODE -ne 0) { throw (M "$quoi : ça n'a pas marché." "${quoi}: that did not work.") } }
 try {
     Etape 1 'Python'
     $py = Trouver-Python
-    if (-not $py) { Lancer 'winget' @('install', '-e', '--id', 'Python.Python.3.12', '--scope', 'user', '--accept-source-agreements', '--accept-package-agreements') "L'installation de Python"; Rafraichir; $py = Trouver-Python }
-    if (-not $py) { throw 'Python est installé, mais Windows ne le voit pas encore. Redémarrez le PC, puis relancez ce fichier.' }
+    if (-not $py) { Avec-Winget 'Python.Python.3.12' @('--scope', 'user'); $py = Trouver-Python }
+    if (-not $py) {          # pas de winget (Windows 10 ancien, PC d'entreprise) : l'installateur officiel de python.org, sans droits d'administrateur
+        $f = Join-Path $env:TEMP 'python-3.12.10-amd64.exe'; Telecharger 'https://www.python.org/ftp/python/3.12.10/python-3.12.10-amd64.exe' $f
+        Start-Process $f -ArgumentList '/quiet InstallAllUsers=0 PrependPath=0 Include_launcher=0 Include_test=0' -Wait; $py = Trouver-Python
+    }
+    if (-not $py) { throw (M "Python ne s'est pas installé. Installez-le depuis python.org/downloads, puis relancez ce fichier." 'Python could not be installed. Install it from python.org/downloads, then run this file again.') }
     Etape 2 (M 'FFmpeg, pour fabriquer les fichiers vidéo' 'FFmpeg, to make the video files')
-    if (-not (Get-Command ffprobe -ErrorAction SilentlyContinue)) { Lancer 'winget' @('install', '-e', '--id', 'Gyan.FFmpeg', '--accept-source-agreements', '--accept-package-agreements') "L'installation de FFmpeg"; Rafraichir }
+    $o = Join-Path $R '.outils\bin'; $lien = "$env:LOCALAPPDATA\Microsoft\WinGet\Links"; $env:Path = "$env:Path;$o;$lien"
+    if (-not (Get-Command ffprobe -ErrorAction SilentlyContinue)) { Avec-Winget 'Gyan.FFmpeg' @(); $env:Path = "$env:Path;$o;$lien" }
+    if (-not (Get-Command ffprobe -ErrorAction SilentlyContinue)) {          # sans winget : le même FFmpeg, rangé dans ce dossier
+        $z = Join-Path $env:TEMP 'ffmpeg-usine.zip'; $t = Join-Path $env:TEMP 'ffmpeg-usine'; Telecharger 'https://www.gyan.dev/ffmpeg/builds/ffmpeg-release-essentials.zip' $z
+        Expand-Archive $z $t -Force; New-Item -ItemType Directory -Force $o | Out-Null; Get-ChildItem $t -Recurse -Include ffmpeg.exe, ffprobe.exe | Copy-Item -Destination $o -Force; Remove-Item $z, $t -Recurse -Force
+    }
+    if (-not (Get-Command ffprobe -ErrorAction SilentlyContinue)) { throw (M "FFmpeg ne s'est pas installé." 'FFmpeg could not be installed.') }
     Etape 3 (M "L'usine et sa voix (1 à 2 Go, quelques minutes)" 'The studio and its English voice (about 1.5 GB, a few minutes)')
     $v = Join-Path $R '.venv\Scripts\python.exe'
-    if (-not (Test-Path $v)) { Lancer $py @('-m', 'venv', '.venv') "La préparation de l'environnement" }
-    Lancer $v @('-m', 'pip', 'install', '--quiet', '--disable-pip-version-check', '-r', 'requirements.txt', '-r', 'requirements-voix.txt') 'Le téléchargement'
+    if (-not (Test-Path $v)) { Lancer $py @('-m', 'venv', '.venv') (M "La préparation du dossier" 'Preparing the folder') }
+    Lancer $v @('-m', 'pip', 'install', '--quiet', '--disable-pip-version-check', '-r', 'requirements.txt', '-r', 'requirements-voix.txt') (M 'Le téléchargement' 'The download')
     Etape 4 (M 'Premier essai de la voix et du navigateur' 'First test of the voice and the browser')
     Lancer $v @('installer\essai.py', $Langue) (M "L'essai" 'The test')
     Etape 5 (M 'Le raccourci sur le Bureau, et le branchement à Claude' 'The desktop shortcut, and the link to Claude')

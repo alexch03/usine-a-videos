@@ -31,7 +31,7 @@ def table():
     if not _T:
         try: X = {_n(k): v for k, v in json.loads((ICI / "en.json").read_text(encoding="utf-8")).items()}
         except (OSError, ValueError): X = {}
-        _T["mots"] = X; _T["modeles"] = [(re.compile("^" + re.escape(k).replace(r"\{\}", "(.+?)") + "$", re.S), v) for k, v in X.items() if "{}" in k]
+        _T["mots"] = X; _T["modeles"] = [(re.compile("^" + re.escape(k).replace(r"\{\}", r"(\d+)" if k == "{} sur {}" else "(.+?)") + "$", re.S), v) for k, v in X.items() if "{}" in k]
     return _T
 
 

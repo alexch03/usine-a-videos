@@ -1,0 +1,51 @@
+# Installe l'usine sur des ordinateurs neufs, comme le ferait quelqu'un qui vient de la télécharger, puis fabrique une vidéo entière.
+name: Installation sur un ordinateur neuf
+on:
+  push: { branches: ['essai-**'] }
+  workflow_dispatch:
+  schedule: [{ cron: '20 4 * * 1' }]
+jobs:
+  windows:
+    strategy: { fail-fast: false, matrix: { include: [{ langue: fr, sans: '' }, { langue: en, sans: winget }] } }
+    runs-on: windows-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+      - name: Retirer ce qu'un ordinateur neuf n'a pas (Python, FFmpeg)
+        shell: pwsh
+        run: |
+          Get-Command py, python, ffmpeg, ffprobe, winget -ErrorAction SilentlyContinue | Format-Table Name, Source
+          Get-ChildItem C:\Windows\py.exe, C:\Windows\pyw.exe -ErrorAction SilentlyContinue | Remove-Item -Force
+          Remove-Item -Recurse -Force C:\hostedtoolcache\windows\Python -ErrorAction SilentlyContinue
+          if ('${{ matrix.sans }}') { Remove-Item "$env:LOCALAPPDATA\Microsoft\WindowsApps\winget.exe" -Force -ErrorAction SilentlyContinue }
+          if (Get-Command winget -ErrorAction SilentlyContinue) { 'winget présent' } else { 'winget absent' }
+      - name: Double-clic sur l'installateur
+        shell: cmd
+        run: |
+          call ${{ matrix.langue == 'en' && 'INSTALL.cmd' || 'INSTALLER.cmd' }} < nul > installation.txt 2>&1
+          type installation.txt
+          findstr /C:"C'est pr" /C:"It's ready" installation.txt || exit 1
+      - name: La vidéo d'exemple, jusqu'au fichier
+        shell: pwsh
+        run: |
+          & ./.venv/Scripts/python.exe -X utf8 atelier.py verifier
+          & ./.venv/Scripts/python.exe -X utf8 .github/une_video.py ${{ matrix.langue }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'windows-${{ matrix.langue }}', path: "installation.txt\nresultat/**", if-no-files-found: ignore }
+  mac:
+    strategy: { fail-fast: false, matrix: { include: [{ os: macos-latest, langue: fr }, { os: macos-15-intel, langue: en }] } }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+      - name: L'installateur, sans Homebrew ni Python
+        run: |
+          set -o pipefail
+          env -i HOME="$HOME" USER="$USER" TERM=xterm PATH=/usr/bin:/bin:/usr/sbin:/sbin bash installer/installer-mac.sh ${{ matrix.langue }} 2>&1 | tee installation.txt
+          ls -la "$HOME/Desktop"
+      - name: Une vidéo, jusqu'au fichier
+        run: env -i HOME="$HOME" USER="$USER" TERM=xterm PATH=/usr/bin:/bin:/usr/sbin:/sbin .venv/bin/python -X utf8 .github/une_video.py ${{ matrix.langue }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: '${{ matrix.os }}', path: "installation.txt\nresultat/**", if-no-files-found: ignore }

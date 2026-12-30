@@ -23,7 +23,7 @@ La personne vous demande une vidéo en une phrase. Vous faites tout : installer,
 Si `PY -X utf8 atelier.py verifier` ne marche pas, ou s'il dit « voix de synthèse absente », dites à la personne : « J'installe l'usine : Python, FFmpeg et la voix, 1 à 2 Go, quelques minutes », puis lancez, en tâche de fond ou avec un délai de 15 minutes :
 
 - Windows : `powershell -NoProfile -ExecutionPolicy Bypass -File installer/installer.ps1`
-- Mac : `brew install ffmpeg`, `python3 -m venv .venv`, `.venv/bin/python -m pip install -r requirements.txt -r requirements-voix.txt`, puis `.venv/bin/python installer/essai.py`
+- Mac : `bash installer/installer-mac.sh` (rien à installer avant, pas de mot de passe : tout reste dans ce dossier)
 
 Une étape échoue : relancez, elle reprend où elle en était.
 

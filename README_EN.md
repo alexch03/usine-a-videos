@@ -22,11 +22,11 @@ claude plugin install video-studio --marketplace alexch03/usine-a-videos
 
 To use it from Claude Desktop: run `python atelier.py claude --langue en`, then follow the two lines it prints.
 
-## Install it yourself (Windows)
+## Install it yourself
 
-Double-click `INSTALL.cmd`. It installs Python and FFmpeg if they are missing, the studio, and the English voice, then runs a first test. Download: about 1.5 GB in total, of which the English voice model is about 230 MB. The French voice model is not downloaded. Run it again if something stops: it picks up where it was.
+Windows: double-click `INSTALL.cmd`. It installs Python and FFmpeg if they are missing, the studio, and the English voice, then runs a first test. Download: about 1.5 GB in total, of which the English voice model is about 230 MB. The French voice model is not downloaded. Run it again if something stops: it picks up where it was.
 
-Mac: `brew install ffmpeg`, `python3 -m venv .venv`, `.venv/bin/python -m pip install -r requirements.txt -r requirements-voix.txt`, then `.venv/bin/python installer/essai.py en`.
+Mac: open the Terminal app, type `bash` and a space, drag the file `installer/installer-mac.sh` into the window, add a space and `en`, then press Enter. Nothing to install first and no password: everything stays in this folder. (Intel Macs: everything works except the automatic voice; record your own, or keep the music.)
 
 ## The app
 
