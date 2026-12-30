@@ -36,7 +36,7 @@ Ce dossier est la version **Lite** : toute l'usine, gratuite, autant de vidéos 
 
 ## Ce qu'elle sait faire
 
-- **Vingt-sept objets en 3D** avec de vraies matières : cuir, laiton, verre, pain, bois, pétales. Claude en fabrique d'autres, pièce par pièce, si le vôtre manque.
+- **Vingt-huit objets en 3D** avec de vraies matières : cuir, laiton, verre, pain, bois, pétales. Claude en fabrique d'autres, pièce par pièce, si le vôtre manque.
 - **Une caméra qui entre dans l'objet**, le démonte, le referme, sur le mot que dit la voix.
 - **Vos photos** à la place des objets : détourées, posées, animées.
 - **Tout se modifie dans la page** : la phrase (la voix la redit), le texte à l'écran, la couleur, l'ordre des scènes.
@@ -62,15 +62,13 @@ Chaque recette dit d'où elle vient et ce qui n'est pas prouvé (`moteur/recette
 
 ## Les objets en 3D
 
-`montre`, `enceinte`, `camera` et `rose` s'ouvrent assez pour que la caméra passe dedans. `burger` et `parfum` se séparent couche par couche. Il y en a vingt-sept en tout, et Claude peut en fabriquer d'autres pièce par pièce.
+`montre`, `enceinte`, `camera` et `rose` s'ouvrent assez pour que la caméra passe dedans. `burger`, `parfum` et `terre` se séparent couche par couche. Il y en a vingt-huit en tout, et Claude peut en fabriquer d'autres pièce par pièce.
 
 ## Installer sans Claude (une seule fois)
 
 **Windows : double-cliquez `INSTALLER.cmd`** et attendez « C'est prêt ». Il installe ce qui manque, essaie la voix et pose un raccourci sur le Bureau. Il faut Internet et 3 Go libres.
 
-**Mac : une seule commande.** Ouvrez l'application Terminal, écrivez `bash` suivi d'un espace, faites glisser le fichier `installer/installer-mac.sh` dans la fenêtre, puis Entrée. Rien à installer avant, pas de mot de passe : tout reste dans ce dossier. À la fin, un raccourci est sur le Bureau. (Mac Intel : tout marche sauf la voix de synthèse ; enregistrez la vôtre, ou laissez la musique.)
-
-Si vous préférez le faire à la main :
+Sur Mac, ou si vous préférez le faire à la main :
 
 1. **Installez** [Python 3.10 ou plus](https://www.python.org/downloads/), Google Chrome et FFmpeg (Windows : `winget install Gyan.FFmpeg` ; Mac : `brew install ffmpeg`). Rouvrez le terminal.
 2. **Dans ce dossier** :
