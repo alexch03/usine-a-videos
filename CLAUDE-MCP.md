@@ -34,6 +34,7 @@ Si vous déplacez le dossier, relancez la commande : le fichier contient l'adres
 - « Voici la photo de mon produit : savon.png, sur mon Bureau. Fais une pub. »
 - « Ouvre ma dernière vidéo et change l'accroche. »
 - « Regarde la planche et corrige ce qui se lit mal. »
+- « Ouvre un burger, couche par couche. » : une seule animation 3D de 4 à 7 secondes, sans voix.
 
 ## Ce que Claude peut faire
 
@@ -46,6 +47,7 @@ Si vous déplacez le dossier, relancez la commande : le fichier contient l'adres
 | `regarder` | reçoit une image de chaque scène pour se relire |
 | `textes` | garde la légende et le message à ceux qui commentent |
 | `exporter` | fabrique le fichier vidéo |
+| `animation` | une phrase, une animation : un objet 3D, un mouvement, sans voix, rendu en un appel |
 | `mes_videos`, `ouvrir_video` | retrouve et reprend une vidéo |
 
 Claude Desktop vous demande d'accepter chaque outil la première fois. Il ne publie rien et n'envoie rien : c'est vous qui publiez.

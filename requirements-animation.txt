@@ -1,0 +1,5 @@
+numpy<3
+scipy<2
+soundfile<1
+Pillow<14
+playwright<2

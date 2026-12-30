@@ -18,7 +18,11 @@ A free skill for Claude. You type one sentence, and a vertical video edits itsel
 claude plugin install video-studio --marketplace alexch03/usine-a-videos
 ```
 
-Then ask, from any folder:
+Then ask, from any folder. One sentence, one 3D animation (4 to 7 seconds, vertical or 16:9):
+
+> Take me inside this watch.
+
+Or a whole video, with a script and a voice:
 
 > Make me a video about our burger. It opens up, layer by layer.
 

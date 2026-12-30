@@ -1,6 +1,6 @@
 ---
 name: make-video
-description: Make a short vertical video (Instagram Reel, TikTok, YouTube Short, ad, tip, announcement, product) from one sentence, with a spoken voice, 3D objects, music and captions, using The Video Studio by Kibernai on the person's own computer. Use it when the person asks for a video, a reel or an ad about a topic or a business, or wants to change a video already made with the studio. Works in English and in French (« fais-moi une vidéo sur… », « un reel pour mon salon »). Not for cutting or converting a video file they already have.
+description: Make a short vertical video (Instagram Reel, TikTok, YouTube Short, ad, tip, announcement, product) from one sentence, with a spoken voice, 3D objects, music and captions, using The Video Studio by Kibernai on the person's own computer. Use it when the person asks for a video, a reel or an ad about a topic or a business, or wants to change a video already made with the studio. Works in English and in French (« fais-moi une vidéo sur… », « un reel pour mon salon »). Not for cutting or converting a video file they already have, nor for one 3D movement without a voice (“open a burger, layer by layer”: use 3d-animation).
 ---
 
 # Make a video with The Video Studio

@@ -22,11 +22,19 @@
 
 Claude vous demande votre accord, installe ce qui manque (1 à 2 Go, une seule fois), écrit la vidéo, la monte devant vous et vous donne le fichier. Il faut un abonnement Claude qui comprend Claude Code, et Google Chrome.
 
-**Vous utilisez déjà Claude Code dans un terminal ?** Une seule ligne, puis demandez votre vidéo depuis n'importe quel dossier :
+**Vous utilisez déjà Claude Code dans un terminal ?** Une seule ligne :
 
 ```
 claude plugin install video-studio --marketplace alexch03/usine-a-videos
 ```
+
+Puis, depuis n'importe quel dossier, une phrase pour une animation 3D (4 à 7 secondes, verticale ou 16:9) :
+
+> Fais-moi entrer dans cette montre.
+
+Ou une vidéo entière, avec le texte et la voix :
+
+> Fais-moi une vidéo sur notre burger. Il s'ouvre, couche par couche.
 
 Pas d'idée ? **[Plus de 250 phrases prêtes à copier, par métier](https://kibernai.ch/usine/phrases?utm_source=github)** : restaurant, coiffure, fleuriste, garage, créateur de contenu, boutique en ligne…
 

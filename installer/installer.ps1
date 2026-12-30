@@ -1,8 +1,8 @@
 ﻿# Installe l'usine à vidéos sur ce PC : un double-clic sur INSTALLER.cmd, puis on attend.
-param([switch]$SansRaccourci, [string]$Langue = 'fr')
+param([switch]$SansRaccourci, [string]$Langue = 'fr', [switch]$SansVoix)          # -SansVoix : de quoi faire une animation seule, sans les 1 à 2 Go de la voix ; relancé sans lui, il ajoute le reste
 $ErrorActionPreference = 'Stop'; $R = Split-Path $PSScriptRoot -Parent; Set-Location $R; [Console]::OutputEncoding = [Text.Encoding]::UTF8; $env:PYTHONUTF8 = '1'
 $en = $Langue -eq 'en'; function M($fr, $an) { if ($en) { $an } else { $fr } }
-function Etape($n, $t) { Write-Host ''; Write-Host (M "$n sur 5  $t" "Step $n of 5  $t") -ForegroundColor Yellow }
+function Etape($n, $t) { $sur = if ($SansVoix) { 4 } else { 5 }; Write-Host ''; Write-Host (M "$n sur $sur  $t" "Step $n of $sur  $t") -ForegroundColor Yellow }
 function Rafraichir { $env:Path = [Environment]::GetEnvironmentVariable('Path', 'Machine') + ';' + [Environment]::GetEnvironmentVariable('Path', 'User') }
 function Trouver-Python {          # le lanceur « py », puis les dossiers où Python s'installe : juste après l'installation, Windows ne le voit pas toujours
     foreach ($v in '3.12', '3.13', '3.11', '3.10') { try { $p = & py "-$v" -c 'import sys; print(sys.executable)' 2>$null; if ($LASTEXITCODE -eq 0 -and $p) { return $p } } catch {} }
@@ -33,10 +33,11 @@ try {
         Expand-Archive $z $t -Force; New-Item -ItemType Directory -Force $o | Out-Null; Get-ChildItem $t -Recurse -Include ffmpeg.exe, ffprobe.exe | Copy-Item -Destination $o -Force; Remove-Item $z, $t -Recurse -Force
     }
     if (-not (Get-Command ffprobe -ErrorAction SilentlyContinue)) { throw (M "FFmpeg ne s'est pas installé." 'FFmpeg could not be installed.') }
-    Etape 3 (M "L'usine et sa voix (1 à 2 Go, quelques minutes)" 'The studio and its English voice (about 1.5 GB, a few minutes)')
+    if ($SansVoix) { Etape 3 (M "L'usine, sans la voix" 'The studio, without the voice') } else { Etape 3 (M "L'usine et sa voix (1 à 2 Go, quelques minutes)" 'The studio and its English voice (about 1.5 GB, a few minutes)') }
     $v = Join-Path $R '.venv\Scripts\python.exe'
     if (-not (Test-Path $v)) { Lancer $py @('-m', 'venv', '.venv') (M "La préparation du dossier" 'Preparing the folder') }
-    Lancer $v @('-m', 'pip', 'install', '--quiet', '--disable-pip-version-check', '-r', 'requirements.txt', '-r', 'requirements-voix.txt') (M 'Le téléchargement' 'The download')
+    Lancer $v (@('-m', 'pip', 'install', '--quiet', '--disable-pip-version-check', '-r') + $(if ($SansVoix) { @('requirements-animation.txt') } else { @('requirements.txt', '-r', 'requirements-voix.txt') })) (M 'Le téléchargement' 'The download')
+    if ($SansVoix) { Etape 4 (M 'Premier essai' 'First test'); Lancer $v @('-X', 'utf8', 'atelier.py', 'verifier') (M "L'essai" 'The test'); Write-Host ''; Write-Host (M "C'est prêt." "It's ready.") -ForegroundColor Green; exit 0 }
     Etape 4 (M 'Premier essai de la voix et du navigateur' 'First test of the voice and the browser')
     Lancer $v @('installer\essai.py', $Langue) (M "L'essai" 'The test')
     Etape 5 (M 'Le raccourci sur le Bureau, et le branchement à Claude' 'The desktop shortcut, and the link to Claude')

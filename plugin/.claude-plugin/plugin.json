@@ -1,11 +1,11 @@
 {
   "name": "video-studio",
   "displayName": "The Video Studio",
-  "version": "1.0.1",
-  "description": "Make a Reel, a TikTok or a Short from one sentence: script, spoken voice, 3D objects, music and captions, edited in front of you. Free, on your own computer. English and French.",
+  "version": "1.1.0",
+  "description": "Turn one sentence into a 3D animation, or into a whole Reel, TikTok or Short: script, spoken voice, 3D objects, music and captions, edited in front of you. Free, on your own computer. English and French.",
   "author": { "name": "Kibernai", "url": "https://kibernai.ch" },
   "homepage": "https://kibernai.ch/usine/en?utm_source=plugin",
   "repository": "https://github.com/alexch03/usine-a-videos",
   "license": "SEE LICENSE IN LICENCE.md",
-  "keywords": ["video", "reels", "tiktok", "shorts", "ads", "voice", "3d", "captions", "francais"]
+  "keywords": ["video", "reels", "tiktok", "shorts", "ads", "voice", "3d", "3d-animation", "motion-design", "motion-graphics", "captions", "francais"]
 }

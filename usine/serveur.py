@@ -348,7 +348,7 @@ def mise_du_pack(d, sujet, D):
 def tete_de(D, nom, objet="", accent="", titre="", marque="", couvertures=None, heros="", objets3d=None, langue="fr"):
     if objet: [shutil.copytree(p, D / "images" / p.name, copy_function=lien, dirs_exist_ok=True) for p in OBJETS[objet][0].iterdir() if p.is_dir() and p.name not in ("lampe", "enceinte")]
     c = accent.upper() if re.fullmatch(r"#[0-9A-Fa-f]{6}", accent or "") else "#FFC629"; T = [str(x).strip()[:34] for x in couvertures or [] if str(x).strip()][:10]
-    return dict(marque=marque or "usine", initiale=(marque or "K")[0].upper(), titre=titre or nom, langue=langue, objet=objet, couleurs={"accent": c}, **({"couvertures": T + (EN_.TITRES if langue == "en" else TITRES)[len(T):] if len(T) < 10 else T} if objet == "telephone" else {}), **({"heros": heros} if heros in EN3D or heros in (objets3d or {}) else {}), **({"objets3d": objets3d} if objets3d else {}))
+    return dict(marque=marque or ("studio" if langue == "en" else "usine"), initiale=(marque or "K")[0].upper(), titre=titre or nom, langue=langue, objet=objet, couleurs={"accent": c}, **({"couvertures": T + (EN_.TITRES if langue == "en" else TITRES)[len(T):] if len(T) < 10 else T} if objet == "telephone" else {}), **({"heros": heros} if heros in EN3D or heros in (objets3d or {}) else {}), **({"objets3d": objets3d} if objets3d else {}))
 
 
 class Parleur:
@@ -532,11 +532,13 @@ DIRECT, PORT_REEL, MELANGE = Direct(), PORT, threading.Lock()
 
 SORTIE_FR = "\n\nTu rends UNIQUEMENT les phrases, une par ligne (9 ou 10 lignes), sans titre, sans numéro, sans guillemets, sans commentaire."
 TETE_FR = """# À lire d'abord
+La personne demande un seul mouvement d'un objet (« Ouvre un burger, couche par couche ») ? C'est une animation seule : une scène en 3D, sans `dit` ni `sur`, donnée à `animation`. Ce qui suit est pour une vidéo entière.
 Vous écrivez la vidéo entière dans un seul fichier, texte et scènes ensemble : 6 à 8 scènes, une phrase dite par scène, 55 à 70 mots dits en tout, 20 à 30 secondes. Les règles de style qui suivent valent pour ce que la voix dit.
 L'appel ne promet que ce que la personne peut vraiment envoyer. Si elle n'en a rien dit, prenez une chose que tout commerce a (la carte, les horaires, une photo) et dites-le-lui à la fin.
 
 """
 TETE_EN = """# Read this first
+One movement of one object asked for ("Open a burger, layer by layer")? That is a single animation: one 3D scene, no `dit`, no `sur`, given to `animation`. What follows is for a whole video.
 You write the whole video in one file, words and scenes together: 6 to 8 scenes, one spoken sentence per scene, 55 to 70 spoken words in all, 20 to 30 seconds. The style rules below apply to what the voice says.
 The call only promises what the person can really send. If they said nothing about it, pick something any business has (the menu, the opening hours, a photo) and tell them so at the end.
 The field names and scene types (`dit`, `ecrit`, `temps`, `sur`, `eclate`...) are the format and stay as written. The trade packs (`usine/packs`, `usine/packs-essai`) are in French only.
@@ -544,11 +546,23 @@ The field names and scene types (`dit`, `ecrit`, `temps`, `sur`, `eclate`...) ar
 """
 
 
-def mode_emploi(lg):
+SEULE = dict(fr="""# Une phrase, une animation
+Une seule scène en 3D, sans voix : ni `dit`, ni `sur`. Les temps se suivent tout seuls, toutes les 1,2 à 1,4 seconde ; `"apres"` (secondes) dans un temps et `"duree"` (secondes) dans la scène changent ce rythme. Le premier temps est le titre, le dernier reste à l'écran.
+Entrer dans l'objet : `voyage`. L'ouvrir, le démonter : `eclate`, avec `"une_a_une": true`. Le construire : `assemble`, avec `"piece"` dans les temps pour le monter pièce par pièce. Le changer en un autre : `essaim`. Des choses autour : `orbite`. L'un après l'autre : `defile`.
+{"langue": "fr", "sujet": "Fais-moi entrer dans cette montre.", "scene": {"type": "voyage", "objet": "montre", "temps": [{"ecrit": "LA MONTRE"}, {"ecrit": "LE CADRAN", "piece": "cadran"}, {"ecrit": "MOUVEMENT", "piece": "mouvement"}, {"ecrit": "LE CŒUR", "piece": "cœur"}]}}
+""", en="""# One sentence, one animation
+A single 3D scene without a voice: no `dit`, no `sur`. The beats follow each other on their own, every 1.2 to 1.4 seconds; `"apres"` (seconds) in a beat and `"duree"` (seconds) in the scene change that pace. The first beat is the title, the last one stays on screen. The names of fields, objects and pieces stay in French, exactly as written; what people read (`ecrit`) is in English.
+Go inside the object: `voyage`. Open it, take it apart: `eclate`, with `"une_a_une": true`. Build it: `assemble`, with `"piece"` in the beats to put it together piece by piece. Turn it into another: `essaim`. Things around it: `orbite`. One after the other: `defile`.
+{"langue": "en", "sujet": "Take me inside this watch.", "scene": {"type": "voyage", "objet": "montre", "temps": [{"ecrit": "INSIDE"}, {"ecrit": "THE DIAL", "piece": "cadran"}, {"ecrit": "THE GEARS", "piece": "mouvement"}, {"ecrit": "THE HEART", "piece": "cœur"}]}}
+""")
+
+
+def mode_emploi(lg, seule=False):
     """Ce que lit Claude avant d'écrire une vidéo : le style, le format, les recettes, les voix. Une seule source par langue : scenariste (style, un fichier par langue), consigne.md (format, français) ou format-en.md (sa traduction, gardée à l'identique par essais/consigne.py), recettes.json (traduit par usine/en.json)."""
     en = lg == "en"; O = "\n".join(f'- "{k}" : {LANG.tr(v[1], lg)}' for k, v in objets().items())
     scen = EN_.SCENARISTE if en else (ICI / "scenariste.md").read_text(encoding="utf-8")
     fmt = (R / ("moteur/format-en.md" if en else "moteur/consigne.md")).read_text(encoding="utf-8").split("# The format" if en else "# Le format", 1)[1]
+    if seule: return SEULE[lg] + "\n" + "\n".join(re.split(r"\n(?=# )", fmt)[1:3]) + "\n"          # les scènes en 3D, et comment fabriquer un objet qui manque
     tr = lambda s: LANG.tr(s, lg)
     recettes = "\n".join((f"## {tr(x['nom'])} ({tr(x['ligne']).lower()}; for: {tr(x['but'])})\nSuggested heroes: {tr(x['objets'])}. Where it comes from: {tr(x['preuve'])}\n" if en else f"## {x['nom']} ({x['ligne'].lower()} ; pour : {x['but']})\nHéros conseillés : {x['objets']}. D'où elle vient : {x['preuve']}\n") + "\n".join(f"{i}. `{t}` : {tr(q)}" for i, (t, q) in enumerate(x["etapes"], 1)) for x in RECETTES.values())
     voix = ", ".join(f"{v['id']} ({v['caractere']})" for v in voix_de(lg).liste())
@@ -568,11 +582,29 @@ def pose_objets(f, d):
     return dict(objets=sorted(O), a_corriger=r)
 
 
+def animation(d):
+    """Une phrase, une animation : une seule scène, sans voix ni sous-titres, dessinée tout de suite ; la page ne s'ouvre pas. « nom », rendu la première fois, refait la même. Rend le fichier, une image de chaque étape côte à côte et ce qui reste à corriger."""
+    s = d.get("scene"); s = json.loads(s) if isinstance(s, str) else s
+    if not isinstance(s, dict) or not s.get("type"): raise RuntimeError("Il manque « scene » : { \"type\", \"objet\", \"temps\" }, comme dans mode_emploi.")
+    phrase = str(d.get("sujet") or s.get("dit") or s.get("nom") or "animation").strip(); lg = choisit_langue(d, phrase); nom = re.sub(r"[^a-z0-9-]", "", str(d.get("nom") or "")); D = FILMS / nom; large = d.get("forme") == "large"
+    if not nom or not (D / "film.json").exists(): nom = nom_brouillon(phrase, lg); D = dossier(nom, phrase, [dict(nom=f"photo{i}" if i else "produit", chemin=c) for i, c in enumerate(d.get("photos") or [])]); (D / "brouillon.json").write_text(json.dumps(dict(sujet=phrase), ensure_ascii=False), encoding="utf-8")
+    vus = json.dumps(s, ensure_ascii=False); marque = d.get("marque") or ("Automatic" if '"montre"' in vus else "Parfum" if '"parfum"' in vus else "")          # écrit sur le cadran, sur le flacon
+    F = tete_de(D, nom, "", d.get("couleur") or "", "", marque, None, d.get("heros") or s.get("objet") or "camera", d.get("objets3d"), lg)
+    if not d.get("couleur"): F["couleurs"] = dict(accent="#8B6CFF", lueur="#5B3DF5", nuit="#05070D")          # les couleurs des extraits que nous montrons
+    (D / "film.json").write_text(atelier.ecrire_film(F | dict(sous_titres=False, musique=d.get("musique") is not False, fin=0, scenes=[{"nom": "animation", **atelier.scene_seule(s, large)}])), encoding="utf-8")
+    exporter(dict(nom=nom, forme="large" if large else ""), lambda **x: None); f = D / ("sortie/video-large.mp4" if large else "sortie/video-verticale.mp4"); t = son.niveau(f)[1]; p = D / "sortie/planche.jpg"
+    B = json.loads((D / "sortie/plan.json").read_text(encoding="utf-8"))["S"][0]; B = [*B["q"], B["b"]]; I = sorted({round((a + (b - a) * k) * atelier.IPS) for a, b in zip(B, B[1:]) for k in ((.35, .75) if len(B) < 5 else (.75,))} | {round(t * atelier.IPS) - 4})          # chaque étape une fois posée (pendant le passage de l'une à l'autre, tout est flou), puis la dernière image
+    subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", str(f), "-vf", f"select='{'+'.join(f'eq(n,{i})' for i in I)}',scale={'520:-2,tile=3x' + str(-(-len(I) // 3)) if large else f'280:-2,tile={len(I)}x1'}", "-frames:v", "1", "-update", "1", "-q:v", "4", str(p)], check=True)
+    avis = [LANG.tr(l[2:].strip(), lg) for l in (D / "sortie/journal.txt").read_text(encoding="utf-8").split("\n") if l.startswith("⚠ ") and "« appel »" not in l]          # une animation n'appelle personne
+    return dict(fichier=str(f), nom=nom, duree=round(t, 1), planche=str(p), a_corriger=avis, image="data:image/jpeg;base64," + base64.b64encode(p.read_bytes()).decode())
+
+
 def pilote(d):
     q = d.get("quoi"); X = DIRECT
     if q not in ("guide", "liste"): X.arret = None          # on travaille encore : une fermeture demandée avant n'a plus lieu
     if q == "guide":
-        return dict(texte=mode_emploi(LANG.normalise(d.get("langue"))))
+        return dict(texte=mode_emploi(LANG.normalise(d.get("langue")), d.get("pour") == "animation"))
+    if q == "animation": return animation(d)
     if q == "liste": return dict(films=[p.parent.name for p in sorted(FILMS.glob("*/film.json"), key=lambda p: -p.stat().st_mtime) if (p.parent / "voix").is_dir()][:20])
     if q == "eteindre":
         occupe = lambda: EN_ROUTE or X.film and X.film["V"].parle(); moi = X.arret = object()
@@ -671,8 +703,8 @@ def une_voix(d, lg):
 
 
 def exporter(d, dit):
-    nom = re.fullmatch(r"[a-z0-9-]+", d["nom"]).group(0); D = FILMS / nom; atelier_vu = d.get("forme") == "atelier"; sortie = "ecran-a-filmer.mp4" if atelier_vu else "video-verticale.mp4"; dit(e="export", m="Je dessine chaque image", p=.03); t0 = time.time(); p = subprocess.Popen([sys.executable, "-X", "utf8", str(R / "atelier.py"), "film", nom, *([] if atelier_vu else ["--vertical"])], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace"); S = []
-    threading.Thread(target=lambda: S.extend(p.stdout), daemon=True).start(); tmp = D / ("sortie/tmp-studio" if atelier_vu else "sortie/tmp-vertical"); duree = d.get("duree", 25)
+    nom = re.fullmatch(r"[a-z0-9-]+", d["nom"]).group(0); D = FILMS / nom; atelier_vu = d.get("forme") == "atelier"; large = d.get("forme") == "large"; sortie = "ecran-a-filmer.mp4" if atelier_vu else "video-large.mp4" if large else "video-verticale.mp4"; dit(e="export", m="Je dessine chaque image", p=.03); t0 = time.time(); p = subprocess.Popen([sys.executable, "-X", "utf8", str(R / "atelier.py"), "film", nom, *([] if atelier_vu else ["--large"] if large else ["--vertical"])], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace"); S = []
+    threading.Thread(target=lambda: S.extend(p.stdout), daemon=True).start(); tmp = D / ("sortie/tmp-studio" if atelier_vu else "sortie/tmp-large" if large else "sortie/tmp-vertical"); duree = d.get("duree", 25)
     t1 = k = 0
     while p.poll() is None:
         time.sleep(.4); s = time.time() - t0; n = next((int(x[1]) for l in list(S) if (x := re.search(r"Comptez environ (\d+) minute", l))), 0)          # sans carte graphique, une vidéo prend des minutes : la barre le dit, et ne recule jamais
@@ -696,7 +728,10 @@ class H(http.server.SimpleHTTPRequestHandler):
         if not super().parse_request(): return False
         ailleurs = self.headers.get("Sec-Fetch-Site") in ("cross-site", "same-site") and not (self.headers.get("Sec-Fetch-Dest") == "document" and self.path.split("?")[0] == "/")
         if re.sub(r":\d+$", "", self.headers.get("Host", "").lower()) in HOTES and not ailleurs: return True
-        self.close_connection = True; self.send_error(403); return False
+        self.close_connection = True; self.connection.settimeout(2)
+        try: self.rfile.read(min(65536, int(self.headers.get("Content-Length") or 0)))          # lu puis refusé : coupée au milieu de son envoi, la demande voyait parfois une panne au lieu du 403 (l'essai de sécurité ratait une fois sur trente)
+        except (OSError, ValueError): pass
+        self.send_error(403); return False
     def do_HEAD(self): self.send_error(405)          # celui de Python montrerait la taille des fichiers du dossier où l'usine est lancée
     def rend(self, x, code=200): b = json.dumps(x, ensure_ascii=False).encode(); self.send_response(code); self.send_header("Content-Type", "application/json"); self.send_header("Content-Length", str(len(b))); self.end_headers(); self.wfile.write(b)
     def do_GET(self):

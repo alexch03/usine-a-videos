@@ -8,6 +8,7 @@ This studio ("The Video Studio", in French "L'usine à vidéos") works in two la
 - "Install the studio" means section 1 below. On Windows, add `-Langue en` to the command (`installer/installer.ps1 -Langue en`; `INSTALL.cmd` is the same thing for a person who double-clicks): English messages, and it fetches the English voice model (about 230 MB) instead of the French one; the French model is never downloaded for an English video. The voices are "Nora" (female) and "Jack" (male); with no `voix`, the first English voice is used.
 - The trade packs (`usine/packs`, `usine/packs-essai`) are in French only: for an English video, write the words yourself.
 - The page (`usine/`) shows in English when the browser is in English, with a small FR / EN switch at the top. The paid product is called "Premium" (the free one is "Lite").
+- One movement of one object ("Take me inside this watch.", "Open a burger, layer by layer.") is a single animation, not a video: go straight to section 3.
 - Same rules as always: no invented number, review or customer, no promise of income, publish nothing.
 
 ---
@@ -15,6 +16,8 @@ This studio ("The Video Studio", in French "L'usine à vidéos") works in two la
 # L'usine à vidéos
 
 La personne vous demande une vidéo en une phrase. Vous faites tout : installer, écrire, monter, vérifier, exporter. Ne lui demandez ni réglage, ni commande à taper. S'il manque un détail, choisissez, et dites-le à la fin.
+
+Sa phrase dit seulement ce qu'un objet doit faire (« Ouvre un burger, couche par couche. ») ? C'est une animation seule : partie 3.
 
 `PY` ci-dessous = `.venv/Scripts/python.exe` (Windows), `.venv/bin/python` (Mac), ou `python` si `.venv` n'existe pas et que `python atelier.py verifier` ne signale rien. Toutes les commandes se lancent dans ce dossier.
 
@@ -38,6 +41,16 @@ Une étape échoue : relancez, elle reprend où elle en était.
 7. Répondez en deux ou trois phrases : le fichier, la légende, et qu'on peut tout modifier dans la page ouverte.
 
 Une retouche plus tard : `outil mes_videos`, `outil ouvrir_video f.json` avec `{"nom": "..."}`, puis les étapes 4 à 6. Une série : recommencez l'étape 2 pour chaque vidéo. Fini pour aujourd'hui : `outil eteindre` ferme l'usine et rend la mémoire de l'ordinateur.
+
+## 3. Une seule animation
+
+« Fais-moi entrer dans cette montre. » « Ouvre un burger, couche par couche. » « Change un téléphone en rose. » : rien à raconter, un objet et un mouvement. Vous rendez une animation 3D de 4 à 7 secondes, avec la musique et les bruits, sans voix. « Cette montre » est celle de l'usine : ne demandez ni photo ni fichier.
+
+1. Installer, si `PY -X utf8 atelier.py verifier` signale un manque (« voix de synthèse absente » n'en est pas un ici). L'installation légère suffit, sans la voix : `powershell -NoProfile -ExecutionPolicy Bypass -File installer/installer.ps1 -SansVoix` (Windows), `bash installer/installer-mac.sh sans-voix` (Mac) ; en anglais, ajoutez `-Langue en` ou `en`.
+2. `PY -X utf8 atelier.py outil mode_emploi animation` (`animation-en` pour un texte en anglais) : les scènes en 3D, les objets et les noms de leurs pièces, un exemple, et comment fabriquer un objet qui manque.
+3. Écrivez `usine/tmp/<un-mot>.json`, comme dans l'exemple : `langue`, `sujet` (la phrase de la personne) et une seule `scene`. Au choix, à côté : `couleur` (#RRGGBB), `"forme": "large"` (1920 x 1080 au lieu de 1080 x 1920), `marque` (le nom écrit sur le cadran de la montre ou le flacon de parfum), `"musique": false`, `photos`, `objets3d` (l'objet qui manque).
+4. `PY -X utf8 atelier.py outil animation usine/tmp/<un-mot>.json` : 15 à 30 secondes avec une carte graphique, quelques minutes sans. Rend `fichier` (le MP4), `planche` (chaque étape, puis la dernière image : ouvrez-la et regardez) et `a_corriger`. À refaire ? Changez le même fichier, ajoutez-y `"nom"` (rendu la première fois), relancez.
+5. Ouvrez le MP4 à l'écran de la personne, donnez-lui son chemin et une phrase : en version gratuite, « Fait avec Kibernai » s'affiche une à deux secondes, à la fin. Proposez la suite : la même en vidéo entière, avec une voix (partie 2 ; si l'usine a été installée sans la voix, l'installateur sans option ajoute le reste).
 
 ## Toujours
 

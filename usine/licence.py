@@ -226,16 +226,16 @@ def _image_signature(texte: str = "", sortie: Path = None, langue: str = "fr") -
         n = atelier.navigateur(p); pg = n.new_page(viewport=dict(width=1080, height=260)); pg.goto(page.as_uri()); pg.evaluate("document.fonts.ready.then(() => document.fonts.load('700 46px I'))"); pg.locator("#s").screenshot(path=str(png), omit_background=True); n.close()
     page.unlink(missing_ok=True); return png
 def signer(mp4: Path, png: Path = None, langue: str = "fr"):
-    """Colle la signature sur les 2,5 dernières secondes. Le son n'est pas retouché.
+    """Colle la signature sur les 2,5 dernières secondes (moins sur un film de moins de 8 s : trois dixièmes de sa durée). Le son n'est pas retouché.
     Une ligne de texte tient juste sous les sous-titres (ils finissent à 1 638 px, le nom du compte Instagram commence à 1 698) : le 30.12.2026, l'ancienne, plus grosse, cachait le dernier. Un logo, trop haut pour cette bande, va en haut, du côté le plus vide de l'image."""
     png = png or _image_signature("", None, langue); tmp = mp4.with_name("signe-" + mp4.name)
-    d = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(mp4)], capture_output=True, text=True, check=True).stdout.strip())
-    l, h = struct.unpack(">II", png.read_bytes()[16:24]); ligne = l / h >= 4.5; L, H = (780, 52) if ligne else (320, 150); k = min(L / l, H / h); l, h = round(l * k), round(h * k); x, y = (1080 - l) // 2, 1645
+    L0, H0, d = (float(x) for x in subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height:format=duration", "-of", "default=nw=1:nk=1", str(mp4)], capture_output=True, text=True, check=True).stdout.split()); L0, H0 = int(L0), int(H0); large = L0 > H0          # en 16:9 : tout en bas, au milieu
+    l, h = struct.unpack(">II", png.read_bytes()[16:24]); ligne = l / h >= 4.5; L, H = (780, 52) if ligne else (320, 150); k = min(L / l, H / h); l, h = round(l * k), round(h * k); x, y = (L0 - l) // 2, H0 - h - 34 if large else 1645
     if not ligne:
         import numpy as np
-        b = subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-ss", f"{max(0, d - .6):.2f}", "-i", str(mp4), "-frames:v", "1", "-vf", "scale=1080:1920", "-f", "rawvideo", "-pix_fmt", "gray", "-"], capture_output=True).stdout
-        y = 230; I = np.frombuffer(b, np.uint8).reshape(1920, 1080) if len(b) == 1920 * 1080 else np.zeros((1920, 1080)); x = min(((1080 - l) // 2, 60, 1020 - l), key=lambda v: round(float(I[y:y + h, v:v + l].std())))
-    f = f"[1:v]scale={l}:{h}:flags=lanczos,format=rgba,fade=t=in:st={max(0, d - 2.5):.2f}:d=0.35:alpha=1[s];[0:v][s]overlay=x={x}:y={y}:enable='gte(t,{max(0, d - 2.5):.2f})':format=auto,format=yuv420p"
+        b = subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-ss", f"{max(0, d - .6):.2f}", "-i", str(mp4), "-frames:v", "1", "-vf", f"scale={L0}:{H0}", "-f", "rawvideo", "-pix_fmt", "gray", "-"], capture_output=True).stdout
+        y = 40 if large else 230; I = np.frombuffer(b, np.uint8).reshape(H0, L0) if len(b) == L0 * H0 else np.zeros((H0, L0)); x = min(((L0 - l) // 2, 60, L0 - 60 - l), key=lambda v: round(float(I[y:y + h, v:v + l].std())))
+    u = max(0, d - min(2.5, max(1.3, d * .3))); f = f"[1:v]scale={l}:{h}:flags=lanczos,format=rgba,fade=t=in:st={u:.2f}:d=0.35:alpha=1[s];[0:v][s]overlay=x={x}:y={y}:enable='gte(t,{u:.2f})':format=auto,format=yuv420p"
     r = subprocess.run(["ffmpeg", "-nostdin", "-hide_banner", "-y", "-v", "error", "-i", str(mp4), "-loop", "1", "-i", str(png), "-filter_complex", f, "-t", f"{d:.3f}", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-c:a", "copy", "-movflags", "+faststart", str(tmp)], capture_output=True, text=True)
     if r.returncode: raise RuntimeError("La signature n'a pas pu être posée : " + r.stderr[-200:])
     os.replace(tmp, mp4)

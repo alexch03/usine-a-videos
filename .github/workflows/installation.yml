@@ -1,11 +1,35 @@
-# Installe l'usine sur des ordinateurs neufs, comme le ferait quelqu'un qui vient de la télécharger, puis fabrique une vidéo entière.
+# Installe l'usine sur des ordinateurs neufs, comme le ferait quelqu'un qui vient de la télécharger, puis fabrique une vidéo entière ; et, à part, l'installation légère puis une animation seule (branches « essai-animation »).
 name: Installation sur un ordinateur neuf
 on:
   push: { branches: ['essai-**'] }
   workflow_dispatch:
   schedule: [{ cron: '20 4 * * 1' }]
 jobs:
+  animation:
+    if: github.event_name != 'push' || startsWith(github.ref_name, 'essai-animation')
+    strategy: { fail-fast: false, matrix: { os: [windows-latest, macos-15] } }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Sans Python, l'installation légère, puis deux animations (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          Get-ChildItem C:\Windows\py.exe, C:\Windows\pyw.exe -ErrorAction SilentlyContinue | Remove-Item -Force
+          Remove-Item -Recurse -Force C:\hostedtoolcache\windows\Python -ErrorAction SilentlyContinue
+          $t = Get-Date; powershell -NoProfile -ExecutionPolicy Bypass -File installer/installer.ps1 -SansVoix -Langue en; "code $LASTEXITCODE, $([int]((Get-Date) - $t).TotalSeconds) s"
+          & ./.venv/Scripts/python.exe -X utf8 .github/une_animation.py
+      - name: L'installation légère, puis deux animations (Mac)
+        if: runner.os == 'macOS'
+        run: |
+          D=$SECONDS; env -i HOME="$HOME" USER="$USER" TERM=xterm PATH=/usr/bin:/bin:/usr/sbin:/sbin bash installer/installer-mac.sh en sans-voix; echo "$((SECONDS - D)) s"
+          env -i HOME="$HOME" USER="$USER" TERM=xterm PATH=/usr/bin:/bin:/usr/sbin:/sbin .venv/bin/python -X utf8 .github/une_animation.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'animation-${{ matrix.os }}', path: 'resultat/**', if-no-files-found: ignore }
   windows:
+    if: github.event_name != 'push' || !startsWith(github.ref_name, 'essai-animation')
     strategy: { fail-fast: false, matrix: { include: [{ langue: fr, sans: '' }, { langue: en, sans: winget }] } }
     runs-on: windows-latest
     timeout-minutes: 75
@@ -34,6 +58,7 @@ jobs:
         if: always()
         with: { name: 'windows-${{ matrix.langue }}', path: "installation.txt\nresultat/**", if-no-files-found: ignore }
   mac:
+    if: github.event_name != 'push' || !startsWith(github.ref_name, 'essai-animation')
     strategy: { fail-fast: false, matrix: { include: [{ os: macos-15, langue: fr }, { os: macos-15-intel, langue: en }] } }
     runs-on: ${{ matrix.os }}
     timeout-minutes: 75

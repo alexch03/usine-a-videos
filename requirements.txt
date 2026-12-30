@@ -1,7 +1,3 @@
-numpy<3
-scipy<2
-soundfile<1
-Pillow<14
-playwright<2
+-r requirements-animation.txt
 faster-whisper<2
 tokenizers<1

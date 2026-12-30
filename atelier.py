@@ -461,6 +461,16 @@ Si tout est bon, réponds seulement : BON. Sinon rends le JSON entier corrigé."
     print(f"\nFait en {time.time() - t0:.0f} s. Regardez la vidéo en entier avant de la publier. Pour changer un mot : films/{nom}/film.json, puis « python atelier.py film {nom} --vertical ».")
 
 
+def scene_seule(s, large=False):
+    """Une animation sans voix : les temps se suivent tout seuls (toutes les 1,4 s ; 1,15 s à partir de quatre, 1 s à partir de six), puis l'image tient au moins 2 s. Au rythme de la phrase dite, chaque étape ne restait qu'un tiers de seconde. « apres », « part » et « duree » écrits à la main sont gardés."""
+    T = [dict(p) for p in s.get("temps") or [{}]]; pas = 1.4 if len(T) < 4 else 1.15 if len(T) < 6 else 1
+    for p in T[1:]:
+        p.pop("sur", None)
+        if "part" not in p: p.setdefault("apres", pas)
+    t = sum(p.get("apres", 0) for p in T[1:]); s = {**s, "temps": T, "dit": "", "duree": s.get("duree") or round(t + max(2, 4.4 - t), 2)}
+    return {**s, "type": "objet", "geste3": "une_a_une" if s.get("une_a_une") else "ouvre"} if large and s.get("type") == "eclate" else s          # en 16:9, les étiquettes de « eclate » tombaient sur l'objet : la même ouverture, les mots à côté
+
+
 def ecrire_film(F):
     """Une scène par ligne : facile à relire et à corriger à la main."""
     S = F.pop("scenes")
@@ -618,7 +628,7 @@ def controle_page(g, garde=None):
 def oublis(F):
     """Une phrase du modèle restée telle quelle finirait dans la vidéo du client, avec une date ou une offre qui n'est pas la sienne."""
     M = [re.escape(s["dit"]).replace(re.escape("{{mot}}"), ".+") for f in (ICI / "moteur/modeles").glob("*.json") for s in json.loads(f.read_text(encoding="utf-8"))["scenes"][:-1]]
-    return [f"scène {i + 1} : « {s['dit'][:50]} » est le texte d'exemple du modèle ; écrivez le vôtre" for i, s in enumerate(F["scenes"]) if any(re.fullmatch(m, s["dit"].strip()) for m in M)]
+    return [f"scène {i + 1} : « {s['dit'][:50]} » est le texte d'exemple du modèle ; écrivez le vôtre" for i, s in enumerate(F["scenes"]) if any(re.fullmatch(m, s.get("dit", "").strip()) for m in M)]
 
 
 def dire(avis):
@@ -746,7 +756,7 @@ def film(a):
         P = g.evaluate("PLAN")
         if x := trop_long(P["CONS"] + P["DUR"]):
             stop(x)
-        avis = etat["avis"] + controle_page(g, garde) + oublis(F)
+        avis = etat["avis"] + g.evaluate("typeof avisObjets3 == 'function' && D3 ? avisObjets3(FILM) : []") + controle_page(g, garde) + oublis(F)          # un objet ou une pièce qui n'existe pas se dit aussi hors de la page
         avance = P["CONS"] if forme == "studio" else 0
         poses, delai, leger = finesse(g, garde, round((avance + P["DUR"]) * IPS), ensemble)
         n.close()
@@ -855,11 +865,13 @@ def outil(a):
     """Le même travail que le connecteur, sans rien brancher : Claude ouvre ce dossier et lance ces commandes."""
     import base64, json as j
     sys.path.insert(0, str(ICI / "usine")); import mcp
-    d = j.loads(Path(a.fichier).read_text(encoding="utf-8-sig")) if a.fichier else {}
+    if a.nom == "mode_emploi" and a.fichier and not Path(a.fichier).exists(): d = dict(langue="en" if "en" in a.fichier.split("-") else "fr", pour="animation" if "animation" in a.fichier else "")          # « outil mode_emploi animation-en », sans fichier à écrire
+    else: d = j.loads(Path(a.fichier).read_text(encoding="utf-8-sig")) if a.fichier else {}
     try:
         if a.nom == "tout": return print(j.dumps(mcp.tout(d), ensure_ascii=False))
         if a.nom not in mcp.QUOI: stop("Commandes : tout, " + ", ".join(mcp.QUOI))
         for c in mcp.fait(a.nom, d):
+            if c["type"] == "image" and a.nom == "animation": continue          # son chemin est déjà dit : « planche »
             if c["type"] == "image": f = ICI / "usine/tmp/planche.jpg"; f.write_bytes(base64.b64decode(c["data"])); print(f)
             else: print(c["text"])
     except (RuntimeError, OSError) as x: stop(str(x))
