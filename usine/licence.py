@@ -219,10 +219,10 @@ def _image_signature(texte: str = "", sortie: Path = None, langue: str = "fr") -
         n = atelier.navigateur(p); pg = n.new_page(viewport=dict(width=1080, height=260)); pg.goto(page.as_uri()); pg.evaluate("document.fonts.ready.then(() => document.fonts.load('700 46px I'))"); pg.locator("#s").screenshot(path=str(png), omit_background=True); n.close()
     page.unlink(missing_ok=True); return png
 def signer(mp4: Path, png: Path = None, langue: str = "fr"):
-    """Colle la signature sur les 2,5 dernières secondes, en bas, au-dessus de la zone que les réseaux recouvrent. Le son n'est pas retouché."""
+    """Colle la signature sur les 2,5 dernières secondes, en haut : sous la zone que les réseaux recouvrent, au-dessus de l'objet de l'appel. En bas, elle cachait les sous-titres et le mot à commenter. Le son n'est pas retouché."""
     png = png or _image_signature("", None, langue); tmp = mp4.with_name("signe-" + mp4.name)
     d = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(mp4)], capture_output=True, text=True, check=True).stdout.strip())
-    f = f"[1:v]scale=640:-1,format=rgba,fade=t=in:st={max(0, d - 2.5):.2f}:d=0.35:alpha=1[s];[0:v][s]overlay=x=(W-w)/2:y=H-h-330:enable='gte(t,{max(0, d - 2.5):.2f})':format=auto,format=yuv420p"
+    f = f"[1:v]scale=640:-1,format=rgba,fade=t=in:st={max(0, d - 2.5):.2f}:d=0.35:alpha=1[s];[0:v][s]overlay=x=(W-w)/2:y=250:enable='gte(t,{max(0, d - 2.5):.2f})':format=auto,format=yuv420p"
     r = subprocess.run(["ffmpeg", "-nostdin", "-hide_banner", "-y", "-v", "error", "-i", str(mp4), "-loop", "1", "-i", str(png), "-filter_complex", f, "-t", f"{d:.3f}", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-c:a", "copy", "-movflags", "+faststart", str(tmp)], capture_output=True, text=True)
     if r.returncode: raise RuntimeError("La signature n'a pas pu être posée : " + r.stderr[-200:])
     os.replace(tmp, mp4)

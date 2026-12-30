@@ -14,7 +14,7 @@ OUTILS = [
     dict(name="mes_videos", description="Les vidéos déjà faites, la plus récente d'abord.", inputSchema=dict(type="object", properties={})),
     dict(name="ouvrir_video", description="Rouvre une vidéo dans l'éditeur pour la retoucher. Rend ses scènes.", inputSchema=dict(type="object", required=["nom"], properties=dict(nom=T)))]
 QUOI = dict(mode_emploi="guide", nouvelle_video="nouveau", scene="scene", terminer="terminer", regarder="regarder", textes="textes", exporter="exporter", mes_videos="liste", ouvrir_video="ouvrir")
-CONSIGNE = "L'usine à vidéos fabrique des vidéos courtes montées, avec voix, sur l'ordinateur de la personne. Marche à suivre : mode_emploi, nouvelle_video, une scene par appel (9 à 11), terminer, regarder, corriger avec scene + numero, textes, puis exporter. Écrivez vous-même le texte et les scènes. Pour une série : recommencez avec un autre sujet. N'inventez ni chiffre, ni avis, ni promesse de revenu."
+CONSIGNE = "L'usine à vidéos fabrique des vidéos courtes montées, avec voix, sur l'ordinateur de la personne. Marche à suivre : mode_emploi, nouvelle_video, une scene par appel (6 à 8), terminer, regarder, corriger avec scene + numero, textes, puis exporter. Écrivez vous-même le texte et les scènes. Pour une série : recommencez avec un autre sujet. N'inventez ni chiffre, ni avis, ni promesse de revenu."
 
 
 def appelle(chemin, d=None, delai=300):

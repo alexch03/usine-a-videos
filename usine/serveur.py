@@ -368,11 +368,24 @@ class Direct:
 DIRECT, PORT_REEL, MELANGE = Direct(), PORT, threading.Lock()
 
 
+TETE_FR = """# À lire d'abord
+Vous écrivez la vidéo entière dans un seul fichier, texte et scènes ensemble : 6 à 8 scènes, 55 à 70 mots dits en tout, 20 à 30 secondes. Les règles de style qui suivent ont été écrites pour une étape qui ne rend que des phrases : gardez le style, oubliez le nombre de lignes et la forme de la réponse.
+L'appel ne promet que ce que la personne peut vraiment envoyer. Si elle n'en a rien dit, prenez une chose que tout commerce a (la carte, les horaires, une photo) et dites-le-lui à la fin.
+
+"""
+TETE_EN = """# Read this first
+You write the whole video in one file, words and scenes together: 6 to 8 scenes, 55 to 70 spoken words in all, 20 to 30 seconds. The style rules below were written for a step that returns sentences only: keep the style, ignore the number of lines and the output format.
+The call only promises what the person can really send. If they said nothing about it, pick something any business has (the menu, the opening hours, a photo) and tell them so at the end.
+The scene formats, the recipes and the trade packs (`usine/packs`, `usine/packs-essai`) are written in French: the formats and recipes work for every language, the packs are for French videos only.
+
+"""
+
+
 def pilote(d):
     q = d.get("quoi"); X = DIRECT
     if q == "guide":
         O = "\n".join(f'- "{k}" : {v[1]}' for k, v in objets().items()); lg = LANG.normalise(d.get("langue"))
-        return dict(texte=(EN_.CONSIGNE + EN_.SCENARISTE if lg == "en" else (ICI / "scenariste.md").read_text(encoding="utf-8")) + "\n\n# Les scènes\n" + (R / "moteur/consigne.md").read_text(encoding="utf-8").split("# Le format", 1)[1] + "\n\n# Les recettes : choisissez-en une, suivez son ordre de scènes, une ligne de texte par scène\n" + "\n".join(f"## {x['nom']} ({x['ligne'].lower()} ; pour : {x['but']})\nHéros conseillés : {x['objets']}. D'où elle vient : {x['preuve']}\n" + "\n".join(f"{i}. `{t}` : {q}" for i, (t, q) in enumerate(x["etapes"], 1)) for x in RECETTES.values()) + "\nLa preuve est pour vous : ne la citez pas dans la vidéo, et ne promettez jamais des vues.\n\n# Les voix de cet ordinateur (champ « voix » de nouvelle_video)\n" + ", ".join(f"{v['id']} ({v['caractere']})" for v in voix_de(lg).liste()) + f"\n\n# Trois scènes de plus, sans objet\n- `saisie` : ecrit, champ (28 signes au plus), bouton.   - `script` : ecrit, lignes (3 ou 4).   - `onde` : ecrit.\n\n# Décor\n\"fond\" : nuit, papier, accent ou blanc. Alternez.\n\n# Objets 3D fournis\n{O}\n{COUVERTURES}")
+        return dict(texte=(TETE_EN if lg == "en" else TETE_FR) + (EN_.CONSIGNE + EN_.SCENARISTE if lg == "en" else (ICI / "scenariste.md").read_text(encoding="utf-8")) + "\n\n# Les scènes\n" + (R / "moteur/consigne.md").read_text(encoding="utf-8").split("# Le format", 1)[1] + "\n\n# Les recettes : choisissez-en une, suivez son ordre de scènes, une ligne de texte par scène\n" + "\n".join(f"## {x['nom']} ({x['ligne'].lower()} ; pour : {x['but']})\nHéros conseillés : {x['objets']}. D'où elle vient : {x['preuve']}\n" + "\n".join(f"{i}. `{t}` : {q}" for i, (t, q) in enumerate(x["etapes"], 1)) for x in RECETTES.values()) + "\nLa preuve est pour vous : ne la citez pas dans la vidéo, et ne promettez jamais des vues.\n\n# Les voix de cet ordinateur (champ « voix » de nouvelle_video)\n" + ", ".join(f"{v['id']} ({v['caractere']})" for v in voix_de(lg).liste()) + f"\n\n# Trois scènes de plus, sans objet\n- `saisie` : ecrit, champ (28 signes au plus), bouton.   - `script` : ecrit, lignes (3 ou 4).   - `onde` : ecrit.\n\n# Décor\n\"fond\" : nuit, papier, accent ou blanc. Alternez.\n\n# Objets 3D fournis\n{O}\n{COUVERTURES}")
     if q == "liste": return dict(films=[p.parent.name for p in sorted(FILMS.glob("*/film.json"), key=lambda p: -p.stat().st_mtime) if (p.parent / "voix").is_dir()][:20])
     if q == "nouveau":
         X.page(); lg = choisit_langue(d, d["sujet"], d.get("titre")); X.langue = lg; nom = nom_de(d["sujet"], lg); D = dossier(nom, d["sujet"], [dict(nom=f"photo{i}" if i else "produit", chemin=c) for i, c in enumerate(d.get("photos") or [])]); o = d.get("objet") or ""; o = o if o in objets() and not photos(D) else ""; licence.controle_voix(d.get("voix")); voix = voix_de(lg).choix(d.get("voix"))
@@ -506,10 +519,13 @@ class H(http.server.SimpleHTTPRequestHandler):
         self.rend(dict(erreur="introuvable"), 404)
 
 
+class Serveur(http.server.ThreadingHTTPServer): allow_reuse_address = os.name != "nt"      # sous Windows, « réutiliser l'adresse » laisse deux copies de l'usine prendre le même port, et l'une répond à la place de l'autre (30.12.2026)
+
+
 def lancer(ouvrir=True):
     global PORT_REEL
     for port in (PORT, 5180, 7870, 8080, 0):          # Windows réserve parfois des ports : on prend le premier libre
-        try: s = http.server.ThreadingHTTPServer(("127.0.0.1", port), H); break
+        try: s = Serveur(("127.0.0.1", port), H); break
         except OSError: continue
     port = PORT_REEL = s.server_address[1]; (ICI / "tmp").mkdir(exist_ok=True); "USINE_PORT" in os.environ or (ICI / "tmp/port").write_text(str(port)); print(f"✓ L'usine tourne : http://localhost:{port}", flush=True)
     threading.Thread(target=licence.rafraichir, daemon=True).start()

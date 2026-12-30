@@ -68,7 +68,9 @@ Chaque recette dit d'où elle vient et ce qui n'est pas prouvé (`moteur/recette
 
 **Windows : double-cliquez `INSTALLER.cmd`** et attendez « C'est prêt ». Il installe ce qui manque, essaie la voix et pose un raccourci sur le Bureau. Il faut Internet et 3 Go libres.
 
-Sur Mac, ou si vous préférez le faire à la main :
+**Mac : une seule commande.** Ouvrez l'application Terminal, écrivez `bash` suivi d'un espace, faites glisser le fichier `installer/installer-mac.sh` dans la fenêtre, puis Entrée. Rien à installer avant, pas de mot de passe : tout reste dans ce dossier. À la fin, un raccourci est sur le Bureau. (Mac Intel : tout marche sauf la voix de synthèse ; enregistrez la vôtre, ou laissez la musique.)
+
+Si vous préférez le faire à la main :
 
 1. **Installez** [Python 3.10 ou plus](https://www.python.org/downloads/), Google Chrome et FFmpeg (Windows : `winget install Gyan.FFmpeg` ; Mac : `brew install ffmpeg`). Rouvrez le terminal.
 2. **Dans ce dossier** :
