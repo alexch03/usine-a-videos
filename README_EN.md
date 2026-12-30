@@ -1,6 +1,6 @@
-# The Video Studio
+# The Video Studio: 3D animation and motion graphics with Claude, from one sentence
 
-You give a topic. The studio writes the video, edits it, makes it speak, and hands you a 20 to 30 second vertical file (1080 x 1920) where every frame lands on a word. A tip, a service, an announcement, a product: 3D scenes, seven recipes, with or without photos.
+A free skill for Claude. You give a topic. The studio writes the video, edits it, makes it speak, and hands you a 20 to 30 second vertical file (1080 x 1920) where every frame lands on a word. A tip, a service, an announcement, a product: 3D scenes, seven recipes, with or without photos.
 
 The voice is a real English voice (Pocket TTS, by Kyutai, model under CC BY 4.0) that runs on your computer: no graphics card, no account, no API key.
 

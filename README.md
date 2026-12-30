@@ -1,4 +1,4 @@
-# L'usine à vidéos
+# L'usine à vidéos : du motion design 3D avec Claude, en une phrase
 
 **English: [The Video Studio, README in English](README_EN.md).** One sentence to Claude, and a vertical video edits itself in front of you. Free, on your own computer.
 
