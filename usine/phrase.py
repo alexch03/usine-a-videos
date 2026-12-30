@@ -62,6 +62,8 @@ def morceaux(o, lg, combien):
     return L
 
 
+# « Ouvre un moteur électrique » : ce n'est pas l'objet que nous avons, l'IA dessine le sien
+AUTRE = dict(moteur=set("electrique electric diesel vapeur steam turbine reacteur jet fusee rocket avion quatre four 4 4t v6 v8 v10 v12 boxer rotatif rotary wankel stirling search recherche".split()))
 def scene(phrase, langue="fr"):
     """dict(langue, scene, couleur, objets) si la phrase est un geste sur des objets que l'usine a ; sinon None, et elle reste le sujet d'une vidéo."""
     x = plat(phrase)
@@ -73,6 +75,7 @@ def scene(phrase, langue="fr"):
             V = [objets(g or "", lg) for g in m.groups()]; L = [o for v in V for o in v[0]]; reste = [w for v in V for w in v[1] if w not in COULEURS]
             if geste in ("eclate", "assemble") and len(V) > 1 and (V[1][0] or V[1][1]): continue          # « la maison qui s'ouvre sur le lac » : une histoire, pas un geste
             if not L or len(reste) > (0 if re.match(r"(?:make|create|craft|fabrique|fabriquez) ", x) and geste == "assemble" else 2) or geste in ("essaim", "orbite", "orbite<") and not all(v[0] for v in V) or {"rain", "it"} & set(m[1].split()): continue
+            if any(AUTRE.get(o, set()) & set(x.split()) for o in L): return None
             if geste == "orbite<": geste, V = "orbite", V[::-1]
             s = mise(geste, V, L, lg); return dict(langue=lg, scene=s, couleur=next((COULEURS[w] for w in x.split() if w in COULEURS), ""), objets=list(dict.fromkeys(L)))
     return None

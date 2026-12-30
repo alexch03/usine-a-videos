@@ -519,6 +519,21 @@
     "Regardez votre pouce : il descend avant que vous ayez décidé.",
     "Commentez HEURE : vous l'avez regardée, là ?"
    ]
+  },
+  {
+   "recette": "machine",
+   "sujet": "un moteur deux temps",
+   "mots": "moteur 2t piston vilebrequin bielle",
+   "heros": "moteur",
+   "texte": [
+    "Là-dedans, ça explose. À chaque tour.",
+    "Un piston, une bielle, un vilebrequin. Et tout en haut, une bougie.",
+    "Premier temps : le piston monte. Au-dessus, il écrase l'air et l'essence. En dessous, il aspire le mélange suivant.",
+    "La bougie claque. Deuxième temps : l'explosion le repousse, et la bielle fait tourner le vilebrequin.",
+    "En bas, il ouvre la sortie. Le brûlé s'échappe, le neuf prend sa place.",
+    "Et ça recommence, des milliers de fois par minute.",
+    "Commentez MOTEUR : scooter, tronçonneuse ou mobylette ?"
+   ]
   }
  ],
  "en": [
@@ -847,6 +862,21 @@
     "The phone. The air. The paper.",
     "For the evenings when the day keeps spinning.",
     "Comment SLEEP: early bird, or night owl?"
+   ]
+  },
+  {
+   "recette": "machine",
+   "sujet": "a two-stroke engine",
+   "mots": "engine motor 2t piston crankshaft",
+   "heros": "moteur",
+   "texte": [
+    "There's an explosion in there. On every turn.",
+    "A piston, a connecting rod, a crankshaft. And right at the top, a spark plug.",
+    "First stroke: the piston goes up. Above, it squeezes the air and fuel. Below, it pulls in the next round.",
+    "The plug fires. Second stroke: the blast pushes it down, and the rod spins the crankshaft.",
+    "At the bottom, the way out opens. Burnt gas leaves, fresh mix takes its place.",
+    "Then it starts again, thousands of times a minute.",
+    "Comment ENGINE: dirt bike, chainsaw or scooter?"
    ]
   }
  ]

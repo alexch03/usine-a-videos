@@ -329,3 +329,17 @@ def eclairer(z):
     """Photo de produit + un réflecteur bas : sans lui, les faces penchées vers le sol reflètent du noir."""
     lumieres_produit((0, 0, z), 1.7)
     _aire('reflecteur', (-.15, -.75, z - .42), (0, 0, z + .03), 5.5, .7, '#FFFAF2', ouverture=120)
+
+
+def contour(w, h, r, n=14):
+    return [(cx + r * math.cos(a), cy + r * math.sin(a)) for cx, cy, d in ((w / 2 - r, h / 2 - r, 0), (-w / 2 + r, h / 2 - r, 90), (-w / 2 + r, -h / 2 + r, 180), (w / 2 - r, -h / 2 + r, 270)) for a in (math.radians(d + 90 * k / n) for k in range(n + 1))]
+def plaque(nom, w, h, r, ep, z, mat, dessus=None, parent=None, biseau=.0006):
+    """Une plaque arrondie posée à plat (face vers +z) ; « dessus » : la matière de sa face, avec l'image."""
+    C = contour(w, h, r); n = len(C); V = [(x, y, z) for x, y in C] + [(x, y, z + ep) for x, y in C]; me = bpy.data.meshes.new(nom); me.from_pydata(V, [], [tuple(reversed(range(n))), tuple(range(n, 2 * n))] + [(i, (i + 1) % n, n + (i + 1) % n, n + i) for i in range(n)]); me.materials.append(mat); me.materials.append(dessus or mat); me.polygons[1].material_index = 1
+    uv = me.uv_layers.new()
+    for l in me.loops: v = me.vertices[l.vertex_index].co; uv.data[l.index].uv = (v.x / w + .5, v.y / h + .5)
+    o = bpy.data.objects.new(nom, me); bpy.context.scene.collection.objects.link(o)
+    if biseau: b = o.modifiers.new("b", "BEVEL"); b.width = biseau; b.segments = 3; b.limit_method = "ANGLE"; b.angle_limit = math.radians(60)
+    for p in me.polygons[2:]: p.use_smooth = True
+    if parent: o.parent = parent
+    return o

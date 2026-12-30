@@ -260,5 +260,43 @@
     "« Commentez MOT », puis ce que la personne reçoit."
    ]
   ]
+ },
+ {
+  "id": "machine",
+  "nom": "Comment ça marche",
+  "ligne": "Une machine qui tourne au ralenti, geste après geste",
+  "but": "enregistrements",
+  "objets": "moteur, montre, enceinte, ou la machine du sujet, dessinée en coupe avec ses pièces qui bougent",
+  "preuve": "Pas encore mesurée chez nous.",
+  "etapes": [
+   [
+    "marche",
+    "La machine tourne. Le fait étonnant, en une phrase courte."
+   ],
+   [
+    "eclate",
+    "Elle s’ouvre : trois ou quatre pièces nommées, chacune au mot qui la dit."
+   ],
+   [
+    "marche",
+    "Le premier geste, au ralenti : ce qui bouge, et ce que ça provoque."
+   ],
+   [
+    "marche",
+    "Le deuxième geste : le moment fort, celui qui donne la force."
+   ],
+   [
+    "marche",
+    "Le troisième geste : ce qui sort, ce qui entre."
+   ],
+   [
+    "marche",
+    "Tout s’enchaîne, à pleine vitesse."
+   ],
+   [
+    "appel",
+    "« Commentez MOT », puis une question facile."
+   ]
+  ]
  }
 ]

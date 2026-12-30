@@ -11,18 +11,7 @@ IPS = 30; NB = dict(hero=80, eclate=100, macro1=30, macro2=30, fil=54, couleurs=
 cl = lambda u: max(0., min(1., u)); dehors = lambda u: 1 - (1 - cl(u)) ** 3; ressort = lambda u: 1 - math.exp(-6.5 * u) * math.cos(9 * u) if u > 0 else 0.
 arrivee = lambda i, fin=-24, tour=95, derive=9: fin - tour * (1 - dehors(i / IPS / .55)) + derive * i / IPS
 
-def contour(w, h, r, n=14):
-    return [(cx + r * math.cos(a), cy + r * math.sin(a)) for cx, cy, d in ((w / 2 - r, h / 2 - r, 0), (-w / 2 + r, h / 2 - r, 90), (-w / 2 + r, -h / 2 + r, 180), (w / 2 - r, -h / 2 + r, 270)) for a in (math.radians(d + 90 * k / n) for k in range(n + 1))]
-def plaque(nom, w, h, r, ep, z, mat, dessus=None, parent=None, biseau=.0006):
-    """Une plaque arrondie posée à plat (face vers +z) ; « dessus » : la matière de sa face, avec l'image."""
-    C = contour(w, h, r); n = len(C); V = [(x, y, z) for x, y in C] + [(x, y, z + ep) for x, y in C]; me = bpy.data.meshes.new(nom); me.from_pydata(V, [], [tuple(reversed(range(n))), tuple(range(n, 2 * n))] + [(i, (i + 1) % n, n + (i + 1) % n, n + i) for i in range(n)]); me.materials.append(mat); me.materials.append(dessus or mat); me.polygons[1].material_index = 1
-    uv = me.uv_layers.new()
-    for l in me.loops: v = me.vertices[l.vertex_index].co; uv.data[l.index].uv = (v.x / w + .5, v.y / h + .5)
-    o = bpy.data.objects.new(nom, me); bpy.context.scene.collection.objects.link(o)
-    if biseau: b = o.modifiers.new("b", "BEVEL"); b.width = biseau; b.segments = 3; b.limit_method = "ANGLE"; b.angle_limit = math.radians(60)
-    for p in me.polygons[2:]: p.use_smooth = True
-    if parent: o.parent = parent
-    return o
+contour, plaque = kit.contour, kit.plaque
 def ecran(nom, force):
     m = kit.matiere("ecran_" + nom, "#050505", .12, 0, coat=.5); t = m.node_tree.nodes.new("ShaderNodeTexImage"); t.image = bpy.data.images.load(str(TEX / f"{nom}.png"), check_existing=True); b = kit.bsdf(m); m.node_tree.links.new(t.outputs[0], b.inputs["Emission Color"]); b.inputs["Emission Strength"].default_value = force; return m
 
