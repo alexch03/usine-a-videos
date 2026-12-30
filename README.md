@@ -47,6 +47,7 @@ To use it from Claude Desktop: run `python atelier.py claude --langue en`, then 
 - **Over a hundred 3D objects** with real materials: leather, brass, glass, bread, wood, petals. If yours is missing, Claude builds it, piece by piece.
 - **A camera that goes inside the object**, takes it apart and closes it again, on the word the voice is saying.
 - **Your own photos** instead of the objects: cut out, placed, animated.
+- **A 3D blockout that becomes a film**: Claude writes the scene in Blender, a video AI repaints it. Files, settings and prompts in [blender/maquette](blender/maquette) (the film needs a 16 GB graphics card).
 - **Everything can be edited in the page**: the sentence (the voice says it again), the words on screen, the color, the order of the scenes.
 - **A real English voice** that runs on your computer (Pocket TTS, by Kyutai, model under CC BY 4.0): no graphics card, no account, no API key.
 - **Videos are made on your computer.** All that leaves it is what you give the AI you chose: your text, and your photos if you show it any. It never posts or sends anything: you do.
