@@ -34,7 +34,7 @@ jobs:
         if: always()
         with: { name: 'windows-${{ matrix.langue }}', path: "installation.txt\nresultat/**", if-no-files-found: ignore }
   mac:
-    strategy: { fail-fast: false, matrix: { include: [{ os: macos-latest, langue: fr }, { os: macos-15-intel, langue: en }] } }
+    strategy: { fail-fast: false, matrix: { include: [{ os: macos-15, langue: fr }, { os: macos-15-intel, langue: en }] } }
     runs-on: ${{ matrix.os }}
     timeout-minutes: 75
     steps:

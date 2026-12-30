@@ -606,8 +606,9 @@ def finesse(g, garde, images, ensemble):
         cout(1); (une, _), (trois, pire) = cout(1), cout(3)                      # le premier tour prépare les matières, il ne compte pas
         pose = max((trois - une) / 2, .0005)
         return max(1, min(16, int((place - une) / pose) + 1)), une, trois, pire
-    poses, une, trois, pire = mesure(); leger = poses < 8
-    if leger:
+    poses, une, trois, pire = mesure(); leger = g.evaluate("!!RENDU.leger")          # sans puce graphique, la scène est déjà allégée depuis l'ouverture
+    if not leger and poses < 8:
+        leger = True
         g.evaluate("allege()"); poses, une, trois, pire = mesure()
     if poses < 16:                               # 1,7 : ouvrir chaque morceau, contrôler et coller le son s'ajoutent au dessin (deux Windows neufs, 30.12.2026 : 8 minutes de dessin, 14 en tout)
         puce = g.evaluate("(()=>{const c=D3.g.getContext(),e=c.getExtension('WEBGL_debug_renderer_info');return e?c.getParameter(e.UNMASKED_RENDERER_WEBGL):''})()")

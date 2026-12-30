@@ -460,5 +460,12 @@
  "un téléphone qui affiche un reel, puis s'ouvre en étages : texte, voix, montage, publication, réponse. Vue en plus : \"mur\" = dix téléphones, dix chaînes": "a phone that plays a reel, then opens in floors: text, voice, editing, publishing, reply. Extra view: \"mur\" = ten phones, ten channels",
  "une cafetière italienne en métal, qui se démonte pièce par pièce": "a metal Italian coffee maker that comes apart piece by piece",
  "L'adresse a changé : collez votre clé de nouveau. L'ancienne ne part jamais à une autre adresse.": "The address has changed: paste your key again. The old one is never sent to another address.",
- "Ce n'est pas une image : {}. Donnez un fichier jpg, png ou webp.": "That is not a picture: {}. Give a jpg, png or webp file."
+ "Ce n'est pas une image : {}. Donnez un fichier jpg, png ou webp.": "That is not a picture: {}. Give a jpg, png or webp file.",
+ "La page n'a pas répondu. Vérifiez qu'elle est ouverte et au premier plan. Sur Mac, si une fenêtre demande d'ouvrir Google Chrome, cliquez sur « Ouvrir », puis recommencez.": "The page did not answer. Check that it is open and in the foreground. On a Mac, if a window asks whether to open Google Chrome, click “Open”, then try again.",
+ "Dites-le à votre Claude": "Tell your Claude",
+ "Collez cette phrase dans Claude. La vidéo se monte ici, sous vos yeux.": "Paste this sentence into Claude. The video builds here, right in front of you.",
+ "La phrase à coller dans Claude": "The sentence to paste into Claude",
+ "Claude ne connaît pas encore l’usine ? Dans l’application Claude, onglet Code, ouvrez le dossier de l’usine, puis collez.": "Claude doesn't know the studio yet? In the Claude app, Code tab, open the studio folder, then paste.",
+ "Copier la phrase": "Copy the sentence",
+ "Je n’ai pas Claude": "I don't have Claude"
 }

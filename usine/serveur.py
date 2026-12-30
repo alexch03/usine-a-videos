@@ -241,7 +241,7 @@ def tete_de(D, nom, objet="", accent="", titre="", marque="", couvertures=None, 
 
 class Parleur:
     """Les phrases d'un film, dites et écoutées au fur et à mesure, par petits paquets."""
-    def __init__(self, D, voix, dit, langue="fr"): self.D, self.voix, self.dit, self.Q, self.dits, self.langue = D, voix, dit, queue.Queue(), {}, langue; threading.Thread(target=self.boucle, daemon=True).start()
+    def __init__(self, D, voix, dit, langue="fr"): self.D, self.voix, self.dit, self.Q, self.dits, self.langue, self.pannes = D, voix, dit, queue.Queue(), {}, langue, {}; threading.Thread(target=self.boucle, daemon=True).start()
     def ajoute(self, i, x):
         if self.dits.get(i) != x: self.dits[i] = x; self.Q.put((i, x)); voix_de(self.langue).films[self] = time.time()
     def attend(self, delai=240):
@@ -262,7 +262,8 @@ class Parleur:
             try:
                 self.dit(e="agent", a="voix", m=lot2[0][1][:60]); F = [self.D / f"voix/{i}.wav" for i, _ in lot2]; voix_de(self.langue).dire([x for _, x in lot2], F, self.voix)
                 for (i, x), f in zip(lot2, F): r = OREILLE.cale(f, atelier.mots(x), self.langue); (self.D / f"voix/{i}.json").write_text(json.dumps(dict(dit=x, **r), ensure_ascii=False), encoding="utf-8"); self.dit(e="voix", i=i, **r)
-            except Exception as x: self.dit(e="souci", m=f"voix : {x}")
+                for i, _ in lot2: self.pannes.pop(i, None)
+            except Exception as x: self.pannes |= {i: str(x) for i, _ in lot2}; self.dit(e="souci", m=f"voix : {x}")
             for _ in lot: self.Q.task_done()
 
 
@@ -355,6 +356,8 @@ COUVERTURES = """Le téléphone affiche les vidéos de la personne. Ajoute juste
 
 
 # ── le direct : ce que Claude fait par le connecteur (usine/mcp.py) arrive dans la page ouverte, au moment où il le fait
+SANS_VOIX = "Cette vidéo n'a pas de voix. Dites-le à la personne avant d'exporter. Pour la réparer : relancer l'installation. Le détail : "
+MAC = " Sur Mac, si une fenêtre demande d'ouvrir Google Chrome, cliquez sur « Ouvrir », puis recommencez."
 class Direct:
     def __init__(self): self.pages, self.v, self.R, self.k, self.film, self.cible, self.langue = [], threading.Lock(), {}, 0, None, None, "fr"
     def dit(self, **x):
@@ -369,14 +372,14 @@ class Direct:
         while not self.pages and time.time() - t < delai: time.sleep(.1)
         if not self.pages: raise RuntimeError(f"La page n'est pas ouverte. Ouvrez http://localhost:{PORT_REEL} dans un navigateur.")
         self.cible = self.pages[-1]
-    def demande(self, delai=60, **x):
+    def demande(self, delai=150, **x):          # un navigateur qui s'ouvre pour la première fois met plus d'une minute sur un ordinateur lent
         """Pose une question à la page et attend sa réponse : c'est elle qui dessine, donc elle qui sait."""
         with self.v: self.k += 1; c = str(self.k); self.R[c] = [threading.Event(), None]
         self.dit(cle=c, **x); q, t, n = self.cible, time.time(), 1
         while not (ok := self.R[c][0].wait(.5)) and time.time() - t < delai:      # la connexion de la page est tombée, ou l'ordre s'est perdu en route : on le redonne
             if self.pages and self.pages[-1] is not q and q not in self.pages or x.get("e") == "scene" and time.time() - t > 5 * n: self.dit(cle=c, **x); q, n = self.cible, n + 1
         r = self.R.pop(c)[1]
-        if not ok: raise RuntimeError("La page n'a pas répondu. Vérifiez qu'elle est ouverte et au premier plan.")
+        if not ok: raise RuntimeError("La page n'a pas répondu. Vérifiez qu'elle est ouverte et au premier plan." + (MAC if sys.platform == "darwin" else ""))
         return r
 
 
@@ -440,12 +443,20 @@ def pilote(d):
         if not 0 <= i <= f["n"]: raise RuntimeError(f"Il y a {f['n']} scènes ; la prochaine porte le numéro {f['n'] + 1}.")
         s = d["scene"]; s = json.loads(s) if isinstance(s, str) else s
         if not str(s.get("dit") or "").strip(): raise RuntimeError("Il manque « dit », la phrase prononcée.")
-        f["n"] = max(f["n"], i + 1); a = X.demande(20, e="scene", i=i, s=s); f["V"].ajoute(i, s["dit"]); return dict(numero=i + 1, a_corriger=a) | ({"objets": r} if q == "scene" and d.get("objets3d") else {})
-    if q == "terminer": X.dit(e="compte", n=f["n"]); f["V"].fini(); return X.demande(90, e="fin")
+        f["n"] = max(f["n"], i + 1); a = X.demande(e="scene", i=i, s=s); f["V"].ajoute(i, s["dit"]); return dict(numero=i + 1, a_corriger=a) | ({"objets": r} if q == "scene" and d.get("objets3d") else {})
+    if q == "terminer": X.dit(e="compte", n=f["n"]); f["V"].fini(); r = X.demande(e="fin"); return dict(r, sans_voix=SANS_VOIX + next(iter(f["V"].pannes.values()))) if f["V"].pannes and isinstance(r, dict) else r          # une vidéo muette ne passe pas pour une vidéo prête
     if q == "regarder":
-        r = X.demande(180 if d.get("objet") or d.get("scene") else 40, e="voir", objet=d.get("objet"), scene=d.get("scene"), temps=d.get("temps"))          # de près : l'objet sous quatre angles (« objet »), ou une scène en grand, temps par temps (« scene »)
-        if isinstance(r, dict): raise RuntimeError(r.get("erreur", "Rien à regarder."))
-        return dict(image=r)
+        pres = d.get("objet") or d.get("scene")          # de près : l'objet sous quatre angles (« objet »), ou une scène en grand, temps par temps (« scene »)
+        try: i = X.demande(240, e="voir", objet=d.get("objet"), scene=d.get("scene"), temps=d.get("temps")) or ""
+        except RuntimeError:
+            if pres: raise
+            i = ""
+        if isinstance(i, dict): raise RuntimeError(i.get("erreur", "Rien à regarder."))
+        if len(i) < 2000 and not pres:                # la page est trop lente, ou Safari rend une planche vide : l'atelier la dessine alors lui-même, comme pour l'export
+            r = atelier.solide("essai", f["nom"], capture_output=True, text=True, encoding="utf-8", errors="replace"); p = f["D"] / "sortie/essai.jpg"
+            if r.returncode or not p.exists(): raise RuntimeError((r.stdout + r.stderr).split("✗")[-1].strip()[-400:] or "La planche n'est pas sortie.")
+            i = "data:image/jpeg;base64," + base64.b64encode(p.read_bytes()).decode()
+        return dict(image=i)
     if q == "textes": (f["D"] / "sortie").mkdir(exist_ok=True); (f["D"] / "sortie/legende.txt").write_text(d.get("legende", "") + ("\n\n--- Message à ceux qui commentent\n" if f.get("langue", "fr") == "fr" else "\n\n--- Message to people who comment\n") + d.get("reponse", ""), encoding="utf-8"); X.dit(e="textes", legende=d.get("legende", ""), reponse=d.get("reponse", "")); return dict(ok=True)
     if q == "exporter":
         f["V"].fini(); time.sleep(1); forme = "atelier" if d.get("forme") == "atelier" else ""; exporter(dict(nom=f["nom"], forme=forme), lambda **x: X.dit(**(x | dict(e="exporte")))); return dict(fichier=str(f["D"] / ("sortie/ecran-a-filmer.mp4" if forme else "sortie/video-verticale.mp4")))
