@@ -470,5 +470,7 @@
  "Claude ne connaît pas encore l’usine ? Dans l’application Claude, onglet Code, ouvrez le dossier de l’usine, puis collez.": "Claude doesn't know the studio yet? In the Claude app, Code tab, open the studio folder, then paste.",
  "Copier la phrase": "Copy the sentence",
  "Je n’ai pas Claude": "I don't have Claude",
+ "l'image « {} » ne s'ouvre pas : elle est laissée de côté": "the image \"{}\" won't open: it is left out",
+ "Ce film dure {} minutes, sans doute à cause de la « duree » d'une scène. Au-delà de {}, le son ne tient plus dans la mémoire. Si c'est voulu, écrivez \"minutes_max\" dans usine/reglages.json.": "This film runs {} minutes, probably because of the \"duree\" of one scene. Past {}, the sound no longer fits in memory. If you meant it, set \"minutes_max\" in usine/reglages.json.",
  "Une vidéo se termine ; l'usine se ferme toute seule juste après, sauf si on lui demande autre chose entre-temps.": "A video is still finishing; the studio closes by itself right after, unless something else is asked in the meantime."
 }

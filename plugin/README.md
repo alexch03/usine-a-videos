@@ -2,7 +2,7 @@
 
 **You write one sentence. A vertical video edits itself in front of you.** The script, a spoken voice, 3D objects, music and captions, in 20 to 30 seconds, ready for Reels, TikTok and Shorts. Free, as many videos as you want, in English and in French.
 
-[Watch it in 3 minutes](https://kibernai.ch/usine/en?utm_source=plugin#comment): the install, the sentence, the finished video, and what it won't do.
+[Try it right now](https://atelier.kibernai.ch/?de=plugin&lang=en), even on a phone: type a topic, nothing to install, no account. [Watch it in 3 minutes](https://kibernai.ch/usine/en?utm_source=plugin#comment): the install, the sentence, the finished video, and what it won't do.
 
 ## Install
 

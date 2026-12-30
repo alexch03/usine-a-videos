@@ -3,7 +3,7 @@
 // En français, ce fichier ne change rien (seulement le petit bouton FR / EN). En anglais, il traduit ce qui est affiché, une fois au départ puis à chaque changement,
 // et dit au serveur la langue de la page. Les noms (scènes, tâches, types) restent français dans le code : seule leur apparence change.
 (() => {
-  const nav = (navigator.language || 'fr').toLowerCase().startsWith('en') ? 'en' : 'fr', ask = new URLSearchParams(location.search).get('lang');
+  const nav = (navigator.language || 'fr').toLowerCase().startsWith('en') ? 'en' : 'fr', q = new URLSearchParams(location.search), ask = q.get('lang') || q.get('langue');
   if (ask === 'fr' || ask === 'en') localStorage.usineLangue = ask;
   const L = window.UI_LANGUE = localStorage.usineLangue || nav; window.UI_EN = L == 'en';
   const bouton = Object.assign(document.createElement('button'), { type: 'button', id: 'langue', title: L == 'en' ? 'Langue / Language' : 'Language / Langue', innerHTML: L == 'en' ? '<b>EN</b> / FR' : '<b>FR</b> / EN' });

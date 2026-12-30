@@ -15,11 +15,12 @@ const melange = (a, b, u) => { const p = rvb(a), q = rvb(b); return hex(p.map((v
 const voile = (h, a) => `rgba(${rvb(h).join(',')},${a})`;
 const clarte = h => { const [r, v, b] = rvb(h).map(x => (x /= 255) <= .04045 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4); return .2126 * r + .7152 * v + .0722 * b };
 function couleurs(c = {}) {
-  ACCENT = (c.accent || '#FFC629').toUpperCase();
+  const C = (x, y) => /^#[0-9a-f]{6}$/i.test(x) ? x : y;      // une couleur, rien d'autre : un projet reçu de quelqu'un pouvait y mettre l'adresse d'une machine, et la page allait l'appeler (30.12.2026)
+  ACCENT = C(c.accent, '#FFC629').toUpperCase();
   ACCENT_CLAIR = ACCENT; while (clarte(ACCENT_CLAIR) < .3) ACCENT_CLAIR = melange(ACCENT_CLAIR, BLANC, .15);
   SUR_ACCENT = clarte(ACCENT) > .24 ? ENCRE : BLANC;
-  LUEUR = c.lueur || melange(ACCENT, '#000000', .18);
-  NUIT = c.nuit || melange(ACCENT, '#050505', .93); PAPIER = c.papier || '#FBF7EC';
+  LUEUR = C(c.lueur, melange(ACCENT, '#000000', .18));
+  NUIT = C(c.nuit, melange(ACCENT, '#050505', .93)); PAPIER = C(c.papier, '#FBF7EC');
 }
 
 // ── dessin

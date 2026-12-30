@@ -8,6 +8,8 @@
 
 <p align="center"><i>Cette montre n'existe pas. Elle est décrite pièce par pièce dans un fichier texte, et dessinée en direct dans le navigateur.</i></p>
 
+**[Essayez-la tout de suite](https://atelier.kibernai.ch/?de=github&lang=fr)**, même sur un téléphone : vous tapez un sujet, la vidéo se monte sous vos yeux. Rien à installer, aucun compte.
+
 **[Le tuto en 3 minutes](https://kibernai.ch/usine/?utm_source=github#comment)** : l'installation, la phrase, la vidéo finie, et ce que l'usine ne fait pas.
 
 ## Commencer

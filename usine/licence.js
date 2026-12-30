@@ -54,5 +54,6 @@
   HTMLDialogElement.prototype.showModal = function () { if (this.id == 'serie' && E.plus === false) return void ouvrir({ raison: 'serie' }); return ouvreDialogue.call(this) };
   $('voix')?.addEventListener('change', e => { if (!E.plus && voixPlus.includes(e.target.value)) { marqueVoix(); ouvrir({ raison: 'voix' }) } });
   rafraichit(); window.Licence = { ouvrir, rafraichit, versAchat };
+  if ($('voix')) new MutationObserver(marqueVoix).observe($('voix'), { childList: true });          // la liste des voix peut arriver après la clé : les « + » se posent quand même
   new MutationObserver(() => rafraichit()).observe($('tsortie'), { childList: true, characterData: true, subtree: true });   // après un export : la ligne sous la vidéo
 })();

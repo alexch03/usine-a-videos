@@ -35,10 +35,35 @@ def stop(message):
     sys.exit("\n✗ " + message)
 
 
+def sans_liens(d):
+    """Un dossier de film reçu de quelqu'un peut contenir des liens vers ailleurs : l'usine écrirait, ou effacerait, à travers. On retire le lien, jamais ce qu'il montre, et on le dit (30.12.2026)."""
+    for e in os.scandir(d):
+        try:
+            if e.is_symlink() or getattr(e.stat(follow_symlinks=False), "st_reparse_tag", 0) == 0xA0000003:          # le second : une « jonction » de Windows
+                os.unlink(e.path)
+                print(f"⚠ « {e.name} » menait hors du dossier du film : le lien est retiré, ce qu'il montrait n'a pas bougé. Pour garder ces images, copiez-les dans le dossier.", flush=True)
+            elif e.is_dir(follow_symlinks=False):
+                sans_liens(e.path)
+        except FileNotFoundError:                # un autre morceau du même film vient de le faire
+            pass
+
+
+def adresse(nom):
+    """Le nom d'une image, tel que le navigateur doit le lire. « photo #1.png » ne s'ouvrait pas, et « http:… » partait chercher une autre machine (30.12.2026)."""
+    return re.sub(r"[%#?:]", lambda m: f"%{ord(m[0]):02X}", nom)
+
+
+def trop_long(s):
+    """Le son d'un film tient tout entier dans la mémoire : 1 Go toutes les onze minutes. Un film d'une heure est presque toujours une « duree » mal écrite (3000 pour 3) : mieux vaut le dire que bloquer l'ordinateur. Rend la phrase à dire, ou rien."""
+    f = ICI / "usine/reglages.json"; m = (json.loads(f.read_text(encoding="utf-8")).get("minutes_max") if f.exists() else 0) or 30
+    return f"Ce film dure {s / 60:.0f} minutes, sans doute à cause de la « duree » d'une scène. Au-delà de {m}, le son ne tient plus dans la mémoire. Si c'est voulu, écrivez \"minutes_max\" dans usine/reglages.json." if s > m * 60 else ""
+
+
 def dossier(nom):
     d = FILMS / nom
     if not (d / "film.json").exists():
         stop(f"Pas de film « {nom} ». Films présents : {', '.join(sorted(p.parent.name for p in FILMS.glob('*/film.json'))) or 'aucun'}. Pour en créer un : python atelier.py nouveau {nom} --modele conseil (ou service, annonce, produit --photo votre-photo.png)")
+    sans_liens(d)
     return d
 
 
@@ -117,8 +142,8 @@ def ecrire_donnees(nom):
     im = d / "images"
     im.mkdir(exist_ok=True)
     sequences(im)
-    suites = {p.name: [f"{p.name}/{q.name}" for q in sorted(p.iterdir()) if q.suffix.lower() in IMAGES] for p in sorted(im.iterdir()) if p.is_dir()}
-    photos = {p.stem: p.name for p in sorted(im.iterdir()) if p.suffix.lower() in IMAGES}
+    suites = {p.name: [adresse(p.name) + "/" + adresse(q.name) for q in sorted(p.iterdir()) if q.suffix.lower() in IMAGES] for p in sorted(im.iterdir()) if p.is_dir()}
+    photos = {p.stem: adresse(p.name) for p in sorted(im.iterdir()) if p.suffix.lower() in IMAGES}
     v = d / "voix.json"
     textes = [m for s in F.get("scenes", []) for m in mots(s.get("dit", ""))]
     bonne = lambda: v.exists() and (d / "voix.wav").exists() and [m for m, _, _ in json.loads(v.read_text(encoding="utf-8"))["mots"]] == textes
@@ -142,7 +167,8 @@ def sequences(im):
             continue
         shutil.rmtree(o, ignore_errors=True)
         o.mkdir()
-        ffmpeg("-i", f, "-t", 12, "-an", "-vf", f"fps={IPS},scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920", "-q:v", 4, o / "%04d.jpg")
+        # une vidéo, pas une liste de lecture déguisée en .mp4 : elle ferait ouvrir d'autres fichiers à FFmpeg
+        ffmpeg("-format_whitelist", "mov,matroska,webm,avi,mpegts,mpeg,asf,flv,ogg,gif", "-i", f, "-t", 12, "-an", "-vf", f"fps={IPS},scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920", "-q:v", 4, o / "%04d.jpg")
         print(f"✓ {f.name} : {len(list(o.iterdir()))} images")
 
 
@@ -718,6 +744,8 @@ def film(a):
         n, g, etat = page(p, a.nom, "large" if a.large else "vertical")
         garde.vivant("contrôle des scènes")
         P = g.evaluate("PLAN")
+        if x := trop_long(P["CONS"] + P["DUR"]):
+            stop(x)
         avis = etat["avis"] + controle_page(g, garde) + oublis(F)
         avance = P["CONS"] if forme == "studio" else 0
         poses, delai, leger = finesse(g, garde, round((avance + P["DUR"]) * IPS), ensemble)
@@ -839,7 +867,7 @@ def outil(a):
 
 def paquet(a):
     """Le fichier à livrer à un client : le programme, sans nos essais ni nos films."""
-    f = Path(a.sortie or ICI.parent / "usine-a-videos.zip"); dehors = ("vente", "essais", "gratuit", "regles", "usine/voix_qwen.py", "blender/portable.py", "outils", ".gitignore", ".github")
+    f = Path(a.sortie or ICI.parent / "usine-a-videos.zip"); dehors = ("vente", "enligne", "essais", "gratuit", "regles", "usine/voix_qwen.py", "blender/portable.py", "outils", ".gitignore", ".github")
     subprocess.run(["git", "archive", "--format=zip", "--prefix=usine-a-videos/", "-o", str(f), "HEAD", "--", ".", *[f":(exclude){x}" for x in dehors]], cwd=ICI, check=True); print(f"✓ {f}  {f.stat().st_size / 1e6:.0f} Mo")
 
 

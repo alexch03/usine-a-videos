@@ -4,6 +4,8 @@ You give a topic. The studio writes the video, edits it, makes it speak, and han
 
 The voice is a real English voice (Pocket TTS, by Kyutai, model under CC BY 4.0) that runs on your computer: no graphics card, no account, no API key.
 
+**[Try it right now](https://atelier.kibernai.ch/?de=github&lang=en)**, even on a phone: type a topic and the video builds itself in front of you. Nothing to install, no account.
+
 **[Watch it in 3 minutes](https://kibernai.ch/usine/en?utm_source=github#comment)**: the install, the sentence, the finished video, and what it won't do.
 
 ## The easiest way: one sentence to Claude

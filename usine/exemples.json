@@ -1,0 +1,853 @@
+{
+ "fr": [
+  {
+   "recette": "voyage",
+   "sujet": "une montre",
+   "mots": "montre horloge bijou",
+   "heros": "montre",
+   "texte": [
+    "Vous la regardez tous les jours. Jamais dedans.",
+    "Approchez. Une vitre. Deux aiguilles. Et derrière, des dents qui se poussent.",
+    "On referme. Elle repart. Comme si de rien n'était.",
+    "Un vélo, une horloge, un moulin : des roues qui se tiennent la main.",
+    "On croit qu'elle mesure le temps. Elle compte seulement des petits coups.",
+    "Un ressort qui se détend devient une heure exacte.",
+    "Commentez MONTRE : au poignet, ou dans un tiroir ?"
+   ]
+  },
+  {
+   "recette": "dedans",
+   "sujet": "le grille-pain",
+   "mots": "grille toast electromenager",
+   "heros": "grillepain",
+   "texte": [
+    "Vous avez un grille-pain. Vous n'avez jamais regardé dedans.",
+    "Un fil qui rougit. Un ressort qui pousse. Un aimant qui retient.",
+    "L'aimant, c'est lui le patron. Plus de courant ? Il lâche tout.",
+    "Le pain descend, l'aimant l'attrape, le fil chauffe, et hop.",
+    "La porte de votre frigo fait pareil : un aimant, et ça tient.",
+    "Commentez PAIN : à peine doré, ou presque brûlé ?"
+   ]
+  },
+  {
+   "recette": "dedans",
+   "sujet": "ma pizzeria",
+   "mots": "pizz italien",
+   "heros": "pizza",
+   "texte": [
+    "Notre pizza a l'air toute simple. C'est fait exprès.",
+    "Une pâte qui lève. Une tomate qui mijote. Un fromage qui file.",
+    "Le plus long, c'est la pâte. Elle, on ne la presse jamais.",
+    "Tout se retrouve au four, et ça sent jusque dans la rue.",
+    "Ce soir, vous rentrez tard. Vous savez déjà ce que vous voulez manger.",
+    "Commentez PIZZA et dites-nous laquelle vous prenez."
+   ]
+  },
+  {
+   "recette": "tension",
+   "sujet": "pourquoi le chat pousse les verres",
+   "mots": "chat chaton felin",
+   "heros": "chat",
+   "texte": [
+    "Votre chat pousse un verre. Il vous regarde. Et il continue.",
+    "Vous vous dites : il le fait pour m'embêter.",
+    "Non. Un chat ne prépare pas de vengeance.",
+    "Alors, il joue ? Sa patte tâte, ses yeux suivent ce qui tombe.",
+    "Il s'ennuie, c'est tout ? Pas seulement.",
+    "Regardez bien : juste avant de pousser, il vérifie que vous êtes là.",
+    "Commentez CHAT : le vôtre, il a cassé quoi ?"
+   ]
+  },
+  {
+   "recette": "tension",
+   "sujet": "mon salon de coiffure",
+   "mots": "coiff cheveu barbier barber",
+   "heros": "ciseaux",
+   "texte": [
+    "Vous sortez de chez le coiffeur. C'est parfait. Le lendemain, plus rien.",
+    "Vous vous dites : ce sont mes cheveux.",
+    "Non. Hier, c'étaient les mêmes.",
+    "Alors, le produit ? Un peu. Le séchoir ? Un peu plus.",
+    "Ce n'est pas le prix du flacon. C'est le geste.",
+    "Regardez la main du coiffeur : elle passe toujours avant l'air chaud.",
+    "Commentez COIFFURE : tête en haut, ou tête en bas ?"
+   ]
+  },
+  {
+   "recette": "pari",
+   "sujet": "courir sous la pluie",
+   "mots": "pluie meteo orage parapluie",
+   "heros": "parapluie",
+   "texte": [
+    "Il pleut. Vous n'avez rien sur la tête. Vous courez, ou vous marchez ?",
+    "Courir : la pluie arrive de face. Marcher : elle tombe sur la tête.",
+    "Courir, c'est mieux. Enfin, presque toujours.",
+    "La tête prend des gouttes tant que vous êtes dehors. Le ventre, lui, ramasse celles de devant.",
+    "Moins de temps dehors, moins d'eau : courez.",
+    "Au prochain orage, regardez l'arrêt de bus. Vous saurez qui a raison.",
+    "Commentez PLUIE : plutôt capuche, ou parapluie ?"
+   ]
+  },
+  {
+   "recette": "pari",
+   "sujet": "ma boulangerie",
+   "mots": "boulang croissant pain patiss viennois",
+   "heros": "croissant",
+   "texte": [
+    "Deux croissants, même vitrine. Lequel sort du four ?",
+    "Le premier brille. Le deuxième fait des miettes.",
+    "Celui qui brille ? Presque. Mais non.",
+    "Le beurre fond, l'eau s'échappe, les couches se décollent une par une.",
+    "Un croissant tout frais se reconnaît au bruit.",
+    "Demain matin, écoutez avant de goûter.",
+    "Commentez CROISSANT : vous le trempez, ou jamais ?"
+   ]
+  },
+  {
+   "recette": "erreur",
+   "sujet": "arroser ses plantes",
+   "mots": "plante jardin arros potager pepini paysag tondeuse gazon",
+   "heros": "plante",
+   "texte": [
+    "Vous aimez vos plantes. Alors vous arrosez. Et encore un peu.",
+    "Oubliez le petit verre de chaque jour. Touchez d'abord la terre.",
+    "Trop d'eau : la racine étouffe. La feuille jaunit. Le pot sent mauvais.",
+    "Un doigt dans la terre. Sèche ? Arrosez. Collante ? Attendez.",
+    "La plante triste redevient une plante qui pousse.",
+    "Une plante a soif bien moins souvent que vous.",
+    "Commentez PLANTE : vous en avez sauvé combien ?"
+   ]
+  },
+  {
+   "recette": "erreur",
+   "sujet": "coach sportif",
+   "mots": "sport coach muscu fitness gym entrain running courir yoga",
+   "heros": "haltere",
+   "texte": [
+    "Lundi, vous commencez très fort. Jeudi, vous ne commencez plus.",
+    "Laissez tomber la séance parfaite. Prenez-en une courte.",
+    "Trop long : on repousse. Trop dur : on a mal. Tout seul : on arrête.",
+    "Des baskets près de la porte. Une heure fixe. Quelqu'un qui vous attend.",
+    "Le lundi héroïque devient une semaine normale.",
+    "La meilleure séance, c'est celle que vous faites.",
+    "Commentez SPORT : le matin, le soir, ou jamais ?"
+   ]
+  },
+  {
+   "recette": "garder",
+   "sujet": "faire sa valise",
+   "mots": "valise voyage hotel vacance avion bagage gite airbnb",
+   "heros": "valise",
+   "texte": [
+    "Ce soir, votre valise se ferme sans vous asseoir dessus.",
+    "D'abord, roulez les t-shirts. Serrés, comme un journal.",
+    "Ensuite, les chaussettes dans les chaussures, et les chaussures côté roulettes.",
+    "Enfin, la veste en dernier, pliée autour de tout le reste.",
+    "Rouler. Remplir. Envelopper.",
+    "Gardez ça pour la veille du départ, quand plus personne ne réfléchit.",
+    "Commentez VALISE : la veille, ou le matin même ?"
+   ]
+  },
+  {
+   "recette": "garder",
+   "sujet": "mon garage auto",
+   "mots": "garage auto voiture mecani permis conduire moto",
+   "heros": "voiture",
+   "texte": [
+    "Un bruit dans la voiture ? Vous saurez quoi dire au garage.",
+    "Notez d'abord quand il arrive : au freinage, en virage, au démarrage.",
+    "Ensuite, filmez-le avec le téléphone. Le son suffit.",
+    "Enfin, roulez à deux. Une oreille de plus trouve mieux le côté.",
+    "Quand. Quel bruit. De quel côté.",
+    "Gardez ces trois mots pour le jour où elle fera clac.",
+    "Commentez VOITURE : elle fait quel bruit, la vôtre ?"
+   ]
+  },
+  {
+   "recette": "avantapres",
+   "sujet": "les photos de vacances",
+   "mots": "souvenir album cadre",
+   "heros": "telephone",
+   "texte": [
+    "Vos photos de vacances dorment dans le téléphone depuis l'été.",
+    "Avant, on les cherche. Après, on les regarde.",
+    "Quelques photos choisies. Un cadre. Un mur que l'on voit du lit.",
+    "Vous dites : je trierai plus tard. Plus tard, il y en aura le double.",
+    "Une image perdue devient un souvenir de tous les jours.",
+    "Une photo que personne ne voit, c'est une photo pas prise.",
+    "Commentez PHOTO : laquelle irait sur votre mur ?"
+   ]
+  },
+  {
+   "recette": "avantapres",
+   "sujet": "mon service de ménage",
+   "mots": "menage nettoy proprete pressing conciergerie lavage",
+   "heros": "maison",
+   "texte": [
+    "Samedi matin. Du soleil dehors. Et vous, avec l'aspirateur.",
+    "Avant, le samedi part en ménage. Après, il part au marché.",
+    "Le sol est fait. La cuisine brille. Le lit sent le propre.",
+    "Vous dites : ce n'est pas si long. Comptez tous vos samedis.",
+    "Une corvée devient une clé que l'on confie.",
+    "Vous rentrez, et c'est déjà propre.",
+    "Commentez MÉNAGE : quelle pièce en premier ?"
+   ]
+  },
+  {
+   "recette": "pari",
+   "sujet": "pourquoi le café réveille",
+   "mots": "cafe cafeine expresso torref barista reveil",
+   "heros": "tasse",
+   "texte": [
+    "Vous êtes fatigué. Vous buvez un café. Il vous donne de l'énergie, ou pas ?",
+    "Soit il recharge la pile. Soit il cache la fatigue.",
+    "Il recharge ? Presque. Mais non.",
+    "La fatigue est un message. Il cherche sa place dans la tête, et le café s'y assoit avant lui.",
+    "Le café n'enlève pas la fatigue. Il lui prend sa chaise.",
+    "Ce soir, vous saurez pourquoi elle revient d'un coup.",
+    "Commentez CAFÉ : noir, au lait, ou jamais ?"
+   ]
+  },
+  {
+   "recette": "pari",
+   "sujet": "la Lune sans la Terre",
+   "mots": "lune terre espace planete soleil etoile univers astro gravite",
+   "heros": "lune",
+   "texte": [
+    "Cette nuit, la Terre disparaît. Que fait la Lune ?",
+    "Elle tombe ? Ou elle s'envole ?",
+    "Elle tombe : presque tout le monde le dit. Et non.",
+    "La Terre la tient, comme une main tient une ficelle. La main s'ouvre. La ficelle part tout droit.",
+    "La Lune continue toute seule, autour du Soleil.",
+    "Ce soir, levez les yeux : elle ne flotte pas, elle file.",
+    "Commentez LUNE : vous auriez dit quoi ?"
+   ]
+  },
+  {
+   "recette": "garder",
+   "sujet": "le vélo en ville",
+   "mots": "velo cycl bike trottinette pedal",
+   "heros": "velo",
+   "texte": [
+    "Un vélo qui roule mieux ce soir, sans rien acheter.",
+    "D'abord, pincez le pneu. Il s'écrase sous le pouce ? Gonflez.",
+    "Ensuite, la chaîne : un chiffon, une goutte d'huile, et on essuie.",
+    "Enfin, le guidon. Serrez le frein, poussez : rien ne doit bouger.",
+    "Le pneu. La chaîne. Le frein.",
+    "À faire le dimanche soir, avant la ville du lundi.",
+    "Commentez VÉLO : le vôtre a quel nom ?"
+   ]
+  },
+  {
+   "recette": "dedans",
+   "sujet": "le football",
+   "mots": "foot ballon basket match gardien equipe rugby",
+   "heros": "ballon",
+   "texte": [
+    "Vous avez tapé dans un ballon toute votre vie. Vous n'avez jamais vu dedans.",
+    "Une vessie qui gonfle. Une toile qui serre. Une peau qui brille.",
+    "La plus maligne, c'est la toile. Sans elle, le ballon part en œuf.",
+    "Le pied écrase, l'air pousse, la toile rend tout, et ça file.",
+    "Vos baskets font pareil : elles s'écrasent, et elles vous relancent.",
+    "Commentez BALLON : plutôt gardien, ou plutôt devant ?"
+   ]
+  },
+  {
+   "recette": "tension",
+   "sujet": "mon chien",
+   "mots": "chien chiot toutou veterin toilett animal animaux",
+   "heros": "chien",
+   "texte": [
+    "Votre chien penche la tête quand vous parlez. Vous craquez. Il le sait ?",
+    "Vous vous dites : il veut être mignon.",
+    "Non. Il le fait aussi pour un bruit, derrière une porte.",
+    "Alors, il écoute ? Une oreille monte, l'autre cherche d'où ça vient.",
+    "Ce n'est pas qu'une histoire d'oreilles.",
+    "Dites le nom de son jouet. Regardez bien : il penche, puis il cherche.",
+    "Commentez CHIEN : quel mot le fait pencher, le vôtre ?"
+   ]
+  },
+  {
+   "recette": "garder",
+   "sujet": "mieux dormir",
+   "mots": "dormir sommeil insomnie lit literie nuit matelas",
+   "heros": "lit",
+   "texte": [
+    "Ce soir, vous éteignez, et vous dormez. Enfin, presque tout de suite.",
+    "D'abord, le téléphone dort ailleurs. Dans la cuisine, écran contre la table.",
+    "Ensuite, la fenêtre : un peu d'air frais, même en hiver.",
+    "Enfin, la tête pleine : écrivez demain sur un papier, et fermez-le.",
+    "Le téléphone. L'air. Le papier.",
+    "À faire quand la journée tourne encore dans la tête.",
+    "Commentez SOMMEIL : couche-tôt, ou couche-tard ?"
+   ]
+  },
+  {
+   "recette": "erreur",
+   "sujet": "le trac avant de parler en public",
+   "mots": "trac public parler stress oral reunion presentation entretien confiance timid peur",
+   "heros": "micro",
+   "texte": [
+    "Vous allez parler devant des gens. Vos mains tremblent. Vous les cachez.",
+    "Arrêtez de lutter contre le trac. Donnez-lui quelque chose à faire.",
+    "Le cœur tape. Le souffle monte. La voix part trop vite.",
+    "Posez les pieds. Soufflez longtemps. Regardez une seule personne.",
+    "Une salle entière devient une personne qui vous écoute.",
+    "Le trac ne part pas. Il passe derrière vous.",
+    "Commentez TRAC : c'était où, votre pire ?"
+   ]
+  },
+  {
+   "recette": "erreur",
+   "sujet": "mon salon de tatouage",
+   "mots": "tatou tattoo piercing",
+   "heros": "coeur",
+   "texte": [
+    "Vous avez trouvé un tatouage en photo. Vous voulez le même. Demain.",
+    "Oubliez la photo une minute. Regardez d'abord votre bras.",
+    "Un bras tourne. Une épaule s'arrondit. Un poignet plie.",
+    "On pose le dessin sur la peau. On bouge. On recule. On recommence.",
+    "L'image de quelqu'un d'autre devient la vôtre.",
+    "Un bon tatouage se regarde en mouvement.",
+    "Commentez TATOUAGE : premier, ou déjà le suivant ?"
+   ]
+  },
+  {
+   "recette": "avantapres",
+   "sujet": "mon agence immobilière",
+   "mots": "immobil appartement maison agence louer location acheter logement courtier demenag",
+   "heros": "maison",
+   "texte": [
+    "Vous avez vu l'appartement en photo. Il était grand, sur la photo.",
+    "Avant, on visite avec les yeux. Après, on visite avec les oreilles.",
+    "On ouvre la fenêtre. On fait couler l'eau. On se tait un instant.",
+    "Vous dites : je le sentirai tout de suite. Vous sentirez surtout la peinture fraîche.",
+    "Une visite de plus devient une clé dans votre poche.",
+    "On n'achète pas des mètres carrés. On achète ses dimanches.",
+    "Commentez MAISON : balcon, ou jardin ?"
+   ]
+  },
+  {
+   "recette": "garder",
+   "sujet": "ma boutique de fleurs",
+   "mots": "fleur bouquet rose floral",
+   "heros": "rose",
+   "texte": [
+    "Votre bouquet peut tenir plus longtemps que la dispute.",
+    "D'abord, recoupez les tiges. En biais, avec un vrai couteau.",
+    "Ensuite, enlevez les feuilles qui trempent. Ce sont elles qui salissent l'eau.",
+    "Enfin, changez l'eau, et gardez le vase loin des fruits.",
+    "Couper. Effeuiller. Changer l'eau.",
+    "À faire en rentrant, avant d'enlever le manteau.",
+    "Commentez FLEUR : pour elle, pour lui, ou pour vous ?"
+   ]
+  },
+  {
+   "recette": "erreur",
+   "sujet": "mon studio de photographe",
+   "mots": "photo mariage portrait studio video film cinema",
+   "heros": "camera",
+   "texte": [
+    "On vous prend en photo. Vous souriez. Trop tôt.",
+    "Oubliez le sourire. Pensez à quelqu'un qui vous fait rire.",
+    "La bouche sourit seule. Les épaules montent. Les yeux s'ennuient.",
+    "Soufflez. Regardez à côté. Revenez au dernier moment.",
+    "Une photo pour faire plaisir devient une photo que l'on garde.",
+    "La bonne image arrive juste après la pose.",
+    "Commentez PHOTO : vous fuyez l'objectif, ou vous le cherchez ?"
+   ]
+  },
+  {
+   "recette": "avantapres",
+   "sujet": "ma boutique de vêtements",
+   "mots": "vetement mode robe habit boutique magasin friperie couture chaussure sneaker",
+   "heros": "basket",
+   "texte": [
+    "Votre armoire est pleine. Et ce matin, vous n'avez rien à vous mettre.",
+    "Avant, on achète une pièce. Après, on achète une tenue.",
+    "Une veste qui va avec tout. Un pantalon qui tombe bien. Des chaussures que l'on oublie.",
+    "Vous dites : je le mettrai un jour. Regardez l'étiquette, elle y est encore.",
+    "Une pile de tissu devient une tenue que l'on attrape les yeux fermés.",
+    "Le bon vêtement, c'est celui qui ne reste pas sur le cintre.",
+    "Commentez TENUE : noir, ou couleur ?"
+   ]
+  },
+  {
+   "recette": "tension",
+   "sujet": "mon restaurant",
+   "mots": "restau brasserie bistro the cuisine chef traiteur bar vin cave sushi kebab",
+   "heros": "bouteille",
+   "texte": [
+    "Vous entrez dans un restaurant. Vous savez déjà si vous allez revenir.",
+    "Vous vous dites : c'est l'assiette qui décide.",
+    "Non. Elle n'est pas encore arrivée.",
+    "Alors, le décor ? Une lumière douce, une table qui ne bouge pas.",
+    "Ce n'est pas la lampe non plus.",
+    "Écoutez la salle : dans les bons endroits, on entend les rires avant les couverts.",
+    "Commentez TABLE : près de la fenêtre, ou au fond ?"
+   ]
+  },
+  {
+   "recette": "dedans",
+   "sujet": "mon food truck de burgers",
+   "mots": "burger food truck snack sandwich frite tacos",
+   "heros": "burger",
+   "texte": [
+    "Vous le mangez trop vite. Vous n'avez jamais regardé dedans.",
+    "Un pain qui croustille. Une viande qui chante. Un fromage qui coule.",
+    "Le plus important, c'est le pain. S'il lâche, tout part sur la chemise.",
+    "La sauce colle, la salade craque, le fromage tient l'ensemble.",
+    "Comme une bonne équipe : chacun sa place, personne ne dépasse.",
+    "Commentez BURGER : avec, ou sans cornichon ?"
+   ]
+  },
+  {
+   "recette": "avantapres",
+   "sujet": "peintre en bâtiment",
+   "mots": "peint plomb electric artisan renov chantier travaux mur menuis batiment toit carrel chauffag",
+   "heros": "pinceau",
+   "texte": [
+    "Ce mur, vous ne le voyez plus. Vos invités, si.",
+    "Avant, on le repeint un jour. Après, on le regarde tous les jours.",
+    "On bouche les trous. On ponce. On protège le sol. Et là seulement, on peint.",
+    "Vous dites : je le ferai moi-même. Le pot attend au garage depuis le printemps.",
+    "Un mur fatigué devient la plus belle pièce.",
+    "La peinture, c'est la fin du travail. Pas le début.",
+    "Commentez MUR : blanc, ou vous osez ?"
+   ]
+  },
+  {
+   "recette": "erreur",
+   "sujet": "mon cabinet de massage",
+   "mots": "massage massotherap osteo physio kine dos spa beaute estheti bien-etre relax ongle maquill",
+   "heros": "main",
+   "texte": [
+    "Vous avez mal au dos. Alors vous étirez le dos.",
+    "Laissez le dos tranquille. Regardez d'abord vos épaules.",
+    "L'écran trop bas. La mâchoire serrée. Les épaules près des oreilles.",
+    "Posez les pieds. Soufflez. Laissez tomber les bras.",
+    "Une journée sur les épaules devient une soirée dans le canapé.",
+    "Le corps parle doucement, puis il insiste.",
+    "Commentez DOS : en haut, en bas, ou partout ?"
+   ]
+  },
+  {
+   "recette": "avantapres",
+   "sujet": "l'automatisation d'une petite entreprise",
+   "mots": "automat robot intelligence artificielle ia informatique site web logiciel application marketing client comptab",
+   "heros": "robot",
+   "texte": [
+    "Dimanche soir. Vous répondez encore à la même question d'un client.",
+    "Avant, vous copiez la réponse. Après, elle part toute seule.",
+    "Un message arrive. La machine le lit. Elle prépare. Vous relisez.",
+    "Vous dites : ça va plus vite à la main. Une fois, oui.",
+    "Un dimanche au bureau devient un dimanche.",
+    "La machine fait ce qui se répète. Vous faites le reste.",
+    "Commentez DIMANCHE : quelle tâche en premier ?"
+   ]
+  },
+  {
+   "recette": "dedans",
+   "sujet": "la guitare",
+   "mots": "guitar musiq piano chant concert groupe chanson violon instrument",
+   "heros": "guitare",
+   "texte": [
+    "Une guitare, c'est surtout du vide. Et c'est fait exprès.",
+    "Une corde qui tremble. Un chevalet qui transmet. Une table qui gonfle.",
+    "Le plus bavard, c'est l'air. C'est lui que vous entendez.",
+    "Le doigt tire, la corde tremble, le bois pousse l'air, et ça chante.",
+    "Chantez dans votre salle de bains : même idée, la pièce fait la caisse.",
+    "Commentez GUITARE : vous jouez, ou vous faites semblant ?"
+   ]
+  },
+  {
+   "recette": "erreur",
+   "sujet": "les enfants à table",
+   "mots": "enfant bebe parent ecole creche famille maman papa ado eleve prof cours",
+   "heros": "tasse",
+   "texte": [
+    "Votre enfant renverse son verre. Vous dites : fais attention.",
+    "Oubliez « fais attention ». Dites ce que la main doit faire.",
+    "Attention, ça ne montre rien. Le verre est au bord. La main est pressée.",
+    "Deux mains sur le verre. Pose-le au milieu. Doucement.",
+    "Un reproche devient un geste.",
+    "Un enfant suit mieux un geste qu'un mot.",
+    "Commentez VERRE : combien de cassés, chez vous ?"
+   ]
+  },
+  {
+   "recette": "erreur",
+   "sujet": "gérer son budget",
+   "mots": "budget argent epargn banque econom depens fin mois salaire",
+   "heros": "piece",
+   "texte": [
+    "Fin du mois. Vous ouvrez l'application de la banque. Avec un seul œil.",
+    "N'attendez pas ce qui reste. Mettez de côté le premier jour.",
+    "Le petit café. L'abonnement oublié. La livraison du dimanche.",
+    "Un virement le jour de la paie. Une liste avant les courses. Un abonnement en moins.",
+    "Ce qui reste devient ce que vous avez choisi.",
+    "L'argent que l'on ne voit pas, on ne le dépense pas.",
+    "Commentez BUDGET : plutôt fourmi, ou plutôt cigale ?"
+   ]
+  },
+  {
+   "recette": "garder",
+   "sujet": "une fondue réussie",
+   "mots": "fondue fromage recette cuisin raclette gateau chocolat dessert plat repas",
+   "heros": "gateau",
+   "texte": [
+    "Ce soir, une fondue qui file, sans grumeaux.",
+    "D'abord, l'ail. Frottez le caquelon, comme un crayon.",
+    "Ensuite, le vin chaud, et le fromage par poignées. Jamais d'un coup.",
+    "Enfin, tournez en huit. Toujours. Même si quelqu'un vous parle.",
+    "L'ail. Les poignées. Le huit.",
+    "À garder pour le premier soir de neige.",
+    "Commentez FONDUE : celui qui perd son pain, il fait quoi ?"
+   ]
+  },
+  {
+   "recette": "tension",
+   "sujet": "le téléphone",
+   "mots": "telephone ecran smartphone notification reseau instagram tiktok jeu video ordinateur",
+   "heros": "telephone",
+   "texte": [
+    "Vous prenez votre téléphone pour voir l'heure. Vous le reposez. L'heure ?",
+    "Vous vous dites : je n'ai aucune mémoire.",
+    "Non. Vous vous souvenez très bien de la vidéo du chat.",
+    "Alors, les notifications ? Un point rouge, un petit bruit.",
+    "Ce n'est pas seulement le bruit.",
+    "Regardez votre pouce : il descend avant que vous ayez décidé.",
+    "Commentez HEURE : vous l'avez regardée, là ?"
+   ]
+  }
+ ],
+ "en": [
+  {
+   "recette": "voyage",
+   "sujet": "a watch",
+   "mots": "watch clock jewel",
+   "heros": "montre",
+   "texte": [
+    "You look at it every day. Never inside.",
+    "Come closer. A pane of glass. Two hands. And behind them, teeth pushing teeth.",
+    "Close it. It starts again. As if nothing happened.",
+    "A bike, a clock, a mill: wheels holding hands.",
+    "You think it measures time. It only counts tiny knocks.",
+    "A spring letting go becomes the exact hour.",
+    "Comment WATCH: on your wrist, or in a drawer?"
+   ]
+  },
+  {
+   "recette": "dedans",
+   "sujet": "the toaster",
+   "mots": "toaster appliance",
+   "heros": "grillepain",
+   "texte": [
+    "You own a toaster. You have never looked inside.",
+    "A wire that glows. A spring that pushes. A magnet that holds.",
+    "The magnet is the boss. No power? It lets everything go.",
+    "Bread goes down, the magnet grabs it, the wire heats, and pop.",
+    "Your fridge door does the same: one magnet, and it stays shut.",
+    "Comment TOAST: barely golden, or almost burnt?"
+   ]
+  },
+  {
+   "recette": "dedans",
+   "sujet": "my pizza place",
+   "mots": "pizz italian",
+   "heros": "pizza",
+   "texte": [
+    "Our pizza looks simple. That is the point.",
+    "Dough that rises. Tomato that simmers. Cheese that stretches.",
+    "The slow part is the dough. Nobody rushes the dough.",
+    "It all meets in the oven, and the whole street can smell it.",
+    "Tonight, you get home late. You already know what you want.",
+    "Comment PIZZA and tell us which one you take."
+   ]
+  },
+  {
+   "recette": "tension",
+   "sujet": "why cats push glasses",
+   "mots": "cat cats kitten",
+   "heros": "chat",
+   "texte": [
+    "Your cat pushes a glass. It looks at you. And keeps pushing.",
+    "You think: it does this to annoy me.",
+    "No. Cats do not plan revenge.",
+    "So it is a game? The paw tests, the eyes follow the fall.",
+    "Just bored, then? Not only.",
+    "Look closely: right before the push, it checks that you are there.",
+    "Comment CAT: what did yours break?"
+   ]
+  },
+  {
+   "recette": "tension",
+   "sujet": "my hair salon",
+   "mots": "hair barber",
+   "heros": "ciseaux",
+   "texte": [
+    "You leave the salon. It is perfect. Next morning, gone.",
+    "You think: it is my hair.",
+    "No. Yesterday it was the same hair.",
+    "The product, then? A little. The dryer? A little more.",
+    "It is not the price of the bottle. It is the gesture.",
+    "Watch the stylist's hand: it always goes before the hot air.",
+    "Comment HAIR: head up, or head down?"
+   ]
+  },
+  {
+   "recette": "pari",
+   "sujet": "running in the rain",
+   "mots": "rain weather storm umbrella",
+   "heros": "parapluie",
+   "texte": [
+    "It rains. Nothing on your head. Do you run, or walk?",
+    "Run, and the rain hits your front. Walk, and it lands on your head.",
+    "Running is better. Well, almost always.",
+    "Your head catches drops as long as you are outside. Your chest picks up the ones ahead.",
+    "Less time outside, less water: run.",
+    "Next storm, watch the bus stop. You will know who is right.",
+    "Comment RAIN: hood, or umbrella?"
+   ]
+  },
+  {
+   "recette": "pari",
+   "sujet": "my bakery",
+   "mots": "baker bread croissant pastry",
+   "heros": "croissant",
+   "texte": [
+    "Two croissants, same window. Which one just left the oven?",
+    "The first one shines. The second one leaves crumbs.",
+    "The shiny one? Almost. But no.",
+    "Butter melts, water escapes, the layers lift one by one.",
+    "You can hear a fresh croissant.",
+    "Tomorrow morning, listen before you taste.",
+    "Comment CROISSANT: do you dip it, or never?"
+   ]
+  },
+  {
+   "recette": "erreur",
+   "sujet": "watering plants",
+   "mots": "plant garden water",
+   "heros": "plante",
+   "texte": [
+    "You love your plants. So you water them. And a bit more.",
+    "Forget the little glass every day. Touch the soil first.",
+    "Too much water: the root chokes. The leaf turns yellow. The pot smells.",
+    "One finger in the soil. Dry? Water. Sticky? Wait.",
+    "The sad plant becomes a plant that grows.",
+    "A plant gets thirsty far less often than you do.",
+    "Comment PLANT: how many have you saved?"
+   ]
+  },
+  {
+   "recette": "garder",
+   "sujet": "packing a suitcase",
+   "mots": "suitcase travel hotel holiday trip flight airbnb",
+   "heros": "valise",
+   "texte": [
+    "Tonight, your suitcase closes without you sitting on it.",
+    "First, roll the shirts. Tight, like a newspaper.",
+    "Then socks go inside shoes, and shoes go near the wheels.",
+    "Last, the jacket, folded around everything else.",
+    "Roll. Fill. Wrap.",
+    "Keep this for the night before, when nobody thinks straight.",
+    "Comment SUITCASE: the night before, or that morning?"
+   ]
+  },
+  {
+   "recette": "avantapres",
+   "sujet": "holiday photos",
+   "mots": "memor album frame",
+   "heros": "telephone",
+   "texte": [
+    "Your holiday photos have been asleep in your phone since summer.",
+    "Before, you search for them. After, you look at them.",
+    "A few good ones. A frame. A wall you see from bed.",
+    "You say: I will sort them later. Later, there will be twice as many.",
+    "A lost picture becomes an everyday memory.",
+    "A photo nobody sees is a photo nobody took.",
+    "Comment PHOTO: which one goes on your wall?"
+   ]
+  },
+  {
+   "recette": "pari",
+   "sujet": "why coffee wakes you up",
+   "mots": "coffee caffeine espresso barista wake",
+   "heros": "tasse",
+   "texte": [
+    "You are tired. You drink a coffee. Does it give you energy, or not?",
+    "Either it charges the battery. Or it hides the tiredness.",
+    "Charges the battery? Almost. But no.",
+    "Tiredness is a message. It looks for its seat in your head, and coffee sits down first.",
+    "Coffee does not remove tiredness. It takes its chair.",
+    "Tonight, you will know why it comes back all at once.",
+    "Comment COFFEE: black, milk, or never?"
+   ]
+  },
+  {
+   "recette": "pari",
+   "sujet": "the Moon without Earth",
+   "mots": "moon earth space planet sun star universe gravity",
+   "heros": "lune",
+   "texte": [
+    "Tonight, Earth disappears. What does the Moon do?",
+    "Does it fall? Or does it fly away?",
+    "It falls: almost everyone says so. And no.",
+    "Earth holds it, like a hand holds a string. The hand opens. The string goes straight.",
+    "The Moon keeps going, alone, around the Sun.",
+    "Look up tonight: it is not floating, it is racing.",
+    "Comment MOON: what did you say first?"
+   ]
+  },
+  {
+   "recette": "garder",
+   "sujet": "cycling in the city",
+   "mots": "bike cycl bicycle scooter",
+   "heros": "velo",
+   "texte": [
+    "A bike that rolls better tonight, without buying anything.",
+    "First, pinch the tire. It gives under your thumb? Pump it.",
+    "Then the chain: a rag, one drop of oil, and wipe it off.",
+    "Last, the handlebar. Squeeze the brake and push: nothing should move.",
+    "The tire. The chain. The brake.",
+    "Do it Sunday evening, before the city on Monday.",
+    "Comment BIKE: what is yours called?"
+   ]
+  },
+  {
+   "recette": "tension",
+   "sujet": "my dog",
+   "mots": "dog puppy vet groom animal pet",
+   "heros": "chien",
+   "texte": [
+    "Your dog tilts its head when you talk. You melt. Does it know?",
+    "You think: it wants to look cute.",
+    "No. It does the same for a noise behind a door.",
+    "So it listens? One ear goes up, the other looks for the sound.",
+    "It is not only about ears.",
+    "Say the name of its toy. Watch closely: it tilts, then it searches.",
+    "Comment DOG: which word makes yours tilt?"
+   ]
+  },
+  {
+   "recette": "avantapres",
+   "sujet": "my real estate agency",
+   "mots": "real estate house apartment rent property home realtor",
+   "heros": "maison",
+   "texte": [
+    "You saw the apartment in a photo. It was big, in the photo.",
+    "Before, you visit with your eyes. After, you visit with your ears.",
+    "Open the window. Run the water. Stay quiet for a moment.",
+    "You say: I will feel it right away. You will mostly smell fresh paint.",
+    "One more visit becomes a key in your pocket.",
+    "You do not buy square feet. You buy your Sundays.",
+    "Comment HOME: balcony, or garden?"
+   ]
+  },
+  {
+   "recette": "dedans",
+   "sujet": "my burger food truck",
+   "mots": "burger food truck sandwich fries taco",
+   "heros": "burger",
+   "texte": [
+    "You eat it too fast. You never looked inside.",
+    "A bun that crackles. A patty that sings. Cheese that runs.",
+    "The bun matters most. If it gives up, it all lands on your shirt.",
+    "Sauce sticks, lettuce snaps, cheese holds everybody together.",
+    "Like a good team: everyone has a place, nobody sticks out.",
+    "Comment BURGER: with, or without pickles?"
+   ]
+  },
+  {
+   "recette": "tension",
+   "sujet": "my restaurant",
+   "mots": "restaurant bistro kitchen chef bar wine catering sushi",
+   "heros": "bouteille",
+   "texte": [
+    "You walk into a restaurant. You already know if you will come back.",
+    "You think: the plate decides.",
+    "No. It has not arrived yet.",
+    "The decor, then? A soft light, a table that does not wobble.",
+    "It is not the lamp either.",
+    "Listen to the room: in good places, you hear laughter before the cutlery.",
+    "Comment TABLE: by the window, or in the back?"
+   ]
+  },
+  {
+   "recette": "avantapres",
+   "sujet": "my clothing store",
+   "mots": "cloth fashion dress store shop vintage shoes sneaker",
+   "heros": "basket",
+   "texte": [
+    "Your closet is full. And this morning, you have nothing to wear.",
+    "Before, you buy a piece. After, you buy an outfit.",
+    "A jacket that goes with everything. Pants that fall right. Shoes you forget about.",
+    "You say: I will wear it one day. Look at the tag, it is still there.",
+    "A pile of fabric becomes an outfit you grab with your eyes closed.",
+    "The right clothes never stay on the hanger.",
+    "Comment OUTFIT: black, or color?"
+   ]
+  },
+  {
+   "recette": "avantapres",
+   "sujet": "automation for a small business",
+   "mots": "automat robot ai artificial software website app marketing client",
+   "heros": "robot",
+   "texte": [
+    "Sunday evening. You are answering the same client question again.",
+    "Before, you copy the answer. After, it leaves on its own.",
+    "A message comes in. The machine reads it. It drafts. You check.",
+    "You say: it is faster by hand. Once, yes.",
+    "A Sunday at your desk becomes a Sunday.",
+    "The machine does what repeats. You do the rest.",
+    "Comment SUNDAY: which task goes first?"
+   ]
+  },
+  {
+   "recette": "erreur",
+   "sujet": "stage fright",
+   "mots": "stage fright speak public speech meeting interview stress shy fear confidence",
+   "heros": "micro",
+   "texte": [
+    "You are about to speak in front of people. Your hands shake. You hide them.",
+    "Stop fighting the nerves. Give them something to do.",
+    "The heart pounds. The breath climbs. The voice runs away.",
+    "Plant your feet. Breathe out slowly. Look at one person.",
+    "A whole room becomes one person listening to you.",
+    "The nerves do not leave. They step behind you.",
+    "Comment STAGE: where was your worst one?"
+   ]
+  },
+  {
+   "recette": "erreur",
+   "sujet": "my gym",
+   "mots": "sport coach fitness gym workout training running yoga",
+   "heros": "haltere",
+   "texte": [
+    "Monday, you start strong. Thursday, you do not start at all.",
+    "Drop the perfect workout. Take a short one.",
+    "Too long: you postpone. Too hard: it hurts. Alone: you stop.",
+    "Shoes by the door. A fixed hour. Someone waiting for you.",
+    "The heroic Monday becomes a normal week.",
+    "The best workout is the one you do.",
+    "Comment SPORT: morning, evening, or never?"
+   ]
+  },
+  {
+   "recette": "garder",
+   "sujet": "sleeping better",
+   "mots": "sleep insomnia bed night mattress",
+   "heros": "lit",
+   "texte": [
+    "Tonight, you turn off the light, and you sleep. Well, almost right away.",
+    "First, the phone sleeps elsewhere. In the kitchen, screen down.",
+    "Then the window: a little fresh air, even in winter.",
+    "Last, the busy head: write tomorrow on paper, and fold it.",
+    "The phone. The air. The paper.",
+    "For the evenings when the day keeps spinning.",
+    "Comment SLEEP: early bird, or night owl?"
+   ]
+  }
+ ]
+}
