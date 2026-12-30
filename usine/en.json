@@ -274,6 +274,8 @@
  "Votre signature sera sur vos prochaines vidéos.": "Your signature will be on your next videos.",
  "Vos prochaines vidéos n’auront aucune signature.": "Your next videos will have no signature.",
  "voix : {}": "voice: {}",
+ "contrôle : {}": "check: {}",
+ "cherche l’accroche": "looking for the hook",
  "scènes : {}": "scenes: {}",
  "texte : {}": "text: {}",
  "mouvement : {}": "motion: {}",
