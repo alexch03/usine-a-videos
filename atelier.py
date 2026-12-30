@@ -61,6 +61,15 @@ def mots(dit):
     return L
 
 
+def respire(s, x):
+    """Le dernier texte d'une scène reste au moins 0,8 s à l'écran : s'il tombe sur le dernier mot, la phrase d'après attend un peu (même règle dans moteur/plan.js)."""
+    p = (s.get("temps") or [{}])[-1]
+    simple = lambda m: re.sub(r"[^a-z0-9']", "", "".join(c for c in unicodedata.normalize("NFD", m.lower()) if unicodedata.category(c) != "Mn").replace("œ", "oe").replace("’", "'"))
+    mot, _, n = str(p.get("sur") or "").replace("’", "'").partition("#")
+    K = [k for k, m in enumerate(map(simple, mots(s.get("dit", "")))) if mot and p.get("ecrit") and simple(mot) in (m, m.split("'")[-1])][int(n or 1) - 1:]
+    return min(.45, max(0, .8 - (x["duree"] + .11 - x["mots"][K[0]][1]))) if K else 0
+
+
 def voix_des_scenes(d, F):
     """Les voix dites scène par scène (voix/<numéro>.wav et .json) mises bout à bout : voix.wav et voix.json, avec les mêmes instants que dans l'usine."""
     L = []
@@ -71,14 +80,14 @@ def voix_des_scenes(d, F):
         x = json.loads(j.read_text(encoding="utf-8"))
         if len(x.get("mots", [])) != len(mots(s.get("dit", ""))):
             return False
-        L.append((w, x, mots(s["dit"])))
+        L.append((w, x, mots(s["dit"]), respire(s, x)))
     if not L:
         return False
     import numpy as np
     from scipy.io import wavfile
     from scipy.signal import resample_poly
-    t, W, env, son48 = .12, [], [], np.zeros(int(48000 * (sum(x["duree"] + .16 for _, x, _ in L) + 1.2)), np.float32)
-    for w, x, m in L:
+    t, W, env, son48 = .12, [], [], np.zeros(int(48000 * (sum(x["duree"] + .16 + r for _, x, _, r in L) + 1.2)), np.float32)
+    for w, x, m, r in L:
         W += [[m[k], round(t + a, 3), round(t + b, 3)] for k, (_, a, b) in enumerate(x["mots"])]
         k0 = round(t / .03)
         env += [0] * (k0 + len(x["env"]) - len(env))
@@ -90,7 +99,7 @@ def voix_des_scenes(d, F):
         k = int(t * 48000)
         y = y[:max(0, len(son48) - k)]
         son48[k:k + len(y)] += y
-        t += x["duree"] + .16
+        t += x["duree"] + .16 + r
     wavfile.write(d / "voix.wav", 48000, son48)
     (d / "voix.json").write_text(json.dumps(dict(mots=W, env=env, duree=round(t, 3)), ensure_ascii=False), encoding="utf-8")
     return True

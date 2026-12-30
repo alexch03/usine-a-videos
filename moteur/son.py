@@ -10,6 +10,12 @@ h1 = lambda n: (np.sin(n * 127.1 + 11.7) * 43758.5453) % 1
 H = lambda m: 440 * 2 ** ((m - 69) / 12)
 
 
+def du_film(base, nom):
+    """Le fichier son qu'un film demande, s'il est bien dans son dossier. Un projet reçu de quelqu'un pourrait désigner un fichier de l'ordinateur ou une adresse du réseau : on le laisse de côté sans même aller voir."""
+    if re.search(r"[\\:\0]|^/|(^|/)\.\.(/|$)", nom := str(nom)): print(f"⚠ son laissé de côté, il n'est pas dans le dossier du film : {nom}", flush=True); return None
+    return base / nom
+
+
 def F(x, a, k="low"):
     return sosfilt(butter(2, a, k, fs=SR, output="sos"), x)
 
@@ -74,11 +80,12 @@ def fabriquer(D, voix, sortie, K):
         if D.get("ouverture") and K: o, _ = sf.read(voix.with_name("ouverture.wav")); v = np.concatenate([o if o.ndim == 1 else o.mean(1), v]); k0 -= round(len(o) * SR / s)      # la phrase dite pendant la construction finit là où le film commence
         v = F(resample_poly(v, SR, s) if s != SR else v, 85, "high"); v = v[:N - k0]; VX[k0:k0 + len(v)] = v; VX /= np.sqrt(np.mean(VX[np.abs(VX) > .02] ** 2)) / .14
     for x in D.get("extraits", []):              # le son propre d'une vidéo montrée dans le film : il parle à la place du narrateur, la musique s'efface dessous
-        y, r = sf.read(sortie.parent.parent / x["fichier"]); y = y if y.ndim == 2 else np.stack([y, y], 1); y = resample_poly(y, SR, r, axis=0) if r != SR else y; k0, n0 = int((K + x["a"]) * SR), int(x.get("de", 0) * SR); y = y[n0:n0 + int((x["b"] - x["a"]) * SR)][:max(0, N - k0)]
+        if not (f := du_film(sortie.parent.parent, x["fichier"])): continue
+        y, r = sf.read(f); y = y if y.ndim == 2 else np.stack([y, y], 1); y = resample_poly(y, SR, r, axis=0) if r != SR else y; k0, n0 = int((K + x["a"]) * SR), int(x.get("de", 0) * SR); y = y[n0:n0 + int((x["b"] - x["a"]) * SR)][:max(0, N - k0)]
         u = np.arange(len(y)) / SR; EX[k0:k0 + len(y)] += y * (np.minimum(1, u / .02) * np.minimum(1, (len(y) / SR - u) / .12).clip(0, 1))[:, None] * x.get("volume", 1)
     env = np.sqrt(F(VX ** 2, 6).clip(0)); d = (env / .08).clip(0, 1)[:, None]; fin = np.minimum(1, (FIN - np.arange(N) / SR) / .25).clip(0, 1)[:, None]
-    if D.get("fond"):                            # une vraie musique à la place de la pulsation fabriquée ici : elle tourne en boucle, plus bas dès que quelqu'un parle
-        y, r = sf.read(sortie.parent.parent / D["fond"]); y = y if y.ndim == 2 else np.stack([y, y], 1); y = resample_poly(y, SR, r, axis=0) if r != SR else y; y = np.tile(y, (-(-N // len(y)), 1))[:N]; MU = y / (np.sqrt(np.mean(y ** 2)) + 1e-9) * .14 * D.get("volume_fond", 1.6)
+    if D.get("fond") and (f := du_film(sortie.parent.parent, D["fond"])):      # une vraie musique à la place de la pulsation fabriquée ici : elle tourne en boucle, plus bas dès que quelqu'un parle
+        y, r = sf.read(f); y = y if y.ndim == 2 else np.stack([y, y], 1); y = resample_poly(y, SR, r, axis=0) if r != SR else y; y = np.tile(y, (-(-N // len(y)), 1))[:N]; MU = y / (np.sqrt(np.mean(y ** 2)) + 1e-9) * .14 * (1.6 if D.get("volume_fond") is None else D["volume_fond"])
     de = (np.sqrt(F(EX.mean(1) ** 2, 6).clip(0)) / .02).clip(0, 1)[:, None]
     m = (VX[:, None] * .85 + EX + MU * (.22 if D.get("musique", True) or D.get("fond") else 0) * (1 - .52 * d) * (1 - .96 * de) + BR * .40 * (1 - .35 * d)) * fin
     brut = sortie.with_name(sortie.stem + "-brut.wav"); sf.write(brut, np.tanh(m * 1.1) / 1.1, SR)

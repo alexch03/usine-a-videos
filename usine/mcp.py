@@ -8,13 +8,15 @@ OUTILS = [
     dict(name="nouvelle_video", description="Ouvre l'éditeur dans le navigateur et commence une vidéo. Donner « photos » (chemins de fichiers, le produit d'abord) OU « heros » (l'objet 3D du film : un nom fourni, ou un objet que vous décrivez dans « objets3d »).", inputSchema=dict(type="object", required=["sujet"], properties=dict(sujet=T, titre=T, marque=T, couleur=dict(type="string", description="#RRGGBB, vive"), objet=T, photos=LT, voix=dict(type="string", description="une voix de cet ordinateur (liste dans mode_emploi) ; sans rien, la plus vive"), heros=T, objets3d=dict(type="object", description="vos propres objets 3D, pièce par pièce ; format dans mode_emploi"), couvertures=dict(type="array", items=T, description="avec l'objet telephone : dix titres de vidéos de la chaîne"), langue=dict(type="string", description="« fr » (par défaut) ou « en » : la langue de la vidéo, de la voix et des textes à l'écran ; sans rien, déduite du sujet")))),
     dict(name="scene", description="Pose une scène dans l'éditeur, sous les yeux de la personne ; la voix la dit aussitôt. Sans « numero » : la suivante. Avec « numero » : remplace celle-là. Rend les défauts à corriger. Une scène par appel, dans l'ordre ; la dernière est de type « appel ».", inputSchema=dict(type="object", required=["scene"], properties=dict(numero=dict(type="integer", minimum=1), scene=dict(type="object", description="type, nom, dit, temps… (voir mode_emploi)"), objets3d=dict(type="object", description="facultatif : des objets 3D du film à remplacer en même temps (voir « objet »)")))),
     dict(name="objet", description="Corrige un objet 3D que vous avez décrit (« objets3d »), sans refaire le film : il remplace celui du même nom dans la vidéo ouverte, la page le redessine aussitôt, film.json le garde. Rend les défauts de l'objet (forme ou matière mal écrite, pièce visée qui n'existe pas). Regardez-le ensuite avec « regarder » et « objet ».", inputSchema=dict(type="object", properties=dict(objets3d=dict(type="object", description="{ \"basket\": { \"face\": [...], \"pieces\": [ … ] } } : un ou plusieurs objets"), nom=T, objet=dict(type="object", description="avec « nom » : la définition d'un seul objet")))),
-    dict(name="terminer", description="Quand toutes les scènes sont posées : attend les voix, fabrique la musique et les bruits, lance la lecture. Rend la durée et les défauts restants.", inputSchema=dict(type="object", properties={})),
-    dict(name="regarder", description="Rend une planche : une image par scène, de gauche à droite et de haut en bas. À regarder avant d'exporter : texte coupé, mot mal écrit, image hors sujet. Pour juger de près : « objet » (le nom d'un objet, ou true pour le héros) rend l'objet seul sous quatre angles (face, profil, trois quarts, éclaté) ; « scene » (son numéro) rend cette scène en grand, un instant par temps (« temps » : des secondes, si vous voulez d'autres instants).", inputSchema=dict(type="object", properties=dict(objet=dict(description="nom d'un objet, ou true pour le héros du film"), scene=dict(type="integer"), temps=dict(type="array", items=dict(type="number"))))),
+    dict(name="redire", description="Fait redire à la voix la phrase d'une scène, au mot près : plusieurs prises, la mieux comprise reste. Pour une phrase que « terminer » signale dans « voix_a_revoir », ou que la personne trouve mal dite. Rend ce que l'oreille a compris. Ensuite : terminer.", inputSchema=dict(type="object", required=["numero"], properties=dict(numero=dict(type="integer", minimum=1)))),
+    dict(name="terminer", description="Quand toutes les scènes sont posées : attend les voix, fabrique la musique et les bruits, lance la lecture. Rend la durée, les défauts restants et les phrases que la voix dit mal.", inputSchema=dict(type="object", properties={})),
+    dict(name="regarder", description="Rend une planche : une image par scène, de gauche à droite et de haut en bas. À regarder avant d'exporter : texte coupé, mot mal écrit, image hors sujet. Pour juger de près : « objet » (le nom d'un objet, ou true pour le héros) rend l'objet seul sous quatre angles (face, profil, trois quarts, éclaté) ; « scene » (son numéro) rend cette scène en grand, un instant par temps (« temps » : des secondes depuis le début de la scène, si vous voulez d'autres instants).", inputSchema=dict(type="object", properties=dict(objet=dict(description="nom d'un objet, ou true pour le héros du film"), scene=dict(type="integer"), temps=dict(type="array", items=dict(type="number"))))),
     dict(name="textes", description="Garde la légende Instagram et le message privé pour ceux qui commentent ; la personne les retrouve sous « Partager ».", inputSchema=dict(type="object", required=["legende", "reponse"], properties=dict(legende=T, reponse=T))),
     dict(name="exporter", description="Fabrique le fichier MP4 vertical 1080 x 1920. Rend son chemin. Environ une minute. Avec forme = « atelier » : l'écran entier de l'atelier, 1920 x 1080, qui se construit puis joue la vidéo ; à passer en plein écran et à filmer au téléphone.", inputSchema=dict(type="object", properties=dict(forme=dict(type="string", enum=["", "atelier"])))),
     dict(name="mes_videos", description="Les vidéos déjà faites, la plus récente d'abord.", inputSchema=dict(type="object", properties={})),
-    dict(name="ouvrir_video", description="Rouvre une vidéo dans l'éditeur pour la retoucher. Rend ses scènes.", inputSchema=dict(type="object", required=["nom"], properties=dict(nom=T)))]
-QUOI = dict(mode_emploi="guide", nouvelle_video="nouveau", scene="scene", objet="objet", terminer="terminer", regarder="regarder", textes="textes", exporter="exporter", mes_videos="liste", ouvrir_video="ouvrir")
+    dict(name="ouvrir_video", description="Rouvre une vidéo dans l'éditeur pour la retoucher. Rend ses scènes.", inputSchema=dict(type="object", required=["nom"], properties=dict(nom=T))),
+    dict(name="eteindre", description="Ferme l'usine et rend la mémoire de l'ordinateur. Rien n'est perdu : elle se rallume à la prochaine demande.", inputSchema=dict(type="object", properties={}))]
+QUOI = dict(mode_emploi="guide", nouvelle_video="nouveau", scene="scene", objet="objet", redire="redire", terminer="terminer", regarder="regarder", textes="textes", exporter="exporter", mes_videos="liste", ouvrir_video="ouvrir", eteindre="eteindre")
 CONSIGNE = "L'usine à vidéos fabrique des vidéos courtes montées, avec voix, sur l'ordinateur de la personne. Marche à suivre : mode_emploi, nouvelle_video, une scene par appel (6 à 8), terminer, regarder, corriger avec scene + numero, textes, puis exporter. Écrivez vous-même le texte et les scènes. Pour une série : recommencez avec un autre sujet. N'inventez ni chiffre, ni avis, ni promesse de revenu."
 
 
@@ -23,11 +25,13 @@ def appelle(chemin, d=None, delai=600):          # plus long que toutes les atte
     return json.load(urllib.request.urlopen(urllib.request.Request(f"http://127.0.0.1:{port}{chemin}", None if d is None else json.dumps(d).encode(), {"Content-Type": "application/json"}), timeout=delai))
 
 
+def vivante():
+    try: e = appelle("/api/etat", delai=3); return e.get("usine") and e.get("dossier") == str(ICI)      # la nôtre, pas celle d'un autre dossier
+    except Exception: return False
+
+
 def allume():
     """L'application, déjà ouverte ou lancée maintenant."""
-    def vivante():
-        try: e = appelle("/api/etat", delai=3); return e.get("usine") and e.get("dossier") == str(ICI)      # la nôtre, pas celle d'un autre dossier
-        except Exception: return False
     if vivante(): return
     # sous Windows : un écran caché, dont héritent la voix et FFmpeg. « Détaché » n'en donnait aucun, et chaque programme lancé ouvrait alors sa fenêtre de terminal
     (ICI / "tmp").mkdir(exist_ok=True); j = open(ICI / "tmp/journal.txt", "w", encoding="utf-8"); k = dict(creationflags=0x08000000 | 0x00000200) if os.name == "nt" else dict(start_new_session=True)
@@ -39,8 +43,9 @@ def allume():
 
 
 def fait(nom, a):
+    if nom == "eteindre" and not vivante(): return [dict(type="text", text='{"ok": true}')]
     allume()
-    try: r = appelle("/api/pilote", dict(a or {}, quoi=QUOI[nom]), delai=None if nom in ("exporter", "regarder") else 600)          # l'export prend le temps de l'ordinateur : une minute, ou une demi-heure sur un vieux portable
+    try: r = appelle("/api/pilote", dict(a or {}, quoi=QUOI[nom]), delai=None if nom in ("exporter", "regarder", "terminer", "redire", "eteindre") else 600)          # l'export et la voix prennent le temps de l'ordinateur : une minute, ou une demi-heure sur un vieux portable
     except urllib.error.HTTPError as x: raise RuntimeError(json.load(x).get("erreur", str(x)))
     if nom == "mode_emploi": return [dict(type="text", text=r["texte"])]
     if nom == "regarder": t, b = r["image"].split(",", 1); return [dict(type="image", data=b, mimeType=t[5:].split(";")[0])]

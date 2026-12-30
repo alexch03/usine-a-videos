@@ -462,6 +462,8 @@
  "L'adresse a changé : collez votre clé de nouveau. L'ancienne ne part jamais à une autre adresse.": "The address has changed: paste your key again. The old one is never sent to another address.",
  "Ce n'est pas une image : {}. Donnez un fichier jpg, png ou webp.": "That is not a picture: {}. Give a jpg, png or webp file.",
  "La page n'a pas répondu. Vérifiez qu'elle est ouverte et au premier plan. Sur Mac, si une fenêtre demande d'ouvrir Google Chrome, cliquez sur « Ouvrir », puis recommencez.": "The page did not answer. Check that it is open and in the foreground. On a Mac, if a window asks whether to open Google Chrome, click “Open”, then try again.",
+ "Comparez « dit » et « entendu ». Une autre phrase : la voix l'a vraiment mal dite ; « redire » avec son numéro donne d'autres prises, sinon changez un mot, puis « terminer ». Seulement un nom ou un accord qui change : laissez.": "Compare “dit” and “entendu”. A different sentence: the voice really got it wrong; “redire” with its number gives other takes, otherwise change a word, then “terminer”. Only a name or a word ending that differs: leave it.",
+ "Il n'y a pas de scène {}.": "There is no scene {}.",
  "Dites-le à votre Claude": "Tell your Claude",
  "Collez cette phrase dans Claude. La vidéo se monte ici, sous vos yeux.": "Paste this sentence into Claude. The video builds here, right in front of you.",
  "La phrase à coller dans Claude": "The sentence to paste into Claude",
