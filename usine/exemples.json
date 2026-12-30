@@ -534,6 +534,18 @@
     "Et ça recommence, des milliers de fois par minute.",
     "Commentez MOTEUR : scooter, tronçonneuse ou mobylette ?"
    ]
+  },
+  {
+   "recette": "machine",
+   "sujet": "une serrure",
+   "mots": "serrure verrou barillet goupille serrurier",
+   "heros": "serrure",
+   "texte": [
+    "Cette clé rentre parfaitement. Et pourtant, elle n'ouvrira jamais.",
+    "Cinq goupilles rouges. Quatre s'arrêtent sur la ligne. Une seule dépasse.",
+    "La bonne clé les aligne toutes. Et là, ça tourne.",
+    "Commentez CLÉ : vous en avez déjà cassé une dans une serrure ?"
+   ]
   }
  ],
  "en": [
@@ -877,6 +889,18 @@
     "At the bottom, the way out opens. Burnt gas leaves, fresh mix takes its place.",
     "Then it starts again, thousands of times a minute.",
     "Comment ENGINE: dirt bike, chainsaw or scooter?"
+   ]
+  },
+  {
+   "recette": "machine",
+   "sujet": "a lock",
+   "mots": "lock deadbolt padlock locksmith",
+   "heros": "serrure",
+   "texte": [
+    "This key slides right in. And it will never open this lock.",
+    "Five red pins. Four stop right at the line. One sticks out.",
+    "The right key lines them all up. And now, it turns.",
+    "Comment KEY: ever snapped one off in a lock?"
    ]
   }
  ]

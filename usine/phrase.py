@@ -39,7 +39,7 @@ DEDANS = dict(montre=["cadran", "mouvement", "cœur"], camera=["lentille", "engr
 def ajoute(N, M):
     """D'autres objets que ceux du moteur (usine/objets.txt) : {objet: {fr, en, pieces}} et le nom de leurs pièces à l'écran."""
     global COMPOSES
-    O.update({k: v for k, v in N.items() if k not in O}); T["mots"].update(M); NOMS.update(noms()); COMPOSES = composes()
+    neufs = N.keys() - O.keys(); O.update({k: N[k] for k in N if k in neufs}); T["mots"].update({k: v for k, v in M.items() if k.split("/")[0] in neufs}); NOMS.update(noms()); COMPOSES = composes()
 
 
 def objets(x, lg):

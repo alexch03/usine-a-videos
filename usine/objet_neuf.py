@@ -113,7 +113,7 @@ def meme(pense, nom, noms, liste):
     if s in noms: return noms[s]
     for k in range(len(M) - 1, 0, -1):
         if (c := noms.get(" ".join(M[:k]))) and M[k] not in ("a", "de", "d", "du", "en", "pour", "sur", "au", "et"): return c
-    t = "".join(pense("Tu réponds par un seul nom de la liste, ou RIEN.", f"Liste : {', '.join(liste)}.\n\nY a-t-il dans cette liste un autre nom pour « {nom} », c'est-à-dire exactement la même chose ? Une chose voisine, une partie ou un outil du même métier ne compte pas : un piano n'est pas un orgue, un camion n'est pas un char. Le nom, sinon RIEN :", t=0)).lower()
+    t = "".join(pense("Tu réponds par un seul nom de la liste, ou RIEN.", f"Liste : {', '.join(liste)}.\n\nY a-t-il dans cette liste un autre nom pour « {nom} », c'est-à-dire exactement la même chose ? Une chose voisine, une partie ou un outil du même métier ne compte pas : un piano n'est pas un orgue, un camion n'est pas un char, un flipper n'est pas une borne d'arcade. Le nom, sinon RIEN :", t=0)).lower()
     return next((x for x in re.findall(r"\w+", t) if x in liste), None)
 
 
