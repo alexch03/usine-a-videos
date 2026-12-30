@@ -644,7 +644,7 @@ PERDUE = "!!((typeof D3 == 'object' && D3 && D3.g.getContext().isContextLost()) 
 
 def finesse(g, garde, images, ensemble):
     """Combien de poses par image pour CET ordinateur, faut-il alléger la scène, et combien de secondes laisser à une image. Une vraie puce graphique garde les seize poses ; un vieux portable en fait moins, au lieu de s'arrêter en route.
-    Réglage : ATELIER_MINUTES, le temps qu'une vidéo peut prendre avant qu'on baisse la finesse (8 par défaut)."""
+    Réglage : ATELIER_MINUTES, le temps qu'une vidéo peut prendre avant qu'on baisse la finesse (8 par défaut ; un film long en a plus : six par minute de film)."""
     if not g.evaluate("typeof RENDU == 'object' && !!D3"):
         return 16, 60, False
     def cout(poses):
@@ -652,15 +652,15 @@ def finesse(g, garde, images, ensemble):
         for x in (.2, .5, .8):
             garde.vivant("mesure de l'ordinateur", 240); t = time.time(); g.evaluate(f"RENDU.passes = {poses}; render({x} * PLAN.DUR)"); g.screenshot(type="jpeg", quality=95, timeout=120000); T.append(time.time() - t)
         return sum(T) / 3, max(T)
-    place = float(os.environ.get("ATELIER_MINUTES") or 8) * 60 / images
-    def mesure():
+    place = float(os.environ.get("ATELIER_MINUTES") or max(8, images / IPS / 60 * 6)) * 60 / images
+    def mesure(ensemble):          # photographier l'image se fait à plusieurs en même temps, les poses se partagent la même puce. Compté pour un seul, un film de deux minutes et demie sortait allégé, et en 14 minutes au lieu de 3 (30.12.2026)
         cout(1); (une, _), (trois, pire) = cout(1), cout(3)                      # le premier tour prépare les matières, il ne compte pas
         pose = max((trois - une) / 2, .0005)
-        return max(1, min(16, int((place - une) / pose) + 1)), une, trois, pire
-    poses, une, trois, pire = mesure(); leger = g.evaluate("!!RENDU.leger")          # sans puce graphique, la scène est déjà allégée depuis l'ouverture
+        return max(1, min(16, int((place - max(une - pose, 0) / ensemble) / pose))), une, trois, pire
+    leger = g.evaluate("!!RENDU.leger"); poses, une, trois, pire = mesure(1 if leger else ensemble)          # sans puce graphique, la scène est déjà allégée depuis l'ouverture
     if not leger and poses < 8:
         leger = True
-        g.evaluate("allege()"); poses, une, trois, pire = mesure()
+        g.evaluate("allege()"); poses, une, trois, pire = mesure(1)
     if poses < 16:                               # 1,7 : ouvrir chaque morceau, contrôler et coller le son s'ajoutent au dessin (deux Windows neufs, 30.12.2026 : 8 minutes de dessin, 14 en tout)
         puce = g.evaluate("(()=>{const c=D3.g.getContext(),e=c.getExtension('WEBGL_debug_renderer_info');return e?c.getParameter(e.UNMASKED_RENDERER_WEBGL):''})()")
         print(f"  (puce : {puce} ; une pose {une:.1f} s, trois {trois:.1f} s, la pire {pire:.1f} s{', scène allégée' if leger else ''})", flush=True)
