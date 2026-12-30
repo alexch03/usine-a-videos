@@ -61,6 +61,7 @@ class Voix:
     def choix(self, n):
         self.demarre(); self.noms or self.pret.wait(180); L = [v["id"] for v in self.liste()]; return n if n in L else L[0] if L else "conteur"
     def dire(self, textes, fichiers, voix):
+        voix = voix if isinstance(voix, str) and re.fullmatch(r"[\w-]{1,40}", voix) else "conteur"          # le nom vient du projet, qui peut venir de quelqu'un d'autre : un chemin ou une adresse internet n'est pas une voix (30.12.2026)
         with self.v:
             self.demarre(); self.pret.wait(180)
             if self.erreur: raise RuntimeError(self.erreur)
@@ -296,10 +297,10 @@ class Parleur:
     def mal_dites(self, rang={}):
         """Les phrases que l'on comprend encore mal après plusieurs prises, avec ce que l'oreille a entendu. « rang » : la place de chaque voix dans le film, si des scènes ont été déplacées."""
         return [dict(numero=rang.get(i, i) + 1, compris=f"{round(r['juste'] * 100)} %", dit=self.dits.get(i), entendu=r["entendu"]) for i, r in sorted(self.notes.items()) if r["juste"] < ASSEZ and (not rang or i in rang)]
-    def muettes(self, rang={}):
-        """Ce qu'il faut dire à la personne quand des phrases n'ont pas de voix ; rien si tout est dit."""
+    def muettes(self, rang={}, scenes=0):
+        """Ce qu'il faut dire à la personne quand des phrases n'ont pas de voix ; rien si tout est dit. « scenes » : combien le film en a. Une vidéo rouverte n'a redit que sa phrase changée : une voix qui manque n'est pas une vidéo muette."""
         P = {i: self.pannes.get(i, "la voix ne répond plus") for i, x in self.dits.items() if (i in self.pannes or self.notes.get(i, {}).get("dit") != x) and (not rang or i in rang)}
-        return dict(sans_voix=(SANS_VOIX if len(P) == len(self.dits) else VOIX_MANQUE.format(", ".join(str(rang.get(i, i) + 1) for i in sorted(P)))) + next(iter(P.values()))) if P else {}
+        return dict(sans_voix=(SANS_VOIX if len(P) >= (scenes or len(rang) or len(self.dits)) else VOIX_MANQUE.format(", ".join(str(rang.get(i, i) + 1) for i in sorted(P)))) + next(iter(P.values()))) if P else {}
     def boucle(self):
         while True:
             lot = [self.Q.get()]
@@ -411,7 +412,7 @@ VOIX_MANQUE = "La voix manque dans ces scènes : {}. « redire » avec le numér
 SANS_VOIX = "Cette vidéo n'a pas de voix. Dites-le à la personne avant d'exporter. Pour la réparer : relancer l'installation. Le détail : "
 MAC = " Sur Mac, si une fenêtre demande d'ouvrir Google Chrome, cliquez sur « Ouvrir », puis recommencez."
 class Direct:
-    def __init__(self): self.pages, self.v, self.R, self.k, self.film, self.cible, self.langue = [], threading.Lock(), {}, 0, None, None, "fr"
+    def __init__(self): self.pages, self.v, self.R, self.k, self.film, self.cible, self.langue, self.arret = [], threading.Lock(), {}, 0, None, None, "fr", None
     def dit(self, **x):
         with self.v:
             if self.cible not in self.pages: self.cible = self.pages[-1] if self.pages else None      # une vidéo reste dans la page où elle a commencé, même si une autre s'ouvre
@@ -478,16 +479,19 @@ def pose_objets(f, d):
 
 def pilote(d):
     q = d.get("quoi"); X = DIRECT
+    if q not in ("guide", "liste"): X.arret = None          # on travaille encore : une fermeture demandée avant n'a plus lieu
     if q == "guide":
         return dict(texte=mode_emploi(LANG.normalise(d.get("langue"))))
     if q == "liste": return dict(films=[p.parent.name for p in sorted(FILMS.glob("*/film.json"), key=lambda p: -p.stat().st_mtime) if (p.parent / "voix").is_dir()][:20])
     if q == "eteindre":
-        occupe = lambda: EN_ROUTE or X.film and X.film["V"].parle()
+        occupe = lambda: EN_ROUTE or X.film and X.film["V"].parle(); moi = X.arret = object()
         def ferme():
-            time.sleep(.5)
-            while occupe(): time.sleep(.5)          # un export ou une phrase en route se termine d'abord
+            libre = 0
+            while libre < 2:          # un export ou une phrase en route se termine d'abord, et sa réponse part ; une nouvelle demande garde l'usine ouverte
+                time.sleep(.5); libre = 0 if occupe() else libre + 1
+                if X.arret is not moi: return
             [v.p.terminate() for v in (VOIX, VOIX_EN) if v.p]; os._exit(0)
-        threading.Thread(target=ferme, daemon=True).start(); return dict(ok=True, **({"conseil": "Une vidéo se termine ; l'usine se ferme toute seule juste après."} if occupe() else {}))
+        threading.Thread(target=ferme, daemon=True).start(); return dict(ok=True, **({"conseil": LANG.tr("Une vidéo se termine ; l'usine se ferme toute seule juste après, sauf si on lui demande autre chose entre-temps.", X.langue)} if occupe() else {}))
     if q == "nouveau":
         X.page(); lg = choisit_langue(d, d["sujet"], d.get("titre")); X.langue = lg; nom = nom_brouillon(d["sujet"], lg); D = dossier(nom, d["sujet"], [dict(nom=f"photo{i}" if i else "produit", chemin=c) for i, c in enumerate(d.get("photos") or [])]); (D / "brouillon.json").write_text(json.dumps(dict(sujet=d["sujet"]), ensure_ascii=False), encoding="utf-8"); o = d.get("objet") or ""; o = o if o in objets() and not photos(D) else ""; licence.controle_voix(d.get("voix")); voix = voix_de(lg).choix(d.get("voix"))
         F = tete_de(D, nom, o, d.get("couleur") or "", d.get("titre") or "", d.get("marque") or "", d.get("couvertures"), d.get("heros") or ("" if o or photos(D) else "camera"), d.get("objets3d"), lg); X.film = dict(nom=nom, D=D, V=Parleur(D, voix, X.dit, lg), n=0, langue=lg); X.dit(e="projet", nom=nom, sujet=d["sujet"], voix=voix, langue=lg); X.dit(e="film", F=F, suites=suites(D), photos=photos(D)); X.dit(e="agent", a="scènes", m="Claude découpe le film")
@@ -504,13 +508,13 @@ def pilote(d):
         if not str(s.get("dit") or "").strip(): raise RuntimeError("Il manque « dit », la phrase prononcée.")
         f["n"] = max(f["n"], i + 1); a = X.demande(e="scene", i=i, s=s); f["V"].ajoute(i, s["dit"]); return dict(numero=i + 1, a_corriger=a) | ({"objets": r} if q == "scene" and d.get("objets3d") else {})
     if q == "redire":          # la même phrase, dite autrement : la page la remplace, « terminer » refait le son
-        i = int(d["numero"]) - 1; s = scenes_de(f)[i:i + 1] or [{}]; k = s[0].get("vid", i); x = f["V"].dits.get(k) or s[0].get("dit")
+        i = int(d["numero"]) - 1; S = scenes_de(f); s = (S[i:i + 1] or [{}])[0]; k = s.get("vid", i); x = f["V"].dits.get(k) or s.get("dit")
         if i < 0 or not x: raise RuntimeError(f"Il n'y a pas de scène {i + 1}.")
-        w = f["D"] / f"voix/{k}.wav"; date = lambda: w.stat().st_mtime_ns if w.exists() else 0; avant = date(); f["V"].ajoute(k, x, True); f["V"].attend(); m = f["V"].muettes({k: i})
+        w = f["D"] / f"voix/{k}.wav"; date = lambda: w.stat().st_mtime_ns if w.exists() else 0; avant = date(); f["V"].ajoute(k, x, True); f["V"].attend(); m = f["V"].muettes({k: i}, len(S) or 2)
         if m: raise RuntimeError(m["sans_voix"])
         r = f["V"].notes.get(k) or {}; return dict(numero=i + 1, nouvelle_prise=date() != avant, compris=f"{round(r.get('juste', 0) * 100)} %", dit=x, entendu=r.get("entendu", ""))
     if q == "terminer":
-        X.dit(e="compte", n=f["n"]); f["V"].fini(); r = X.demande(e="fin"); rang = {s.get("vid", k): k for k, s in enumerate(scenes_de(f))}; M = f["V"].mal_dites(rang)
+        X.dit(e="compte", n=f["n"]); f["V"].fini(); r = X.demande(e="fin"); rang = {s["vid"]: k for k, s in enumerate(scenes_de(f))}; M = f["V"].mal_dites(rang)
         if not isinstance(r, dict): return r
         if M: r = dict(r, voix_a_revoir=M, conseil=LANG.tr("Comparez « dit » et « entendu ». Une autre phrase : la voix l'a vraiment mal dite ; « redire » avec son numéro donne d'autres prises, sinon changez un mot, puis « terminer ». Seulement un nom ou un accord qui change : laissez.", f.get("langue", "fr")))
         return r | f["V"].muettes(rang)          # une vidéo muette ne passe pas pour une vidéo prête
@@ -530,11 +534,13 @@ def pilote(d):
         return dict(image=i)
     if q == "textes": d["legende"] = signe(d.get("legende", ""), f.get("langue", "fr")); (f["D"] / "sortie").mkdir(exist_ok=True); (f["D"] / "sortie/legende.txt").write_text(d.get("legende", "") + ("\n\n--- Message à ceux qui commentent\n" if f.get("langue", "fr") == "fr" else "\n\n--- Message to people who comment\n") + d.get("reponse", ""), encoding="utf-8"); X.dit(e="textes", legende=d.get("legende", ""), reponse=d.get("reponse", "")); return dict(ok=True)
     if q == "exporter":
-        f["V"].fini(); time.sleep(1); forme = "atelier" if d.get("forme") == "atelier" else ""; en_route(exporter, dict(nom=f["nom"], forme=forme), lambda **x: X.dit(**(x | dict(e="exporte")))); return dict(fichier=str(f["D"] / ("sortie/ecran-a-filmer.mp4" if forme else "sortie/video-verticale.mp4")), **f["V"].muettes({s.get("vid", k): k for k, s in enumerate(scenes_de(f))}))
+        f["V"].fini(); time.sleep(1); forme = "atelier" if d.get("forme") == "atelier" else ""; exporter(dict(nom=f["nom"], forme=forme), lambda **x: X.dit(**(x | dict(e="exporte")))); return dict(fichier=str(f["D"] / ("sortie/ecran-a-filmer.mp4" if forme else "sortie/video-verticale.mp4")), **f["V"].muettes({s["vid"]: k for k, s in enumerate(scenes_de(f))}))
     raise RuntimeError("Demande inconnue.")
 
 
-def scenes_de(f): j = f["D"] / "film.json"; return json.loads(j.read_text(encoding="utf-8"))["scenes"] if j.exists() else []
+def scenes_de(f):
+    """Les scènes du film, chacune avec le numéro de sa voix."""
+    j = f["D"] / "film.json"; return [{**s, "vid": atelier.numero_voix(s, k)} for k, s in enumerate(json.loads(j.read_text(encoding="utf-8"))["scenes"])] if j.exists() else []
 
 
 def signe(legende, lg):
@@ -557,11 +563,18 @@ def monter(d):
 EN_ROUTE = []
 
 
-def en_route(travail, d, dit):
-    """Un film qui se crée ou s'exporte : « eteindre » attend sa fin."""
+def en_route(travail, d, dit=None):
+    """Tout ce qui est demandé à l'usine (une commande de Claude, un film qui se crée, s'exporte ou s'enregistre, une phrase changée dans la page) : « eteindre » attend la fin."""
     EN_ROUTE.append(travail)
     try: return travail(d, dit)
     finally: EN_ROUTE.remove(travail)
+
+
+def une_voix(d, lg):
+    """La phrase que la personne vient de changer dans la page."""
+    D = FILMS / re.fullmatch(r"[a-z0-9-]+", d["nom"]).group(0); f = D / f"voix/{int(d['i'])}.wav"; f.parent.mkdir(exist_ok=True); r = next(prononce(D, [(int(d["i"]), d["dit"])], voix_de(lg).choix(d.get("voix")), lg))[2]
+    if isinstance(r, Exception): raise r
+    f.with_suffix(".json").write_text(json.dumps(dict(dit=d["dit"], **r), ensure_ascii=False), encoding="utf-8"); return r
 
 
 def exporter(d, dit):
@@ -626,6 +639,7 @@ class H(http.server.SimpleHTTPRequestHandler):
         try: d = json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0))) or b"{}")
         except ValueError: return self.rend(dict(erreur="demande illisible"), 400)
         lg = LANG.normalise(d.get("langue") or d.get("langue_page") or (DIRECT.langue if u == "/api/pilote" else ""))          # le connecteur de Claude ne dit pas la langue à chaque appel : on garde celle de la vidéo en cours
+        if u in ("/api/creer", "/api/exporter", "/api/voix"): DIRECT.arret = None          # la personne travaille dans la page : une fermeture demandée avant n'a plus lieu
         if u in ("/api/creer", "/api/exporter"):
             self.send_response(200); self.send_header("Content-Type", "application/x-ndjson; charset=utf-8"); self.send_header("Connection", "close"); self.end_headers(); v = threading.Lock(); self.close_connection = True
             def dit(**k):
@@ -650,7 +664,7 @@ class H(http.server.SimpleHTTPRequestHandler):
             if u == "/api/signature":
                 try: return self.rend(licence.definir_signature(str(d.get("texte") or ""), str(d.get("image") or "")))
                 except ValueError as x: return self.rend(dict(erreur=LANG.tr(str(x), lg)), 400)
-            if u == "/api/pilote": return self.rend(pilote(d))
+            if u == "/api/pilote": return self.rend(pilote(d) if d.get("quoi") == "eteindre" else en_route(lambda d, _: pilote(d), d))
             if u == "/api/retour":
                 if d.get("cle") in DIRECT.R: DIRECT.R[d["cle"]][1] = d.get("r"); DIRECT.R[d["cle"]][0].set()
                 return self.rend(dict(ok=True))
@@ -673,12 +687,10 @@ class H(http.server.SimpleHTTPRequestHandler):
             if u == "/api/corriger":
                 t = "".join(pense((R / "moteur/consigne.md").read_text(encoding="utf-8"), "Voici des scènes qui ont des défauts. Corrige seulement les défauts, garde « dit » au mot près, garde le style.\n" + "\n".join(f'- scène {x["i"]} : {json.dumps(x["s"], ensure_ascii=False)}\n  défauts : {" ; ".join(x["defauts"])}' for x in d["scenes"]) + '\n\nRends UNIQUEMENT ce JSON : {"scenes": [ les scènes corrigées, dans le même ordre ]}', t=.3)); return self.rend(dict(scenes=scenes_dans(t)))
             if u == "/api/monter":
-                with MELANGE: return self.rend(monter(d))      # un seul mélange à la fois : deux retouches rapides écrivaient le même fichier
+                with MELANGE: r = en_route(lambda d, _: monter(d), d)      # un seul mélange à la fois : deux retouches rapides écrivaient le même fichier
+                return self.rend(r)
             if u == "/api/voix": licence.controle_voix(d.get("voix"))
-            if u == "/api/voix":
-                D = FILMS / re.fullmatch(r"[a-z0-9-]+", d["nom"]).group(0); f = D / f"voix/{int(d['i'])}.wav"; f.parent.mkdir(exist_ok=True); r = next(prononce(D, [(int(d["i"]), d["dit"])], voix_de(lg).choix(d.get("voix")), lg))[2]
-                if isinstance(r, Exception): raise r
-                f.with_suffix(".json").write_text(json.dumps(dict(dit=d["dit"], **r), ensure_ascii=False), encoding="utf-8"); return self.rend(r)
+            if u == "/api/voix": return self.rend(en_route(une_voix, d, lg))
         except licence.Plus as x: return self.rend(dict(erreur=LANG.tr(str(x), lg), plus=x.raison), 403)
         except Exception as x: traceback.print_exc(); return self.rend(dict(erreur=LANG.tr(str(x)[:300], lg)), 500)
         self.rend(dict(erreur="introuvable"), 404)

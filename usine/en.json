@@ -469,5 +469,6 @@
  "La phrase à coller dans Claude": "The sentence to paste into Claude",
  "Claude ne connaît pas encore l’usine ? Dans l’application Claude, onglet Code, ouvrez le dossier de l’usine, puis collez.": "Claude doesn't know the studio yet? In the Claude app, Code tab, open the studio folder, then paste.",
  "Copier la phrase": "Copy the sentence",
- "Je n’ai pas Claude": "I don't have Claude"
+ "Je n’ai pas Claude": "I don't have Claude",
+ "Une vidéo se termine ; l'usine se ferme toute seule juste après, sauf si on lui demande autre chose entre-temps.": "A video is still finishing; the studio closes by itself right after, unless something else is asked in the meantime."
 }

@@ -70,11 +70,17 @@ def respire(s, x):
     return min(.45, max(0, .8 - (x["duree"] + .11 - x["mots"][K[0]][1]))) if K else 0
 
 
+def numero_voix(s, k=None):
+    """Le numéro de la voix d'une scène (voix/<numéro>.wav). Un projet reçu de quelqu'un peut avoir autre chose à cette place, même le chemin d'un autre dossier : seul un nombre entier compte (30.12.2026)."""
+    v = s.get("vid")
+    return v if type(v) is int and v >= 0 else k
+
+
 def voix_des_scenes(d, F):
     """Les voix dites scène par scène (voix/<numéro>.wav et .json) mises bout à bout : voix.wav et voix.json, avec les mêmes instants que dans l'usine."""
     L = []
     for s in F.get("scenes", []):
-        w, j = d / f"voix/{s.get('vid')}.wav", d / f"voix/{s.get('vid')}.json"
+        w, j = d / f"voix/{numero_voix(s)}.wav", d / f"voix/{numero_voix(s)}.json"
         if not (w.exists() and j.exists()):
             return False
         x = json.loads(j.read_text(encoding="utf-8"))

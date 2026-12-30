@@ -26,7 +26,7 @@ Claude vous demande votre accord, installe ce qui manque (1 à 2 Go, une seule f
 claude plugin install video-studio --marketplace alexch03/usine-a-videos
 ```
 
-Pas d'idée ? **[250 phrases prêtes à copier, pour 25 métiers](https://kibernai.ch/usine/phrases?utm_source=github)** : restaurant, coiffure, fleuriste, garage, créateur de contenu, boutique en ligne…
+Pas d'idée ? **[Plus de 250 phrases prêtes à copier, par métier](https://kibernai.ch/usine/phrases?utm_source=github)** : restaurant, coiffure, fleuriste, garage, créateur de contenu, boutique en ligne…
 
 Sans Claude, l'usine s'ouvre aussi seule (`INSTALLER.cmd` sous Windows) : le bouton « Mon IA » accepte une autre IA, même un modèle gratuit qui tourne chez vous.
 

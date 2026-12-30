@@ -20,7 +20,7 @@ When a new version of the studio is out, Claude tells you and installs it only i
 - Make me an ad for my hair salon, with these three photos.
 - Fais-moi une vidéo sur les trois erreurs de mes clients.
 
-No idea? [250 sentences ready to copy, for 25 kinds of work](https://kibernai.ch/usine/phrases-en?utm_source=plugin) ([en français](https://kibernai.ch/usine/phrases?utm_source=plugin)).
+No idea? [250+ sentences ready to copy, sorted by kind of work](https://kibernai.ch/usine/phrases-en?utm_source=plugin) ([en français](https://kibernai.ch/usine/phrases?utm_source=plugin)).
 
 ## What it does on your computer
 
