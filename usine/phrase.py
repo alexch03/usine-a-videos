@@ -46,7 +46,10 @@ def le(o, lg):
     if lg == "en": n = re.sub(r"^(?:A|AN) ", "THE ", n)
     else: n = re.sub(r"^DES ", "LES ", re.sub(r"^DU ", "LE ", re.sub(r"^UNE? (?=[AEIOUYÉÈÊŒ]|HORLOGE|HALTÈRE)", "L'", n))); n = re.sub(r"^UNE ", "LA ", re.sub(r"^UN ", "LE ", n))
     return n if len(n) <= 16 else re.sub(r"^(?:LE |LA |LES |L'|THE )", "", n)
-def mot(o, p, lg): return (T["mots"].get(f"{o}/{p}") or T["mots"].get(p) or [p.upper()] * 2)[lg == "en"]
+def mot(o, p, lg):
+    """Le nom d'une pièce, sans article : « ROUES », « GLASS ». L'étiquette est plus courte, elle ne cache pas l'objet."""
+    x = (T["mots"].get(f"{o}/{p}") or T["mots"].get(p) or [p.upper()] * 2)[lg == "en"]
+    return x if x in ("L'AUTRE", "LE BON JOUR") else re.sub(r"^(?:THE |AN? )" if lg == "en" else r"^(?:LE |LA |LES |UNE? |L['’])", "", x)
 def morceaux(o, lg, combien):
     """Les pièces les plus grandes, dans l'ordre du dessin, chacune avec les petites qui la suivent ; roue avant et roue arrière n'en font qu'une."""
     G = []
