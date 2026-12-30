@@ -234,6 +234,22 @@ PRECIS = dict(cle="clé de maison", cle_plate="mécanicien, réparer", ballon="f
 ALIAS3 = dict(piece="argent_monnaie", cle="cle_de_maison", grillepain="toaster")          # un nom qui trompait l'IA : « la PIÈCE ratée » d'une potière donnait de la monnaie
 QUEL3 = dict(fr=("Tu choisis l'objet 3D qui ouvre une vidéo courte. Tu réponds par un seul nom de la liste, rien d'autre.", "Sujet de la vidéo", "L'objet qui fait comprendre CE sujet au premier coup d'œil : la chose dont on parle si elle est dans la liste ; sinon l'outil, le produit ou le lieu de ce métier. Ne te fie pas à un mot isolé de la phrase. Un seul nom :"),
              en=("You choose the 3D object that opens a short video. You answer with one name from the list, nothing else.", "Topic of the video", "The object that makes THIS topic clear at first glance: the thing it is about if it is in the list; otherwise the tool, product or place of that trade. Do not go by a single word of the sentence. One name (as written in the list):"))
+ARGENT = re.compile(r"argent|monnaie|franc|euro|prix|pay|\bpaie|co[uû]t|crédit|\bsous?\b|cher\b|budget|économ|banque|facture|salaire|caisse|pourboire|gratuit|money|\bcoin|price|cost|dollar|cheap|\bsav(e|ing)|\bbank|\bbills?\b|wage|cash|\bcents?\b|\btips?\b|\bfree\b", re.I)
+def sans_monnaie(s, sujet=""):
+    """L'IA confond « piece » (une partie de l'objet) et l'objet `piece` (de la monnaie) : « les cordes frisent » montrait une pièce d'or au lieu de la guitare (30.12.2026). Quand rien ne parle d'argent, l'objet du film reste à l'écran."""
+    if not ARGENT.search(f"{s.get('dit')} {sujet}"):
+        for t in [s, *(x for x in s.get("temps") or [] if isinstance(x, dict))]:
+            if t.get("objet") == "piece": del t["objet"]
+            if isinstance(t.get("autour"), list): t["autour"] = [x for x in t["autour"] if x != "piece"]
+    return s
+NOMS3 = dict(fr={x: x.replace("_", " ") for x in EN3D}, en=dict(re.findall(r"`(\w+)` \(([^:;,()]+)", (R / "moteur/format-en.md").read_text(encoding="utf-8"))))
+def nomme(sujet, lg="fr"):
+    """L'objet que la personne nomme elle-même, quand l'IA n'a pas choisi à temps : « Mon magasin de vinyles » recevait la chaussure de la boutique voisine (30.12.2026). Le mot précis vient en dernier en français (camion à pizza), en premier en anglais (pizza truck)."""
+    nus = lambda s: [m.rstrip("sx") for m in map(Decoupe.nu, re.findall(r"[^\W\d_]{3,}", s)) if m not in ("and", "its", "the", "with")]; M = nus(sujet); L = []
+    for x in EN3D:
+        N = nus(NOMS3[lg].get(x, "")); r = [M.index(n) for n in N if n in M]
+        if r and (lg == "en" or len(r) == len(N)): L.append((max(r) if lg == "fr" else -min(r), len(r), x))
+    return max(L)[2] if L else None
 def choisit_heros(sujet, lg="fr"):
     """L'objet qui montre le sujet, choisi sur toute la phrase. Un mot reconnu ne suffit pas : « commander pour la fête des mères sans COURIR » (une fleuriste) donnait un haltère."""
     c, q, f = QUEL3[lg]; t = "".join(pense(c, "Objets : " + ", ".join(ALIAS3.get(x, x) + (f" ({PRECIS[x]})" if x in PRECIS else "") for x in EN3D if x not in ("cube", "eclair", "fleche", "aimant", "guide")) + f".\n\n{q} : {sujet}\n\n{f}", t=0))
@@ -420,7 +436,7 @@ def creer(d, dit):
     P = photos(D); relief = not P and objet in ("auto", "3d", *EN3D); O = {} if P or relief else objets(objet); autres = [n for n in P if n != "produit"]
     ordre = random.choice(ORDRES["photo" if P else "objet" if O else "seul"])
     if "fil" in quel: quel["fil"].join(20)
-    heros = quel.get("h") or (sur["heros"] if sur and sur.get("sur") else "") if relief else ""
+    heros = quel.get("h") or ("fil" in quel and nomme(sujet, lg)) or (sur["heros"] if sur and sur.get("sur") else "") if relief else ""
     demande = f"""{base}
 Marque : {d.get('marque') or 'usine'}
 Couleur d'accent : {d.get('couleur') or 'à toi de choisir, vive, en rapport avec le sujet ; avec le téléphone, une de celles-ci : ' + ', '.join(ACCENTS['telephone'])}
@@ -462,7 +478,7 @@ Rends le JSON sur une seule ligne par scène.{'' if rec else ' Au moins cinq typ
         t += x; dit(e="code", d=x)
         if tete is None and '"scenes"' in t: tete = entete(t); dit(e="film", F=tete, suites=suites(D), photos=P)
         S = scenes_dans(t) if "}" in x else []
-        while n < len(S) and coupe.p < len(coupe.W): s = S[n]; s["dit"] = coupe.prend(s.get("dit")); V.ajoute(n, s["dit"]); dit(e="scene", i=n, s=s); n += 1      # la voix part dès que la scène existe
+        while n < len(S) and coupe.p < len(coupe.W): s = S[n]; s["dit"] = coupe.prend(s.get("dit")); sans_monnaie(s, sujet); V.ajoute(n, s["dit"]); dit(e="scene", i=n, s=s); n += 1      # la voix part dès que la scène existe
     if tete is None: tete = entete('"scenes"'); dit(e="film", F=tete, suites=suites(D), photos=P)
     while coupe.p < len(coupe.W): x = coupe.prend(""); V.ajoute(n, x); dit(e="scene", i=n, s=dict(type="texte", nom="la suite", dit=x, temps=[{}])); n += 1
     dit(e="compte", n=n); V.fini(); V.Q.put(None); dit(e="fin", s=round(time.time() - t0, 1))
