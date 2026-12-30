@@ -1,119 +1,76 @@
-# L'usine à vidéos : du motion design 3D avec Claude, en une phrase
+# The Video Studio: 3D animation and motion graphics with Claude, from one sentence
 
-**English: [The Video Studio, README in English](README_EN.md).** One sentence to Claude, and a vertical video edits itself in front of you. Free, on your own computer.
+A free skill for Claude. You type one sentence, and a vertical video edits itself in front of you: the script, the voice, the 3D objects, the music, the subtitles. It runs on your own computer, with no limit on videos.
 
-**Vous écrivez une phrase à votre Claude. Une vidéo verticale se monte sous vos yeux : le texte, la voix, les objets en 3D, la musique, les sous-titres.** Elle tourne sur votre ordinateur. Gratuite, sans limite de vidéos.
+**Français : [README_FR.md](README_FR.md)**
 
-<p align="center"><img src="images/montre.gif" width="300" alt="Une montre en 3D s'ouvre pièce par pièce, puis la caméra entre dans ses rouages"></p>
+<p align="center"><img src="images/galerie-en.gif" width="824" alt="Four 3D animations made by Claude: a phone turned into a rose, a burger opened layer by layer, the Earth cut down to its core, tacos orbiting a cat"></p>
 
-<p align="center"><i>Cette montre n'existe pas. Elle est décrite pièce par pièce dans un fichier texte, et dessinée en direct dans le navigateur.</i></p>
+<p align="center"><i>“Turn a phone into a rose.” “Open a burger, layer by layer.” “Cut the Earth open, down to the core.” “Make tacos orbit a cat.”</i><br><b><a href="https://kibernai.ch/usine/claude-3d-animation-prompts?utm_source=github">12 animations, each with the sentence Claude was given</a></b></p>
 
-**[Essayez-la tout de suite](https://atelier.kibernai.ch/?de=github&lang=fr)**, même sur un téléphone : vous tapez un sujet, la vidéo se monte sous vos yeux. Rien à installer, aucun compte.
+**[Try it right now](https://atelier.kibernai.ch/?de=github&lang=en)**, even on a phone: type a topic and the video builds itself in front of you. Nothing to install, no account.
 
-**[Le tuto en 3 minutes](https://kibernai.ch/usine/?utm_source=github#comment)** : l'installation, la phrase, la vidéo finie, et ce que l'usine ne fait pas.
+**[Watch it in 3 minutes](https://kibernai.ch/usine/en?utm_source=github#comment)**: the install, the sentence, the finished video, and what it won't do.
 
-## Commencer
-
-1. **[Téléchargez le dossier](../../archive/refs/heads/main.zip)** et décompressez-le.
-2. **Ouvrez-le dans l'application Claude**, onglet « Code ».
-3. **Écrivez** :
-
-> Fais-moi une vidéo sur mon salon de coiffure.
-
-Claude vous demande votre accord, installe ce qui manque (1 à 2 Go, une seule fois), écrit la vidéo, la monte devant vous et vous donne le fichier. Il faut un abonnement Claude qui comprend Claude Code, et Google Chrome.
-
-**Vous utilisez déjà Claude Code dans un terminal ?** Une seule ligne, puis demandez votre vidéo depuis n'importe quel dossier :
+## Start in Claude Code: one line
 
 ```
 claude plugin install video-studio --marketplace alexch03/usine-a-videos
 ```
 
-Pas d'idée ? **[Plus de 250 phrases prêtes à copier, par métier](https://kibernai.ch/usine/phrases?utm_source=github)** : restaurant, coiffure, fleuriste, garage, créateur de contenu, boutique en ligne…
+Then ask, from any folder:
 
-Sans Claude, l'usine s'ouvre aussi seule (`INSTALLER.cmd` sous Windows) : le bouton « Mon IA » accepte une autre IA, même un modèle gratuit qui tourne chez vous.
+> Make me a video about our burger. It opens up, layer by layer.
 
-Le guide complet, avec des phrases à copier et des débuts de vidéos : **[kibernai.ch/pub/studio](https://kibernai.ch/pub/studio?utm_source=github)**
+## Or in the Claude app
 
-## Lite ou Premium
+[Download the folder](https://github.com/alexch03/usine-a-videos/archive/refs/heads/main.zip) and unzip it, open it in the "Code" tab, and write:
 
-Ce dossier est la version **Lite** : toute l'usine, gratuite, autant de vidéos que vous voulez. Une petite signature, « Fait avec Kibernai », apparaît sur les deux dernières secondes. **Premium** met votre marque à la place, ouvre les séries et les trente vidéos de restaurant déjà écrites : [kibernai.ch/usine](https://kibernai.ch/usine/?utm_source=github#prix).
+> Install the studio and make me a video about the three mistakes my clients make.
 
-## Ce qu'elle sait faire
+Claude installs what is missing, writes the video, builds it in front of you in the page that opens, checks it and exports the MP4. Everything stays editable in the page. You need a Claude plan that includes Claude Code, and Google Chrome. The instructions Claude follows are at the top of [CLAUDE.md](CLAUDE.md) ("If the person writes in English").
 
-- **Vingt-huit objets en 3D** avec de vraies matières : cuir, laiton, verre, pain, bois, pétales. Claude en fabrique d'autres, pièce par pièce, si le vôtre manque.
-- **Une caméra qui entre dans l'objet**, le démonte, le referme, sur le mot que dit la voix.
-- **Vos photos** à la place des objets : détourées, posées, animées.
-- **Tout se modifie dans la page** : la phrase (la voix la redit), le texte à l'écran, la couleur, l'ordre des scènes.
-- **Les vidéos se fabriquent sur votre ordinateur.** Seul part ce que vous donnez à l'IA que vous avez choisie : votre texte, et vos photos si vous lui en montrez. Pas de compte, pas de pistage. Elle ne publie et n'envoie rien : c'est vous qui publiez.
+No idea what to ask? **[250+ sentences ready to copy, sorted by job](https://kibernai.ch/usine/phrases-en?utm_source=github)**: restaurant, hair salon, florist, garage, content creator, online shop…
 
-Chaque vidéo finit par « Fait avec Kibernai ».
+To use it from Claude Desktop: run `python atelier.py claude --langue en`, then follow the two lines it prints.
 
-## Les recettes
+## What it can do
 
-Une recette est un ordre de scènes qui a une raison. Choisissez-la dans la page, ou laissez l'usine choisir.
+- **Over a hundred 3D objects** with real materials: leather, brass, glass, bread, wood, petals. If yours is missing, Claude builds it, piece by piece.
+- **A camera that goes inside the object**, takes it apart and closes it again, on the word the voice is saying.
+- **Your own photos** instead of the objects: cut out, placed, animated.
+- **Everything can be edited in the page**: the sentence (the voice says it again), the words on screen, the color, the order of the scenes.
+- **A real English voice** that runs on your computer (Pocket TTS, by Kyutai, model under CC BY 4.0): no graphics card, no account, no API key.
+- **Videos are made on your computer.** All that leaves it is what you give the AI you chose: your text, and your photos if you show it any. It never posts or sends anything: you do.
 
-| Recette | Ce qu'on voit | Pour obtenir |
-|---|---|---|
-| **Le voyage** | On entre dans l’objet, on ressort, tout se referme | j’aime, abonnés |
-| **Ce qu’il y a dedans** | Un objet de tous les jours, ouvert pièce par pièce | j’aime |
-| **Vous croyez savoir** | Deux fausses pistes, puis un indice étrange, sans la réponse | messages, visites |
-| **Le pari** | On fait deviner, on montre pourquoi, on révèle à la fin | temps regardé, commentaires |
-| **L’erreur de tout le monde** | Le mauvais geste tombe en morceaux, le bon le remplace | envois à un ami |
-| **À garder** | Trois choses utiles ce soir, puis la liste | enregistrements |
-| **Avant, après** | Deux façons de faire, côte à côte | commentaires |
+You get a 20 to 30 second vertical file (1080 x 1920) where every cut lands on a word.
 
-Chaque recette dit d'où elle vient et ce qui n'est pas prouvé (`moteur/recettes.json`). Aucune ne garantit des vues.
+## Install it yourself
 
-## Les objets en 3D
+Windows: double-click `INSTALL.cmd`. It installs Python and FFmpeg if they are missing, the studio, and the English voice, then runs a first test. Download: about 1.5 GB in total, of which the English voice model is about 230 MB. The French voice model is not downloaded. Run it again if something stops: it picks up where it was.
 
-`montre`, `enceinte`, `camera` et `rose` s'ouvrent assez pour que la caméra passe dedans. `burger`, `parfum` et `terre` se séparent couche par couche. Il y en a vingt-huit en tout, et Claude peut en fabriquer d'autres pièce par pièce.
+Mac: open the Terminal app, type `bash` and a space, drag the file `installer/installer-mac.sh` into the window, add a space and `en`, then press Enter. Nothing to install first and no password: everything stays in this folder. (Intel Macs: everything works except the automatic voice; record your own, keep the music, or make it online, voice included: https://atelier.kibernai.ch)
 
-## Installer sans Claude (une seule fois)
-
-**Windows : double-cliquez `INSTALLER.cmd`** et attendez « C'est prêt ». Il installe ce qui manque, essaie la voix et pose un raccourci sur le Bureau. Il faut Internet et 3 Go libres.
-
-**Mac : une seule commande.** Ouvrez l'application Terminal, écrivez `bash` suivi d'un espace, faites glisser le fichier `installer/installer-mac.sh` dans la fenêtre, puis Entrée. Rien à installer avant, pas de mot de passe : tout reste dans ce dossier. À la fin, un raccourci est sur le Bureau. (Mac Intel : tout marche sauf la voix de synthèse ; enregistrez la vôtre, laissez la musique, ou faites-la en ligne, voix comprise : https://atelier.kibernai.ch)
-
-Si vous préférez le faire à la main :
-
-1. **Installez** [Python 3.10 ou plus](https://www.python.org/downloads/), Google Chrome et FFmpeg (Windows : `winget install Gyan.FFmpeg` ; Mac : `brew install ffmpeg`). Rouvrez le terminal.
-2. **Dans ce dossier** :
-   ```
-   python -m pip install -r requirements.txt
-   python atelier.py verifier
-   ```
-   Chaque ligne doit commencer par ✓. Sinon, la solution est écrite à côté.
-   (Si vous utilisez déjà Python pour autre chose : créez d'abord un environnement à part avec `python -m venv venv`, puis activez-le, `venv\Scripts\activate` sous Windows, `source venv/bin/activate` ailleurs.)
-3. **Pour que tout s'écrive seul** : [branchez l'usine dans Claude](CLAUDE-MCP.md), ou choisissez votre IA avec le bouton « Mon IA ».
-4. **Pour une voix de synthèse** (facultatif, 1 à 2 Go) : `python -m pip install -r requirements-voix.txt`.
-
-## Votre première vidéo
+## The app
 
 ```
-python atelier.py generer "3 erreurs dans un devis" --voix auto
+python atelier.py usine
 ```
 
-La vidéo est dans `films/<nom>/sortie/`. Ajoutez ce que vous savez, l'atelier n'inventera pas le reste :
+A page opens in your browser, in English if your browser is in English (a small FR / EN switch at the top changes it). Type a topic, paste your own text or drop your photos: the video builds in front of you. Click anything, even while it works.
 
-```
-python atelier.py generer "Notre atelier de poterie du samedi" --nom poterie --images atelier.jpg tour.mp4 --faits "samedi 10 h, 6 places, matériel fourni" --offre "je vous réserve une place" --voix ma-voix.m4a
-```
+The page writes with your own AI ("My AI": Claude, ChatGPT with your API key, or a free local model). With Claude connected, you set nothing.
 
-Quelque chose ne vous plaît pas ? Changez `films/poterie/film.json`, puis :
+Two voices come with it: **Nora** (female, clear and warm) and **Jack** (male, calm and deep). They are chosen in the "Voice" menu.
 
-```
-python atelier.py essai poterie                toutes les scènes sur une page (10 secondes)
-python atelier.py film poterie --vertical      la vidéo
-```
+## Lite, and Premium
 
-**Avec Claude Code**, ouvrez ce dossier et dites « fais une vidéo sur notre atelier du samedi, les photos sont sur le bureau ». Il connaît la méthode (`.claude/skills/atelier`).
+Free forever: the whole studio, as many videos as you want, with "Made with Kibernai" at the end. Premium removes that signature and lets you use your own. Your videos are yours, key or not. The page to get Premium is https://kibernai.ch/usine/en. Already have a key? "I already have a key", then "Activate my key".
 
-La suite, scène par scène : [GUIDE.md](GUIDE.md). Les règles de fabrication : [regles/MOTION.md](regles/MOTION.md). Vos droits : [LICENCE.md](LICENCE.md).
+## What an English video contains
 
-## In English
+The voice, the words on screen ("Comment QUOTE and I'll send you the message"), the cover titles of the phone and the closing signature are all in American English. The voice is listened to again word by word to land each cut on its word (Whisper, on your computer).
 
-One sentence to your Claude, one vertical video edited in front of you: script, voice, 3D objects, music and subtitles, all on your own computer. Free, no video limit. Ask in English and you get an English video, with an American voice; the app itself switches to English too. Download the folder, open it in the Claude app (Code tab), and ask for a video. Read on: [README_EN.md](README_EN.md). Lite is free forever; what Premium adds is on [kibernai.ch/usine/en](https://kibernai.ch/usine/en?utm_source=github).
+Command line, without the page: `python atelier.py generer "your topic" --langue en` (needs an AI configured), or the commands in [CLAUDE.md](CLAUDE.md).
 
-## Une question, une idée, un défaut
-
-[Ouvrez un sujet](../../issues). Dites ce que vous avez demandé, ce que vous avez obtenu, et joignez une image si vous pouvez.
+More: [GUIDE_EN.md](GUIDE_EN.md). Licence: [LICENCE.md](LICENCE.md).
