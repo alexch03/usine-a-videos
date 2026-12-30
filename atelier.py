@@ -283,7 +283,7 @@ def verifier(_=None):
     print("· Pour que Claude fasse vos vidéos : python atelier.py claude")
     from importlib.util import find_spec
     print("✓ voix de synthèse" if find_spec("pocket_tts") else "· voix de synthèse absente : l'installateur la met (dossier installer). Sans elle, il faut lire le texte soi-même")
-    print("\nTout est prêt : python atelier.py generer \"votre sujet\"" if ok else "\nInstallez ce qui manque, puis relancez cette commande.")
+    print("\nTout est prêt." if ok else "\nInstallez ce qui manque, puis relancez cette commande.")
     return ok
 
 

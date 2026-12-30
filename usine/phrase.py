@@ -27,6 +27,7 @@ GESTES = dict(fr=[
     ("assemble", r"(?:build|rebuild|assemble|construct|put together|make|create|craft|draw|sketch)" + MOI + r" (.+)"), ("defile", r"(?:show|give|rotate|spin|turn around|zoom in on|zoom on|close up of|close up on)" + MOI + r" (.+)")])
 # « Construisez votre maison avec nous », « Open a coffee shop in Austin » : un commerce qui parle, pas un objet à ouvrir
 AILLEURS = set("votre vos notre nos nous vous chez avec client clients video reel pub publicite annonce boutique magasin restaurant salon commerce entreprise agence cabinet atelier ecole garage hotel compte marque metier pourquoi comment your our we shop store restaurant agency business company salon school studio startup brand customers client clients ad advert commercial reel video why how because with without sans home like comme budget pro pros expert tip tips conseil conseils astuce astuces erreur erreurs mistake mistakes secret secrets prix price cost cher free gratuit before after avant apres when quand while".split())
+COMPOSES = re.compile(r"\b(?:" + "|".join(n for lg in NOMS for n, _ in NOMS[lg] if AILLEURS & set(n.split())) + r")s?\b")          # « business card » est un objet, « business » seul une affaire
 VIDES = set("un une des du de la le les l d et puis ou en a au aux ce cet cette ces mon ma mes ton ta tes son sa ses moi toi piece pieces par couche couches morceau morceaux etape etapes jusqu jusque dans sur petit petite petits petites grand grande beau belle vieux vieille nouveau nouvelle joli jolie partir rien zero doucement lentement stp plait s il te vous tout toute entier entiere noyau coeur capteur interieur orbite tourner "
             "an the and then or of to in into out from this that these my me us i it its one by layer layers piece pieces step steps bit part parts little small big beautiful old new nice pretty tiny giant thin air scratch nothing slowly please all way down up open apart core center heart sensor inside whole".split())
 COULEURS = dict(rouge="#E5383B", red="#E5383B", bleu="#3B82F6", bleue="#3B82F6", blue="#3B82F6", vert="#22C55E", verte="#22C55E", green="#22C55E", jaune="#FFC629", yellow="#FFC629", dore="#E8B339", doree="#E8B339", golden="#E8B339", pink="#FF4F9A", turquoise="#14B8C4", violet="#8B6CFF", violette="#8B6CFF", purple="#8B6CFF")
@@ -61,7 +62,7 @@ def morceaux(o, lg, combien):
 def scene(phrase, langue="fr"):
     """dict(langue, scene, couleur, objets) si la phrase est un geste sur des objets que l'usine a ; sinon None, et elle reste le sujet d'une vidéo."""
     x = plat(phrase)
-    if not x or len(x.split()) > 16 or AILLEURS & set(re.sub(r"^((?:surround|circle|entourez?) .+?) (?:with|avec) ", r"\1 ", x).split()): return None
+    if not x or len(x.split()) > 16 or AILLEURS & set(COMPOSES.sub("", re.sub(r"^((?:surround|circle|entourez?) .+?) (?:with|avec) ", r"\1 ", x)).split()): return None
     for lg in (langue, "en" if langue == "fr" else "fr"):
         for geste, r in GESTES[lg]:
             m = re.fullmatch(r"(?:s il te plait |stp |please |can you |peux tu )?" + r, x)
