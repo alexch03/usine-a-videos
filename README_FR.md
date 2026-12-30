@@ -55,6 +55,7 @@ Ce dossier est la version **Lite** : toute l'usine, gratuite, autant de vidéos 
 - **Plus de cent objets en 3D** avec de vraies matières : cuir, laiton, verre, pain, bois, pétales. Claude en fabrique d'autres, pièce par pièce, si le vôtre manque.
 - **Une caméra qui entre dans l'objet**, le démonte, le referme, sur le mot que dit la voix.
 - **Vos photos** à la place des objets : détourées, posées, animées.
+- **Une maquette 3D qui devient un film** : Claude écrit la scène dans Blender, une IA vidéo la repeint. Les fichiers, les réglages et les phrases sont dans [blender/maquette](blender/maquette/LISEZMOI.md) (pour le film, il faut une carte graphique de 16 Go).
 - **Tout se modifie dans la page** : la phrase (la voix la redit), le texte à l'écran, la couleur, l'ordre des scènes.
 - **Les vidéos se fabriquent sur votre ordinateur.** Seul part ce que vous donnez à l'IA que vous avez choisie : votre texte, et vos photos si vous lui en montrez. Pas de compte, pas de pistage. Elle ne publie et n'envoie rien : c'est vous qui publiez.
 
