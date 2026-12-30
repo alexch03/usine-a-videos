@@ -5,7 +5,7 @@ from pathlib import Path
 import numpy as np, soundfile as sf
 from scipy.signal import resample_poly
 ICI = Path(__file__).resolve().parent; R = ICI.parent; sys.path[:0] = [str(R), str(R / "moteur")]
-import atelier, fautes, licence, navigateur, son, voix as calage, langue as LANG, ecrire_en as EN_  # noqa: E402
+import atelier, fautes, licence, navigateur, phrase, son, voix as calage, langue as LANG, ecrire_en as EN_  # noqa: E402
 PORT = int(os.environ.get("USINE_PORT", 4870)); REGLAGES = Path(os.environ.get("USINE_REGLAGES", ICI / "reglages.json"))      # ne quitte jamais cet ordinateur (hors du dépôt)
 FILMS = atelier.FILMS; OBJETS = {"telephone": (R / "objets/telephone/images", "un téléphone qui affiche un reel, puis s'ouvre en étages : texte, voix, montage, publication, réponse. Vue en plus : \"mur\" = dix téléphones, dix chaînes"), "cafetiere": (R / "films/cafetiere/images", "une cafetière italienne en métal, qui se démonte pièce par pièce")}; ACCENTS = {"telephone": ("#FFC629", "#36E39A", "#7FE3FF")}      # lisibles sur l'objet
 
@@ -225,7 +225,7 @@ def scenes_dans(t):
 OBJETS_JS = "\n".join((R / "moteur" / f).read_text(encoding="utf-8") for f in ("objets3.js", "reserve.js")); EN3D = re.findall(r"^(\w+): \{", OBJETS_JS, re.M)      # les objets 3D fournis
 def pieces(x):
     """Les noms des pièces d'un objet fourni."""
-    s = re.search(rf"^{x}: \{{(.*?)(?=^\w+: \{{|\Z)", OBJETS_JS, re.M | re.S); return list(dict.fromkeys(re.findall(r"""\bnom"?:\s?['"]([^'"]+)""", s[1]))) if s else []
+    s = re.search(rf"^{x}: \{{(.*?)(?=^\w+: \{{|\Z)", OBJETS_JS, re.M | re.S); return list(dict.fromkeys(x[1] for x in re.findall(r"""\bnom"?:\s?(['"])(.+?)\1""", s[1]))) if s else []
 DEMANDE3 = """LE FILM EST EN 3D. Écris juste après "titre" : "heros": "un objet", celui qui résume le sujet. Objets fournis : """ + ", ".join(x for x in EN3D if x != "cube") + """. S'il en faut un autre, décris-le dans "objets3d", juste après "heros" (format : « Fabriquer un objet qui n'existe pas »), un seul, dix pièces au plus. Au moins six scènes en 3D (detail, voyage, sortie, eclate, assemble, defile, ecroule, essaim, orbite, frappe), une seule `eclate`, un seul `voyage`. Chaque chose nommée par la voix a son objet, sur son mot. Tu peux garder une scène `messages` ou `saisie`."""
 PRECIS = dict(cle="clé de maison", cle_plate="mécanicien, réparer", ballon="foot", glace="cornet", bouteille="vin", terre="la planète", piece="monnaie, prix", micro="parler, podcast", seche="sèche-cheveux, coiffure", ciseaux="coiffeur, coupe", biere="brasserie, pub", pain="boulangerie, farine, levain", crepes="petit-déjeuner, brunch", bouee="natation, plage, piscine", cartes="tarot, jeu, hasard", cigarette="arrêter de fumer, tabac", imprimante_3d="impression 3D", bulle="message, avis", clap="tournage, montage", camera="photo", pinceau="peintre en bâtiment", main="toucher, aider", porte="entrer, la première fois", document="devis, facture, contrat, formulaire", assiette="plat du restaurant", casserole="cuisiner, recette", robinet="plombier, fuite, salle de bain", seau="ménage, nettoyage",
     casque_chantier="maçon, carreleur, couvreur, travaux", immeuble="appartements, bureaux", graphique="ventes, chiffres qui montent", cible="objectif, marketing", boussole="trouver sa voie, conseil", sablier="attendre, le temps qui passe", horloge="heure, horaire", calendrier="rendez-vous, date", canape="meuble, salon, psychologue", lotus="yoga, spa, calme", creme="soin du visage", savon="bain, fait main", medicament="pharmacie", stethoscope="médecin, infirmier, vétérinaire", balance="poids, régime", trophee="gagner, réussir", diplome="études, examen", ordinateur="site internet, informatique, travail de bureau", telephone="smartphone, réseaux sociaux",
@@ -242,13 +242,14 @@ def sans_monnaie(s, sujet=""):
             if t.get("objet") == "piece": del t["objet"]
             if isinstance(t.get("autour"), list): t["autour"] = [x for x in t["autour"] if x != "piece"]
     return s
-NOMS3 = dict(fr={x: x.replace("_", " ") for x in EN3D}, en=dict(re.findall(r"`(\w+)` \(([^:;,()]+)", (R / "moteur/format-en.md").read_text(encoding="utf-8"))))
 def nomme(sujet, lg="fr"):
     """L'objet que la personne nomme elle-même, quand l'IA n'a pas choisi à temps : « Mon magasin de vinyles » recevait la chaussure de la boutique voisine (30.12.2026). Le mot précis vient en dernier en français (camion à pizza), en premier en anglais (pizza truck)."""
     nus = lambda s: [m.rstrip("sx") for m in map(Decoupe.nu, re.findall(r"[^\W\d_]{3,}", s)) if m not in ("and", "its", "the", "with")]; M = nus(sujet); L = []
     for x in EN3D:
-        N = nus(NOMS3[lg].get(x, "")); r = [M.index(n) for n in N if n in M]
-        if r and (lg == "en" or len(r) == len(N)): L.append((max(r) if lg == "fr" else -min(r), len(r), x))
+        if x == "piece" and not ARGENT.search(sujet): continue          # une pièce de théâtre n'est pas de la monnaie
+        for nom in phrase.O.get(x, {}).get(lg, ()):          # tous ses noms (mots3.json) : « disque », « record »
+            N = nus(phrase.ARTICLE.sub("", nom)); r = [M.index(n) for n in N if n in M]
+            if N and len(r) == len(N): L.append((max(r) if lg == "fr" else -min(r), len(r), x))
     return max(L)[2] if L else None
 def choisit_heros(sujet, lg="fr"):
     """L'objet qui montre le sujet, choisi sur toute la phrase. Un mot reconnu ne suffit pas : « commander pour la fête des mères sans COURIR » (une fleuriste) donnait un haltère."""
@@ -403,7 +404,9 @@ def orthographe(textes, dit, lg="fr"):
 
 
 def creer(d, dit):
-    licence.controle_voix(d.get("voix")); sujet = d["sujet"].strip()[:2500]; lg = choisit_langue(d, sujet); nom = nom_de(sujet, lg); sien = texte_a_soi(sujet); D = dossier(nom, sujet, d.get("photos")); voix = voix_de(lg).choix(d.get("voix")); t0 = time.time(); dit(e="projet", nom=nom, langue=lg)
+    licence.controle_voix(d.get("voix")); sujet = d["sujet"].strip()[:2500]; lg = choisit_langue(d, sujet)
+    if not d.get("photos") and not d.get("mise") and (a := phrase.scene(sujet, lg)): return anime(d, sujet, a, dit)
+    nom = nom_de(sujet, lg); sien = texte_a_soi(sujet); D = dossier(nom, sujet, d.get("photos")); voix = voix_de(lg).choix(d.get("voix")); t0 = time.time(); dit(e="projet", nom=nom, langue=lg)
     base = f"Sujet : {sujet}\nCe qu'on sait : {d.get('faits') or 'rien de plus'}\nCe qu'on offre à qui répond : {d.get('offre') or '(rien : proposez seulement de répondre)'}" if lg == "fr" else f"Topic: {sujet}\nWhat we know: {d.get('faits') or EN_.SANS_FAIT}\nWhat we offer to those who reply: {d.get('offre') or EN_.SANS_OFFRE}"
     scen = (EN_.SCENARISTE + EN_.SORTIE) if lg == "en" else (ICI / "scenariste.md").read_text(encoding="utf-8") + SORTIE_FR
     t = "\n".join(phrases(sujet)) if sien else ""; u = ""
@@ -582,16 +585,27 @@ def pose_objets(f, d):
     return dict(objets=sorted(O), a_corriger=r)
 
 
+def tete_seule(D, nom, sujet, s, d, lg):
+    """La tête du film d'une animation seule : sans sous-titres ni appel, aux couleurs des extraits que nous montrons si personne n'en a choisi."""
+    vus = json.dumps(s, ensure_ascii=False); marque = d.get("marque") or ("Automatic" if '"montre"' in vus else "Parfum" if '"parfum"' in vus else "")          # écrit sur le cadran, sur le flacon
+    F = tete_de(D, nom, "", d.get("couleur") or "", sujet[:60], marque, None, d.get("heros") or s.get("objet") or "camera", d.get("objets3d"), lg)
+    if not d.get("couleur"): F["couleurs"] = dict(accent="#8B6CFF", lueur="#5B3DF5", nuit="#05070D")
+    return F | dict(sous_titres=False, musique=d.get("musique") is not False, fin=0)
+
+
+def anime(d, sujet, a, dit):
+    """La page a reçu une phrase qui ne dit qu'un geste (« Ouvre un burger, couche par couche ») : sa scène est déjà connue (phrase.py), sans IA ni voix."""
+    t0 = time.time(); lg, s = a["langue"], atelier.scene_seule(a["scene"]); nom = nom_de(sujet, lg); D = dossier(nom, sujet, None); dit(e="projet", nom=nom, langue=lg, seule=True)
+    dit(e="film", F=tete_seule(D, nom, sujet, s, dict(marque=d.get("marque"), couleur=d.get("couleur") or a["couleur"]), lg) | dict(mise=True), suites={}, photos={}); dit(e="scene", i=0, s={"nom": "animation", **s}); dit(e="compte", n=1); dit(e="fin", s=round(time.time() - t0, 1))
+
+
 def animation(d):
     """Une phrase, une animation : une seule scène, sans voix ni sous-titres, dessinée tout de suite ; la page ne s'ouvre pas. « nom », rendu la première fois, refait la même. Rend le fichier, une image de chaque étape côte à côte et ce qui reste à corriger."""
     s = d.get("scene"); s = json.loads(s) if isinstance(s, str) else s
     if not isinstance(s, dict) or not s.get("type"): raise RuntimeError("Il manque « scene » : { \"type\", \"objet\", \"temps\" }, comme dans mode_emploi.")
-    phrase = str(d.get("sujet") or s.get("dit") or s.get("nom") or "animation").strip(); lg = choisit_langue(d, phrase); nom = re.sub(r"[^a-z0-9-]", "", str(d.get("nom") or "")); D = FILMS / nom; large = d.get("forme") == "large"
-    if not nom or not (D / "film.json").exists(): nom = nom_brouillon(phrase, lg); D = dossier(nom, phrase, [dict(nom=f"photo{i}" if i else "produit", chemin=c) for i, c in enumerate(d.get("photos") or [])]); (D / "brouillon.json").write_text(json.dumps(dict(sujet=phrase), ensure_ascii=False), encoding="utf-8")
-    vus = json.dumps(s, ensure_ascii=False); marque = d.get("marque") or ("Automatic" if '"montre"' in vus else "Parfum" if '"parfum"' in vus else "")          # écrit sur le cadran, sur le flacon
-    F = tete_de(D, nom, "", d.get("couleur") or "", "", marque, None, d.get("heros") or s.get("objet") or "camera", d.get("objets3d"), lg)
-    if not d.get("couleur"): F["couleurs"] = dict(accent="#8B6CFF", lueur="#5B3DF5", nuit="#05070D")          # les couleurs des extraits que nous montrons
-    (D / "film.json").write_text(atelier.ecrire_film(F | dict(sous_titres=False, musique=d.get("musique") is not False, fin=0, scenes=[{"nom": "animation", **atelier.scene_seule(s, large)}])), encoding="utf-8")
+    phrase_ = str(d.get("sujet") or s.get("dit") or s.get("nom") or "animation").strip(); lg = choisit_langue(d, phrase_); nom = re.sub(r"[^a-z0-9-]", "", str(d.get("nom") or "")); D = FILMS / nom; large = d.get("forme") == "large"
+    if not nom or not (D / "film.json").exists(): nom = nom_brouillon(phrase_, lg); D = dossier(nom, phrase_, [dict(nom=f"photo{i}" if i else "produit", chemin=c) for i, c in enumerate(d.get("photos") or [])]); (D / "brouillon.json").write_text(json.dumps(dict(sujet=phrase_), ensure_ascii=False), encoding="utf-8")
+    (D / "film.json").write_text(atelier.ecrire_film(tete_seule(D, nom, phrase_, s, d, lg) | dict(scenes=[{"nom": "animation", **atelier.scene_seule(s, large)}])), encoding="utf-8")
     exporter(dict(nom=nom, forme="large" if large else ""), lambda **x: None); f = D / ("sortie/video-large.mp4" if large else "sortie/video-verticale.mp4"); t = son.niveau(f)[1]; p = D / "sortie/planche.jpg"
     B = json.loads((D / "sortie/plan.json").read_text(encoding="utf-8"))["S"][0]; B = [*B["q"], B["b"]]; I = sorted({round((a + (b - a) * k) * atelier.IPS) for a, b in zip(B, B[1:]) for k in ((.35, .75) if len(B) < 5 else (.75,))} | {round(t * atelier.IPS) - 4})          # chaque étape une fois posée (pendant le passage de l'une à l'autre, tout est flou), puis la dernière image
     subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", str(f), "-vf", f"select='{'+'.join(f'eq(n,{i})' for i in I)}',scale={'520:-2,tile=3x' + str(-(-len(I) // 3)) if large else f'280:-2,tile={len(I)}x1'}", "-frames:v", "1", "-update", "1", "-q:v", "4", str(p)], check=True)

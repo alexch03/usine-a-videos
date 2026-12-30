@@ -78,7 +78,7 @@ def fabriquer(D, voix, sortie, K):
     if voix:
         v, s = sf.read(voix); v = v if v.ndim == 1 else v.mean(1); k0 = int(K * SR)
         if D.get("ouverture") and K: o, _ = sf.read(voix.with_name("ouverture.wav")); v = np.concatenate([o if o.ndim == 1 else o.mean(1), v]); k0 -= round(len(o) * SR / s)      # la phrase dite pendant la construction finit là où le film commence
-        v = F(resample_poly(v, SR, s) if s != SR else v, 85, "high"); v = v[:N - k0]; VX[k0:k0 + len(v)] = v; VX /= np.sqrt(np.mean(VX[np.abs(VX) > .02] ** 2)) / .14
+        v = F(resample_poly(v, SR, s) if s != SR else v, 85, "high"); v = v[:N - k0]; VX[k0:k0 + len(v)] = v; dit = VX[np.abs(VX) > .02]; VX /= np.sqrt(np.mean(dit ** 2)) / .14 if len(dit) else 1          # une animation n'a pas de voix : un silence n'a pas de volume à régler
     for x in D.get("extraits", []):              # le son propre d'une vidéo montrée dans le film : il parle à la place du narrateur, la musique s'efface dessous
         if not (f := du_film(sortie.parent.parent, x["fichier"])): continue
         y, r = sf.read(f); y = y if y.ndim == 2 else np.stack([y, y], 1); y = resample_poly(y, SR, r, axis=0) if r != SR else y; k0, n0 = int((K + x["a"]) * SR), int(x.get("de", 0) * SR); y = y[n0:n0 + int((x["b"] - x["a"]) * SR)][:max(0, N - k0)]
