@@ -12,27 +12,43 @@ FILMS = atelier.FILMS; OBJETS = {"telephone": (R / "objets/telephone/images", "u
 
 def reglages():
     """Avec quelle IA et quelle voix. Rien d'écrit : pas d'IA (Claude pilote alors la page par le connecteur), la voix du processeur."""
-    r = dict(ia="", adresse="", modele="", cle="", voix="processeur")
+    r = dict(ia="", adresse="", modele="", cle="", voix="processeur", voix_repos_s=120)          # voix_repos_s : une voix sur carte graphique rend la carte à la fin de chaque vidéo, ou après ce temps sans phrase (vidéo abandonnée, retouche) ; 0 = elle la garde
     if REGLAGES.exists(): r |= json.loads(REGLAGES.read_text(encoding="utf-8"))
     return r
 TYPES = {".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".json": "application/json", ".webp": "image/webp", ".png": "image/png", ".jpg": "image/jpeg", ".wav": "audio/wav", ".mp4": "video/mp4", ".woff2": "font/woff2", ".svg": "image/svg+xml"}
 
 
 class Voix:
-    """Un seul programme de voix, gardé chaud. Les phrases arrivent par petits paquets."""
+    """Un seul programme de voix, gardé chaud. Les phrases arrivent par petits paquets.
+    Sur carte graphique il s'en va dès que la vidéo n'a plus de phrase (Parleur.fini), ou après « voix_repos_s » secondes sans rien dire : la carte et 10 Go de mémoire sont rendus aux autres programmes. Il revient à la demande."""
     def __init__(self, langue="fr"):
-        self.langue, self.p, self.v, self.pret, self.erreur, self.noms, self.depart = langue, None, threading.Lock(), threading.Event(), "", [], threading.Lock(); self.lance = False
+        self.langue, self.p, self.v, self.pret, self.erreur, self.noms, self.depart = langue, None, threading.Lock(), threading.Event(), "", [], threading.Lock(); self.lance, self.utile, self.films = False, 0, {}
         if langue == "fr": self.demarre()          # le français part tout de suite ; l'anglais attend qu'une vidéo anglaise le demande : jamais deux modèles gardés sans besoin
     def demarre(self):
         with self.depart:
-            if not self.lance: self.lance = True; threading.Thread(target=self.chauffe, daemon=True).start()
+            self.utile = time.time()
+            if not self.lance or self.erreur: self.lance, self.erreur = True, ""; self.pret.clear(); threading.Thread(target=self.chauffe, daemon=True).start()
     def chauffe(self):
         v = reglages()["voix"] if self.langue == "fr" else "processeur"; (ICI / "tmp").mkdir(exist_ok=True); q = Path(v)          # « processeur », ou le dossier d'une voix Qwen3 si vous avez une carte graphique (français seulement)
         c = [os.environ.get("USINE_PYTHON_VOIX", sys.executable), "-X", "utf8", str(ICI / "voix_pocket.py"), *([] if self.langue == "fr" else [self.langue])] if v == "processeur" else [str(q / ".venv/Scripts/python.exe"), "-X", "utf8", str(ICI / "voix_qwen.py"), str(q), str(ICI / "tmp")]
         self.p = subprocess.Popen(c, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True, encoding="utf-8")
-        l = self.p.stdout.readline(); self.erreur = "" if l else "la voix ne démarre pas (python -m pip install -r requirements-voix.txt)"; self.pret.set()
+        l = self.p.stdout.readline(); self.erreur = "" if l else "la voix ne démarre pas (python -m pip install -r requirements-voix.txt)"
         try: self.noms = json.loads(l)["pret"]
-        except (ValueError, KeyError, TypeError): self.noms = ["conteur", "elle"]
+        except (ValueError, KeyError, TypeError): self.noms = self.noms or ["conteur", "elle"]
+        self.utile = time.time(); self.pret.set()
+        if l and v != "processeur": self.repos(self.p)
+    def repos(self, p):
+        """Attend que la voix ne serve plus, puis la ferme. Le réglage est relu à chaque tour : il se change sans redémarrer."""
+        while True:
+            time.sleep(2)
+            try: n = float(reglages()["voix_repos_s"] or 0)
+            except ValueError: continue          # le fichier est en train d'être écrit
+            if p.poll() is None and not (n and time.time() - self.utile > n): continue
+            with self.v, self.depart:          # jamais au milieu d'une phrase, ni pendant qu'on la rappelle
+                if p.poll() is None and time.time() - self.utile <= n: continue
+                try: p.stdin.close(); p.wait(20)
+                except (OSError, subprocess.TimeoutExpired): p.kill()
+                self.pret.clear(); self.lance = False; return
     def attendues(self):
         """Les voix de cette langue, lues dans voix.json : on peut les montrer avant même que le modèle soit chargé."""
         return ["conteur", "elle"] + [v["id"] for v in json.loads((ICI / "voix.json").read_text(encoding="utf-8")) if v["moteur"] == "pocket" and v.get("langue", "fr") == self.langue]
@@ -42,12 +58,12 @@ class Voix:
         noms = self.noms if self.langue == "fr" else [n for n in self.attendues() if n not in ("conteur", "elle")]          # en anglais : seulement les voix anglaises ; les deux de base ne servent que par défaut
         return [dict(id=n, nom=F.get(n, {}).get("nom", n), sexe=F.get(n, {}).get("sexe", ""), caractere=F.get(n, {}).get("caractere", "")) for n in sorted(noms, key=lambda n: rang.index(n) if n in rang else 99)]
     def choix(self, n):
-        self.demarre(); self.pret.wait(180); L = [v["id"] for v in self.liste()]; return n if n in L else L[0] if L else "conteur"
+        self.demarre(); self.noms or self.pret.wait(180); L = [v["id"] for v in self.liste()]; return n if n in L else L[0] if L else "conteur"
     def dire(self, textes, fichiers, voix):
-        self.demarre(); self.pret.wait(180)
-        if self.erreur: raise RuntimeError(self.erreur)
         with self.v:
-            self.p.stdin.write(json.dumps(dict(textes=textes, fichiers=[str(f) for f in fichiers], voix=voix)) + "\n"); self.p.stdin.flush(); r = json.loads(self.p.stdout.readline() or '{"ok":false,"erreur":"la voix s\'est arrêtée"}')
+            self.demarre(); self.pret.wait(180)
+            if self.erreur: raise RuntimeError(self.erreur)
+            self.p.stdin.write(json.dumps(dict(textes=textes, fichiers=[str(f) for f in fichiers], voix=voix)) + "\n"); self.p.stdin.flush(); r = json.loads(self.p.stdout.readline() or '{"ok":false,"erreur":"la voix s\'est arrêtée"}'); self.utile = time.time()
         if not r["ok"]: raise RuntimeError(r["erreur"])
 
 
@@ -214,10 +230,14 @@ class Parleur:
     """Les phrases d'un film, dites et écoutées au fur et à mesure, par petits paquets."""
     def __init__(self, D, voix, dit, langue="fr"): self.D, self.voix, self.dit, self.Q, self.dits, self.langue = D, voix, dit, queue.Queue(), {}, langue; threading.Thread(target=self.boucle, daemon=True).start()
     def ajoute(self, i, x):
-        if self.dits.get(i) != x: self.dits[i] = x; self.Q.put((i, x))
+        if self.dits.get(i) != x: self.dits[i] = x; self.Q.put((i, x)); voix_de(self.langue).films[self] = time.time()
     def attend(self, delai=240):
         t = time.time()
         while self.Q.unfinished_tasks and time.time() - t < delai: time.sleep(.05)
+    def fini(self):
+        """La dernière phrase est dite : la voix peut partir tout de suite, sauf si un autre film parle encore."""
+        self.attend(); V = voix_de(self.langue); V.films.pop(self, None)
+        if not any(p.Q.unfinished_tasks or time.time() - t < 60 for p, t in list(V.films.items())): V.utile = 0
     def boucle(self):
         while True:
             lot = [self.Q.get()]
@@ -248,7 +268,7 @@ def creer(d, dit):
     if (mise := mise_du_pack(d, sujet, D)):      # une vidéo d'un pack métier arrive avec sa mise en scène : aucune IA à appeler
         dit(e="lignes", L=[s["dit"] for s in mise["scenes"]]); dit(e="agent", a="scènes", m="reprend la mise en scène du pack"); V = Parleur(D, voix, dit, lg); dit(e="film", F=tete_de(D, nom, "", d.get("couleur") or mise["accent"], sujet.split(".")[0][:34], d.get("marque"), None, mise["heros"], mise.get("objets3d"), lg) | dict(mise=True), suites=suites(D), photos=photos(D))
         for n, s in enumerate(mise["scenes"]): V.ajoute(n, s["dit"]); dit(e="scene", i=n, s=s)
-        dit(e="compte", n=len(mise["scenes"])); V.attend(); V.Q.put(None); dit(e="fin", s=round(time.time() - t0, 1)); return
+        dit(e="compte", n=len(mise["scenes"])); V.fini(); V.Q.put(None); dit(e="fin", s=round(time.time() - t0, 1)); return
     if rec: dit(e="agent", a="scènes", m=f"recette : {rec['nom'].lower()}"); base += texte_recette(rec) + ("\n" + EN_.RECETTE if lg == "en" else "")
     dit(e="agent", a="texte", m="découpe votre texte" if sien else "cherche l'accroche")
     for x in () if sien else pense(scen, base + (EN_.NOTE_TEXTE if lg == "en" else ""), t=.8): t += x; dit(e="texte", d=x)
@@ -304,7 +324,7 @@ Rends le JSON sur une seule ligne par scène.{'' if rec else ' Au moins cinq typ
         while n < len(S) and coupe.p < len(coupe.W): s = S[n]; s["dit"] = coupe.prend(s.get("dit")); V.ajoute(n, s["dit"]); dit(e="scene", i=n, s=s); n += 1      # la voix part dès que la scène existe
     if tete is None: tete = entete('"scenes"'); dit(e="film", F=tete, suites=suites(D), photos=P)
     while coupe.p < len(coupe.W): x = coupe.prend(""); V.ajoute(n, x); dit(e="scene", i=n, s=dict(type="texte", nom="la suite", dit=x, temps=[{}])); n += 1
-    dit(e="compte", n=n); V.attend(); V.Q.put(None); dit(e="fin", s=round(time.time() - t0, 1))
+    dit(e="compte", n=n); V.fini(); V.Q.put(None); dit(e="fin", s=round(time.time() - t0, 1))
 
 
 def lien(a, b):
@@ -367,11 +387,11 @@ def pilote(d):
         s = d["scene"]; s = json.loads(s) if isinstance(s, str) else s
         if not str(s.get("dit") or "").strip(): raise RuntimeError("Il manque « dit », la phrase prononcée.")
         f["n"] = max(f["n"], i + 1); r = X.demande(20, e="scene", i=i, s=s); f["V"].ajoute(i, s["dit"]); return dict(numero=i + 1, a_corriger=r)
-    if q == "terminer": X.dit(e="compte", n=f["n"]); f["V"].attend(); return X.demande(90, e="fin")
+    if q == "terminer": X.dit(e="compte", n=f["n"]); f["V"].fini(); return X.demande(90, e="fin")
     if q == "regarder": return dict(image=X.demande(40, e="voir"))
     if q == "textes": (f["D"] / "sortie").mkdir(exist_ok=True); (f["D"] / "sortie/legende.txt").write_text(d.get("legende", "") + ("\n\n--- Message à ceux qui commentent\n" if f.get("langue", "fr") == "fr" else "\n\n--- Message to people who comment\n") + d.get("reponse", ""), encoding="utf-8"); X.dit(e="textes", legende=d.get("legende", ""), reponse=d.get("reponse", "")); return dict(ok=True)
     if q == "exporter":
-        f["V"].attend(); time.sleep(1); forme = "atelier" if d.get("forme") == "atelier" else ""; exporter(dict(nom=f["nom"], forme=forme), lambda **x: X.dit(**(x | dict(e="exporte")))); return dict(fichier=str(f["D"] / ("sortie/ecran-a-filmer.mp4" if forme else "sortie/video-verticale.mp4")))
+        f["V"].fini(); time.sleep(1); forme = "atelier" if d.get("forme") == "atelier" else ""; exporter(dict(nom=f["nom"], forme=forme), lambda **x: X.dit(**(x | dict(e="exporte")))); return dict(fichier=str(f["D"] / ("sortie/ecran-a-filmer.mp4" if forme else "sortie/video-verticale.mp4")))
     raise RuntimeError("Demande inconnue.")
 
 

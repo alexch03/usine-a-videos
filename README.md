@@ -18,7 +18,13 @@
 
 Claude vous demande votre accord, installe ce qui manque (1 à 2 Go, une seule fois), écrit la vidéo, la monte devant vous et vous donne le fichier. Il faut un abonnement Claude qui comprend Claude Code, et Google Chrome.
 
-Pas d'idée ? **[140 phrases prêtes à copier, par métier](https://kibernai.ch/usine/phrases?utm_source=github)** : restaurant, coiffure, fleuriste, garage, créateur de contenu, boutique en ligne…
+**Vous utilisez déjà Claude Code dans un terminal ?** Une seule ligne, puis demandez votre vidéo depuis n'importe quel dossier :
+
+```
+claude plugin install video-studio --marketplace alexch03/usine-a-videos
+```
+
+Pas d'idée ? **[250 phrases prêtes à copier, pour 25 métiers](https://kibernai.ch/usine/phrases?utm_source=github)** : restaurant, coiffure, fleuriste, garage, créateur de contenu, boutique en ligne…
 
 Sans Claude, l'usine s'ouvre aussi seule (`INSTALLER.cmd` sous Windows) : le bouton « Mon IA » accepte une autre IA, même un modèle gratuit qui tourne chez vous.
 

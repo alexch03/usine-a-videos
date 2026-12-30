@@ -71,7 +71,8 @@ function panneauScene(f, t, cons) {
   if (FILM.signature) T(FILM.signature, X0 + 10, Y0 + SH + 30, 13.5, ACCENT_CLAIR, { w: 700 }); T(`image ${String(Math.round(f * 30)).padStart(4, '0')} / ${Math.round(DUR * 30)}`, X0 + SW - 6, Y0 + SH + 30, 12, '#8D8371', { f: 'Mono', a: 'right' }); MOT = null;
 }
 function ecran(t) {
-  const cons = t < CONS, f = cons ? Math.min(DUR - .05, t / (CONS - .35) * DUR) : Math.min(DUR - 1e-3, t - CONS); REG = { x: 540, y: 960, s: 1, o: 1 }; ctx.save(); film(f); ctx.restore(); const g = REG; ctx.filter = 'none'; ctx.globalAlpha = 1; REG = g; MOT = FILM.langue == 'en' ? enAnglais : null; studio(f, t, cons); MOT = null; panneauScene(f, t, cons); MOT = FILM.langue == 'en' ? enAnglais : null;
+  const cons = t < CONS, s0 = PLAN.S[0], cle = Math.max(0, Math.min(s0.q[0] + 1.1, (s0.q[1] ?? s0.b) - .08)), tient = Math.min(.3, CONS * .12);      // on ouvre sur l'image clé, tenue un instant : la première image du reel et sa couverture
+  const f = cons ? Math.min(DUR - .05, cle + Math.max(0, t - tient) / (CONS - .35 - tient) * (DUR - cle)) : Math.min(DUR - 1e-3, t - CONS); REG = { x: 540, y: 960, s: 1, o: 1 }; ctx.save(); film(f); ctx.restore(); const g = REG; ctx.filter = 'none'; ctx.globalAlpha = 1; REG = g; MOT = FILM.langue == 'en' ? enAnglais : null; studio(f, t, cons); MOT = null; panneauScene(f, t, cons); MOT = FILM.langue == 'en' ? enAnglais : null;
   if (cons) for (const [n, c] of TACHES) curseur(n, c, t); else { fleche('rythme', COUL.rythme, xt(f) + 4, TY + 296); const v = f * .8, j = Math.floor(v), q = [[330, 330], [460, 520], [380, 650], [500, 420]], u = lent((v - j) * 1.5); fleche('contrôle', COUL['contrôle'], lerp(q[j % 4][0], q[(j + 1) % 4][0], u), lerp(q[j % 4][1], q[(j + 1) % 4][1], u)) }
   MOT = null;
 }

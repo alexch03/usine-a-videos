@@ -1,0 +1,14 @@
+{
+  "name": "kibernai",
+  "owner": { "name": "Kibernai", "url": "https://kibernai.ch" },
+  "description": "The Video Studio: one sentence to Claude, and a vertical video edits itself in front of you. Free, on your own computer. English and French.",
+  "plugins": [
+    {
+      "name": "video-studio",
+      "source": "./plugin",
+      "description": "Make a Reel, a TikTok or a Short from one sentence: script, spoken voice, 3D objects, music and captions, edited in front of you. Free, on your own computer. English and French.",
+      "category": "media",
+      "keywords": ["video", "reels", "tiktok", "shorts", "ads", "voice", "3d", "captions", "francais"]
+    }
+  ]
+}

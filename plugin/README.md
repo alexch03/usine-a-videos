@@ -1,0 +1,34 @@
+# The Video Studio, inside Claude Code
+
+**You write one sentence. A vertical video edits itself in front of you.** The script, a spoken voice, 3D objects, music and captions, in 20 to 30 seconds, ready for Reels, TikTok and Shorts. Free, as many videos as you want, in English and in French.
+
+## Install
+
+```
+claude plugin install video-studio --marketplace alexch03/usine-a-videos
+```
+
+Or, inside Claude Code: `/plugin marketplace add alexch03/usine-a-videos`, then `/plugin install video-studio@kibernai`.
+
+## Ask
+
+- Make me a video about why my sourdough takes two days.
+- Make me an ad for my hair salon, with these three photos.
+- Fais-moi une vidéo sur les trois erreurs de mes clients.
+
+No idea? [250 sentences ready to copy, for 25 kinds of work](https://kibernai.ch/usine/phrases-en?utm_source=plugin) ([en français](https://kibernai.ch/usine/phrases?utm_source=plugin)).
+
+## What it does on your computer
+
+- This plugin holds one skill and nothing else: no server, no hook, no tracking.
+- The first time, after asking you, Claude downloads the studio from [its GitHub page](https://github.com/alexch03/usine-a-videos) into your home folder, then Python, FFmpeg and a voice model (1 to 2 GB in all).
+- The voice, the editing and the export run on your computer. Your topic and your photos go only to the AI you already use, Claude.
+- The studio publishes nothing and sends us nothing. Even a Premium key is checked on your computer, offline.
+
+You need a Claude plan that includes Claude Code, and Google Chrome.
+
+## Free, and Premium
+
+The whole studio is free, with a small "Made with Kibernai" at the end of each video. [Premium](https://kibernai.ch/usine/en?utm_source=plugin) puts your own brand there instead. The videos are yours either way.
+
+Licence: [LICENCE.md](https://github.com/alexch03/usine-a-videos/blob/main/LICENCE.md). Help: support@kibernai.ch.

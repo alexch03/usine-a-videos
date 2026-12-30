@@ -130,8 +130,8 @@ photo: { geste: 'calme', dessin(t, s) {
   s.temps.forEach((x, j) => j == i && titre(x.ecrit, x.place == 'haut' ? 260 : 1290 - hauteur(x.ecrit, 170) + 100, 170, BLANC, s.q[j] - .04, t));
 } },
 liste: { geste: 'ressort', dessin(t, s) {
-  // un titre, puis un point par temps, chacun sur son mot
-  const c = decor(s.fond || 'nuit'), P = s.temps.slice(1), n = P.length, pas1 = Math.min(236, 940 / Math.max(1, n - 1)), haut = Math.max(570, 1010 - pas1 * (n - 1) / 2), z = n > 5 ? .86 : 1;
+  // un titre, puis un point par temps, chacun sur son mot ; le dernier s'arrête au-dessus des sous-titres
+  const c = decor(s.fond || 'nuit'), P = s.temps.slice(1), n = P.length, z = n > 5 ? .8 : 1, pas1 = Math.min(236, (1520 - 92 * z - 570) / Math.max(1, n - 1)), haut = Math.max(570, 1010 - pas1 * (n - 1) / 2);
   titre(s.temps[0].ecrit, Math.max(270, haut - 150 - hauteur(s.temps[0].ecrit, 150)), 150, c, s.q[0], t);
   P.forEach((p, i) => zoom(540, haut + i * pas1, z, () => point(p.ecrit, i, haut + i * pas1, t - s.q[i + 1], i == quel(t, s) - 1, s.puce)));
 } },
