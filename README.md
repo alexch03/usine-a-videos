@@ -22,6 +22,8 @@ Then ask, from any folder. One sentence, one 3D animation (4 to 7 seconds, verti
 
 > Take me inside this watch.
 
+Measured on clean test machines with a fast connection: on a Mac (Apple silicon), 47 seconds to install, then a minute and a half per animation. On Windows with no graphics card, under 2 minutes, then 4 to 5. On a PC with a graphics card, an animation takes 14 to 20 seconds.
+
 Or a whole video, with a script and a voice:
 
 > Make me a video about our burger. It opens up, layer by layer.
