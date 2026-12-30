@@ -7,7 +7,7 @@ on:
 jobs:
   animation:
     if: github.event_name != 'push' || startsWith(github.ref_name, 'essai-animation')
-    strategy: { fail-fast: false, matrix: { os: [windows-latest, macos-15] } }
+    strategy: { fail-fast: false, matrix: { os: [windows-latest, macos-latest] } }
     runs-on: ${{ matrix.os }}
     timeout-minutes: 45
     steps:
