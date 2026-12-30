@@ -10,6 +10,8 @@ claude plugin install video-studio --marketplace alexch03/usine-a-videos
 
 Or, inside Claude Code: `/plugin marketplace add alexch03/usine-a-videos`, then `/plugin install video-studio@kibernai`.
 
+To update it later: `claude plugin update video-studio@kibernai`. The studio itself updates on its own, once per conversation.
+
 ## Ask
 
 - Make me a video about why my sourdough takes two days.

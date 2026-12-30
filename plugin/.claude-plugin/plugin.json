@@ -1,7 +1,7 @@
 {
   "name": "video-studio",
   "displayName": "The Video Studio",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Make a Reel, a TikTok or a Short from one sentence: script, spoken voice, 3D objects, music and captions, edited in front of you. Free, on your own computer. English and French.",
   "author": { "name": "Kibernai", "url": "https://kibernai.ch" },
   "homepage": "https://kibernai.ch/usine/en?utm_source=plugin",

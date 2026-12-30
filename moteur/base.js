@@ -47,10 +47,12 @@ function mot(s, y, sz, col, t0, t) {
   ctx.font = `900 ${sz}px Inter`; ctx.letterSpacing = -sz * .052 + 'px'; const w = ctx.measureText(s).width; if (w > 1000) ctx.scale(1000 / w, 1000 / w);
   T(s, 0, sz * .36, sz, col, { w: 900, a: 'center', ls: -sz * .052 }); ctx.restore();
 }
+// La vidéo seule (1080 x 1920) se regarde dans Instagram, dont les boutons couvrent la droite à partir de 920 px : les grands mots y tiennent entre 140 et 940. Filmée sur un portable, ils prennent toute la largeur.
+const SEULE = () => typeof FORMAT != 'undefined' && FORMAT == 'vertical', LARGE = () => SEULE() ? 800 : 940;
 // un titre d'une à trois lignes, la taille s'adapte à la plus longue
 function titre(L, y, sz, col, t0, t) {
   L = [].concat(L || []); ctx.font = `900 ${sz}px Inter`; ctx.letterSpacing = -sz * .052 + 'px';
-  const w = Math.max(1, ...L.map(s => ctx.measureText(s).width)), z = sz * Math.min(1, 940 / w); L.forEach((s, i) => mot(s, y + i * z * 1.04, z, col, t0 + i * .1, t)); return z * 1.04 * L.length;
+  const w = Math.max(1, ...L.map(s => ctx.measureText(s).width)), z = sz * Math.min(1, LARGE() / w); L.forEach((s, i) => mot(s, y + i * z * 1.04, z, col, t0 + i * .1, t)); return z * 1.04 * L.length;
 }
 // un texte posé sur une image : une ombre large le détache
 const detache = f => { ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.72)'; ctx.shadowBlur = 46; ctx.shadowOffsetY = 6; f(); ctx.restore() };
@@ -92,7 +94,7 @@ function sousTitres(t) {
 
 // ── les scènes sans produit
 const decor = n => { if (n == 'papier') { papier(); return ENCRE } if (n == 'accent') { fond(ACCENT); return SUR_ACCENT } if (n == 'blanc') { fond(BLANC); return ENCRE } nuit(540, 960, .9); return BLANC };
-const hauteur = (L, sz) => { L = [].concat(L || []); ctx.font = `900 ${sz}px Inter`; ctx.letterSpacing = -sz * .052 + 'px'; return sz * Math.min(1, 940 / Math.max(1, ...L.map(s => ctx.measureText(s).width))) * 1.04 * L.length };
+const hauteur = (L, sz) => { L = [].concat(L || []); ctx.font = `900 ${sz}px Inter`; ctx.letterSpacing = -sz * .052 + 'px'; return sz * Math.min(1, LARGE() / Math.max(1, ...L.map(s => ctx.measureText(s).width))) * 1.04 * L.length };
 // un texte ordinaire coupé en lignes
 function lignes(s, sz, w, g = 600) { ctx.font = `${g} ${sz}px Inter`; ctx.letterSpacing = '0px'; const L = ['']; for (const m of String(s).split(/\s+/)) { const q = (L.at(-1) + ' ' + m).trim(); if (L.at(-1) && ctx.measureText(q).width > w) L.push(m); else L[L.length - 1] = q } return L }
 const legende = (s, y, c, t0, t, sz = 52) => opacite(cl((t - t0) / .25), () => lignes(s, sz, 900).slice(0, 3).forEach((x, i) => T(x, 540, y + i * sz * 1.25 + (1 - vite((t - t0) / .4)) * 24, sz, c, { a: 'center', w: 600 })));
