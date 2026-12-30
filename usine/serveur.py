@@ -5,7 +5,7 @@ from pathlib import Path
 import numpy as np, soundfile as sf
 from scipy.signal import resample_poly
 ICI = Path(__file__).resolve().parent; R = ICI.parent; sys.path[:0] = [str(R), str(R / "moteur")]
-import atelier, licence, navigateur, son, voix as calage, langue as LANG, ecrire_en as EN_  # noqa: E402
+import atelier, fautes, licence, navigateur, son, voix as calage, langue as LANG, ecrire_en as EN_  # noqa: E402
 PORT = int(os.environ.get("USINE_PORT", 4870)); REGLAGES = Path(os.environ.get("USINE_REGLAGES", ICI / "reglages.json"))      # ne quitte jamais cet ordinateur (hors du dépôt)
 FILMS = atelier.FILMS; OBJETS = {"telephone": (R / "objets/telephone/images", "un téléphone qui affiche un reel, puis s'ouvre en étages : texte, voix, montage, publication, réponse. Vue en plus : \"mur\" = dix téléphones, dix chaînes"), "cafetiere": (R / "films/cafetiere/images", "une cafetière italienne en métal, qui se démonte pièce par pièce")}; ACCENTS = {"telephone": ("#FFC629", "#36E39A", "#7FE3FF")}      # lisibles sur l'objet
 
@@ -183,8 +183,14 @@ class Decoupe:
         self.p += n; return " ".join(reste[:n])
 
 
+IDEE = re.compile(r"\.\s+(?:Première phrase|Opening line)\s*:")          # la forme des idées de nos pages (vente/site/phrases.json)
+def texte_a_soi(sujet):
+    """La personne a collé son propre texte, quatre phrases au moins : on n'en change pas un mot. Une idée de nos pages n'en est pas un, même si sa première phrase en vaut quatre (« Dimanche soir. Salle de bain. Ciseaux de cuisine. Posez-les. ») : 25 idées sur 520 faisaient lire leur titre à voix haute (30.12.2026)."""
+    return len(phrases(sujet)) >= 4 and len(sujet) > 110 and not IDEE.search(sujet)
+
+
 def nom_de(sujet, langue="fr"):
-    sujet = re.split(r"\.\s+(?:Première phrase|Opening line)\s*:", sujet)[0]          # les liens de nos pages donnent aussi la première phrase
+    sujet = IDEE.split(sujet)[0]          # les liens de nos pages donnent aussi la première phrase
     s = "".join(c for c in unicodedata.normalize("NFD", sujet.lower()) if not unicodedata.combining(c)); vides = set("le la les un une des de du d l en et a au aux dans sur pour par avec comment pourquoi votre vos mon ma mes son sa ses ce cette est qui que quoi".split() + (["the", "an", "and", "of", "to", "in", "on", "for", "with", "your", "my", "how", "why", "is", "are", "this", "that", "what", "you", "it", "at", "by"] if langue == "en" else []))
     n = "-".join([m for m in re.findall(r"[a-z0-9]+", s) if m not in vides][:3]) or "film"; k = 1; b = n
     while (FILMS / n).exists(): k += 1; n = f"{b}-{k}"
@@ -223,7 +229,7 @@ def pieces(x):
 DEMANDE3 = """LE FILM EST EN 3D. Écris juste après "titre" : "heros": "un objet", celui qui résume le sujet. Objets fournis : """ + ", ".join(x for x in EN3D if x != "cube") + """. S'il en faut un autre, décris-le dans "objets3d", juste après "heros" (format : « Fabriquer un objet qui n'existe pas »), un seul, dix pièces au plus. Au moins six scènes en 3D (detail, voyage, sortie, eclate, assemble, defile, ecroule, essaim, orbite, frappe), une seule `eclate`, un seul `voyage`. Chaque chose nommée par la voix a son objet, sur son mot. Tu peux garder une scène `messages` ou `saisie`."""
 PRECIS = dict(cle="clé de maison", cle_plate="mécanicien, réparer", ballon="foot", glace="cornet", bouteille="vin", terre="la planète", piece="monnaie, prix", micro="parler, podcast", seche="sèche-cheveux, coiffure", ciseaux="coiffeur, coupe", biere="brasserie, pub", pain="boulangerie, farine, levain", crepes="petit-déjeuner, brunch", bouee="natation, plage, piscine", cartes="tarot, jeu, hasard", cigarette="arrêter de fumer, tabac", imprimante_3d="impression 3D", bulle="message, avis", clap="tournage, montage", camera="photo", pinceau="peintre en bâtiment", main="toucher, aider", porte="entrer, la première fois", document="devis, facture, contrat, formulaire", assiette="plat du restaurant", casserole="cuisiner, recette", robinet="plombier, fuite, salle de bain", seau="ménage, nettoyage",
     casque_chantier="maçon, carreleur, couvreur, travaux", immeuble="appartements, bureaux", graphique="ventes, chiffres qui montent", cible="objectif, marketing", boussole="trouver sa voie, conseil", sablier="attendre, le temps qui passe", horloge="heure, horaire", calendrier="rendez-vous, date", canape="meuble, salon, psychologue", lotus="yoga, spa, calme", creme="soin du visage", savon="bain, fait main", medicament="pharmacie", stethoscope="médecin, infirmier, vétérinaire", balance="poids, régime", trophee="gagner, réussir", diplome="études, examen", ordinateur="site internet, informatique, travail de bureau", telephone="smartphone, réseaux sociaux",
-    enveloppe="courrier, e-mail, newsletter", carte_bancaire="payer, fidélité", calculatrice="comptabilité, impôts", tirelire="épargne", panier="achats en ligne", carton="colis, emballage", cadeau="offrir, fête", camion="livraison, déménagement, routier", pneu="roue de voiture", casque_moto="moto", legumes="marché, maraîcher", chevalet="artiste, tableau, dessin", machine_a_coudre="couture", tshirt="vêtements", robe="mariée, mode", bague="bijou, mariage", sac="sac à main", rouge_a_levres="maquillage", vernis="ongles", peluche="enfant, jouet", biberon="bébé", manette="jeu vidéo", casque_audio="musique, oreille", vinyle="disque, DJ",
+    enveloppe="courrier, e-mail, newsletter", carte_bancaire="payer, fidélité", carte_visite="se présenter, garder un contact, rappeler un client", volant="conduire, permis, auto-école", thermometre="température, chaud, froid, fièvre", calculatrice="comptabilité, impôts", tirelire="épargne", panier="achats en ligne", carton="colis, emballage", cadeau="offrir, fête", camion="livraison, déménagement, routier", pneu="roue de voiture", casque_moto="moto", legumes="marché, maraîcher", chevalet="artiste, tableau, dessin", machine_a_coudre="couture", tshirt="vêtements", robe="mariée, mode", bague="bijou, mariage", sac="sac à main", rouge_a_levres="maquillage", vernis="ongles", peluche="enfant, jouet", biberon="bébé", manette="jeu vidéo", casque_audio="musique, oreille", vinyle="disque, DJ",
     cerveau="mémoire, idées", ampoule="idée, électricité", cadenas="secret, mot de passe, serrurier", fusee="lancer son entreprise", robot="intelligence artificielle", valise="voyage, hôtel", tente="camping", sac_a_dos="randonnée", parapluie="pluie, assurance", lit="sommeil, chambre", basket="chaussures, courir", haltere="musculation", coeur="amour, tatouage", couteau="chef, boucher", theiere="thé", tasse="café", cocktail="bar", perceuse="bricolage", marteau="menuisier", enceinte="son, fête", lunettes="voir, opticien", guide="petit livret", arbre="jardin, haie", dent="dentiste", fondue="fondue au fromage")          # ce que chaque objet montre, quand son nom ne suffit pas
 ALIAS3 = dict(piece="argent_monnaie", cle="cle_de_maison", grillepain="toaster")          # un nom qui trompait l'IA : « la PIÈCE ratée » d'une potière donnait de la monnaie
 QUEL3 = dict(fr=("Tu choisis l'objet 3D qui ouvre une vidéo courte. Tu réponds par un seul nom de la liste, rien d'autre.", "Sujet de la vidéo", "L'objet qui fait comprendre CE sujet au premier coup d'œil : la chose dont on parle si elle est dans la liste ; sinon l'outil, le produit ou le lieu de ce métier. Ne te fie pas à un mot isolé de la phrase. Un seul nom :"),
@@ -375,25 +381,27 @@ def choisit_langue(d, *textes):
 
 def orthographe(textes, dit, lg="fr"):
     """Les mots à l'écran, relus d'un coup : une faute y est écrite en très grand."""
-    J = json.dumps(textes, ensure_ascii=False); t = "".join(pense(EN_.ORTHO, EN_.ORTHO_DEMANDE.format(dit=dit, textes=J), t=0) if lg == "en" else pense("Tu es correcteur. Tu corriges l'orthographe et les mots coupés ou déformés de textes d'écran très courts, sans rien reformuler ni rallonger. Les CAPITALES restent en capitales, avec leurs accents.", "Le texte dit par la voix, pour le contexte : " + dit + "\n\nRends UNIQUEMENT ce tableau JSON corrigé, même nombre d'éléments, même ordre :\n" + J, t=0))
+    textes = fautes.choisit(textes, dit, lg, lambda *a: "".join(pense(*a, t=0)))
+    J = json.dumps(textes, ensure_ascii=False); t = "".join(pense(EN_.ORTHO, EN_.ORTHO_DEMANDE.format(dit=dit, textes=J), t=0) if lg == "en" else pense("Tu es correcteur. Tu corriges l'orthographe, les accords (« ÇA COMPTENT » devient « ÇA COMPTE ») et les mots coupés ou déformés de textes d'écran très courts, sans rien reformuler ni rallonger. Les CAPITALES restent en capitales, avec leurs accents.", "Le texte dit par la voix, pour le contexte : " + dit + "\n\nRends UNIQUEMENT ce tableau JSON corrigé, même nombre d'éléments, même ordre :\n" + J, t=0))
     L = json.loads(t[t.index("["):t.rindex("]") + 1]); return L if len(L) == len(textes) else textes
 
 
 def creer(d, dit):
-    licence.controle_voix(d.get("voix")); sujet = d["sujet"].strip()[:2500]; lg = choisit_langue(d, sujet); nom = nom_de(sujet, lg); sien = len(phrases(sujet)) >= 4 and len(sujet) > 110; D = dossier(nom, sujet, d.get("photos")); voix = voix_de(lg).choix(d.get("voix")); t0 = time.time(); dit(e="projet", nom=nom, langue=lg)
+    licence.controle_voix(d.get("voix")); sujet = d["sujet"].strip()[:2500]; lg = choisit_langue(d, sujet); nom = nom_de(sujet, lg); sien = texte_a_soi(sujet); D = dossier(nom, sujet, d.get("photos")); voix = voix_de(lg).choix(d.get("voix")); t0 = time.time(); dit(e="projet", nom=nom, langue=lg)
     base = f"Sujet : {sujet}\nCe qu'on sait : {d.get('faits') or 'rien de plus'}\nCe qu'on offre à qui répond : {d.get('offre') or '(rien : proposez seulement de répondre)'}" if lg == "fr" else f"Topic: {sujet}\nWhat we know: {d.get('faits') or EN_.SANS_FAIT}\nWhat we offer to those who reply: {d.get('offre') or EN_.SANS_OFFRE}"
     scen = (EN_.SCENARISTE + EN_.SORTIE) if lg == "en" else (ICI / "scenariste.md").read_text(encoding="utf-8") + SORTIE_FR
     t = "\n".join(phrases(sujet)) if sien else ""; u = ""
     P0 = photos(D); sur = None; rec = d.get("recette") or "auto"; rec = None if sien or P0 or rec == "libre" or (d.get("objet") or "auto") not in ("auto", "3d", *EN3D) else RECETTES.get(rec) or RECETTES[(sur := d.get("exemple") or trouve(sujet, lg))["recette"] if d.get("vite") else choisit_recette(base)]
+    if rec and rec["id"] == "tension" and not d.get("offre") and not d.get("exemple") and d.get("recette") in (None, "", "auto"): rec = RECETTES["pari"]          # « Vous croyez savoir » garde sa réponse pour le message privé. Sans rien à envoyer, il ne reste qu'un faux secret (« le vrai détail : le burger, coupé en deux », 30.12.2026) : le pari, lui, donne la sienne
+    if (mise := mise_du_pack(d, sujet, D)):      # une vidéo d'un pack métier arrive avec sa mise en scène : aucune IA à appeler
+        dit(e="lignes", L=[s["dit"] for s in mise["scenes"]]); dit(e="agent", a="scènes", m="reprend la mise en scène du pack"); V = Parleur(D, voix, dit, lg); dit(e="film", F=tete_de(D, nom, "", d.get("couleur") or mise["accent"], sujet.split(".")[0][:34], d.get("marque"), None, mise["heros"], mise.get("objets3d"), lg) | dict(mise=True), suites=suites(D), photos=photos(D))
+        for n, s in enumerate(mise["scenes"]): V.ajoute(n, s["dit"]); dit(e="scene", i=n, s=s)
+        dit(e="compte", n=len(mise["scenes"])); V.fini(); V.Q.put(None); dit(e="fin", s=round(time.time() - t0, 1)); return
     quel = {}
     def cherche3():
         try: quel["h"] = choisit_heros(sujet, lg)
         except Exception: pass          # l'IA ne répond pas : l'objet du texte le plus proche
     if d.get("vite") and not d.get("exemple") and not P0 and (d.get("objet") or "auto") in ("auto", "3d"): quel["fil"] = threading.Thread(target=cherche3, daemon=True); quel["fil"].start()          # pendant que le texte s'écrit
-    if (mise := mise_du_pack(d, sujet, D)):      # une vidéo d'un pack métier arrive avec sa mise en scène : aucune IA à appeler
-        dit(e="lignes", L=[s["dit"] for s in mise["scenes"]]); dit(e="agent", a="scènes", m="reprend la mise en scène du pack"); V = Parleur(D, voix, dit, lg); dit(e="film", F=tete_de(D, nom, "", d.get("couleur") or mise["accent"], sujet.split(".")[0][:34], d.get("marque"), None, mise["heros"], mise.get("objets3d"), lg) | dict(mise=True), suites=suites(D), photos=photos(D))
-        for n, s in enumerate(mise["scenes"]): V.ajoute(n, s["dit"]); dit(e="scene", i=n, s=s)
-        dit(e="compte", n=len(mise["scenes"])); V.fini(); V.Q.put(None); dit(e="fin", s=round(time.time() - t0, 1)); return
     if rec: dit(e="agent", a="scènes", m=f"recette : {rec['nom'].lower()}"); base += texte_recette(rec, lg, d.get("offre"), sujet + " " + (sur or {}).get("sujet", "")) + (("\n\nTON SUJET, et rien d'autre : " if lg == "fr" else "\n\nYOUR TOPIC, and nothing else: ") + sujet if d.get("vite") else "") + ("\n" + EN_.RECETTE if lg == "en" else "")
     if rec and "fil" in quel: base += dedans(rec, quel, lg)
     dit(e="agent", a="texte", m="découpe votre texte" if sien else "cherche l'accroche")
