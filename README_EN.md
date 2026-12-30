@@ -20,8 +20,6 @@ No idea what to ask? **[250+ sentences ready to copy, sorted by job](https://kib
 claude plugin install video-studio --marketplace alexch03/usine-a-videos
 ```
 
-To update it later: `claude plugin update video-studio@kibernai`.
-
 To use it from Claude Desktop: run `python atelier.py claude --langue en`, then follow the two lines it prints.
 
 ## Install it yourself (Windows)
