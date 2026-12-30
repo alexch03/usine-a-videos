@@ -32,6 +32,8 @@ Puis, depuis n'importe quel dossier, une phrase pour une animation 3D (4 à 7 se
 
 > Fais-moi entrer dans cette montre.
 
+Cinq verbes font presque tout : **ouvre** un burger, couche par couche · **plonge** dans une caméra, jusqu'au capteur · **fabrique** une basket à partir de rien · **change** un téléphone **en** rose · **montre**-moi un vélo, une voiture, puis une fusée. [Voir les douze phrases, et les copier](https://kibernai.ch/usine/motion-design-claude?utm_source=github).
+
 Mesuré sur des machines de test toutes neuves, avec une connexion rapide : sur un Mac (puce Apple), 47 secondes pour installer, puis une minute et demie par animation. Sous Windows sans carte graphique, moins de 2 minutes, puis 4 à 5. Sur un PC avec une carte graphique, une animation prend 14 à 20 secondes.
 
 Ou une vidéo entière, avec le texte et la voix :

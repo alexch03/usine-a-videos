@@ -22,6 +22,8 @@ Then ask, from any folder. One sentence, one 3D animation (4 to 7 seconds, verti
 
 > Take me inside this watch.
 
+Five verbs do almost everything: **open** a burger, layer by layer · **dive into** a camera, all the way to the sensor · **build** a sneaker out of thin air · **turn** a phone **into** a rose · **show** me a bike, a car, then a rocket. [See all twelve, and copy them](https://kibernai.ch/usine/claude-3d-animation-prompts?utm_source=github).
+
 Measured on clean test machines with a fast connection: on a Mac (Apple silicon), 47 seconds to install, then a minute and a half per animation. On Windows with no graphics card, under 2 minutes, then 4 to 5. On a PC with a graphics card, an animation takes 14 to 20 seconds.
 
 Or a whole video, with a script and a voice:
