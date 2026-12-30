@@ -6,7 +6,8 @@ from pathlib import Path
 T = json.loads((Path(__file__).resolve().parent / "mots3.json").read_text(encoding="utf-8")); O = T["objets"]
 plat = lambda x: " ".join(re.findall(r"[a-z0-9]+", unicodedata.normalize("NFD", x.lower().replace("œ", "oe")).encode("ascii", "ignore").decode()))
 ARTICLE = re.compile(r"^(?:un|une|des|du|la|le|l|a|an|the) ")
-NOMS = {lg: sorted(((ARTICLE.sub("", plat(n)), x) for x, o in O.items() for n in o[lg]), key=lambda k: -len(k[0])) for lg in ("fr", "en")}
+def noms(): return {lg: sorted(((ARTICLE.sub("", plat(n)), x) for x, o in O.items() for n in o[lg]), key=lambda k: -len(k[0])) for lg in ("fr", "en")}
+NOMS = noms()
 MOI = r"(?: moi| nous| me| us)?"
 # (geste, début de la phrase) ; un groupe par objet attendu. Les plus précis d'abord. « orbite< » : le centre est dit avant ce qui tourne autour.
 GESTES = dict(fr=[
@@ -27,11 +28,18 @@ GESTES = dict(fr=[
     ("assemble", r"(?:build|rebuild|assemble|construct|put together|make|create|craft|draw|sketch)" + MOI + r" (.+)"), ("defile", r"(?:show|give|rotate|spin|turn around|zoom in on|zoom on|close up of|close up on)" + MOI + r" (.+)")])
 # « Construisez votre maison avec nous », « Open a coffee shop in Austin » : un commerce qui parle, pas un objet à ouvrir
 AILLEURS = set("votre vos notre nos nous vous chez avec client clients video reel pub publicite annonce boutique magasin restaurant salon commerce entreprise agence cabinet atelier ecole garage hotel compte marque metier pourquoi comment your our we shop store restaurant agency business company salon school studio startup brand customers client clients ad advert commercial reel video why how because with without sans home like comme budget pro pros expert tip tips conseil conseils astuce astuces erreur erreurs mistake mistakes secret secrets prix price cost cher free gratuit before after avant apres when quand while".split())
-COMPOSES = re.compile(r"\b(?:" + "|".join(n for lg in NOMS for n, _ in NOMS[lg] if AILLEURS & set(n.split())) + r")s?\b")          # « business card » est un objet, « business » seul une affaire
+def composes(): return re.compile(r"\b(?:" + "|".join(n for lg in NOMS for n, _ in NOMS[lg] if AILLEURS & set(n.split())) + r")s?\b")          # « business card » est un objet, « business » seul une affaire
+COMPOSES = composes()
 VIDES = set("un une des du de la le les l d et puis ou en a au aux ce cet cette ces mon ma mes ton ta tes son sa ses moi toi piece pieces par couche couches morceau morceaux etape etapes jusqu jusque dans sur petit petite petits petites grand grande beau belle vieux vieille nouveau nouvelle joli jolie partir rien zero doucement lentement stp plait s il te vous tout toute entier entiere noyau coeur capteur interieur orbite tourner "
             "an the and then or of to in into out from this that these my me us i it its one by layer layers piece pieces step steps bit part parts little small big beautiful old new nice pretty tiny giant thin air scratch nothing slowly please all way down up open apart core center heart sensor inside whole".split())
 COULEURS = dict(rouge="#E5383B", red="#E5383B", bleu="#3B82F6", bleue="#3B82F6", blue="#3B82F6", vert="#22C55E", verte="#22C55E", green="#22C55E", jaune="#FFC629", yellow="#FFC629", dore="#E8B339", doree="#E8B339", golden="#E8B339", pink="#FF4F9A", turquoise="#14B8C4", violet="#8B6CFF", violette="#8B6CFF", purple="#8B6CFF")
 DEDANS = dict(montre=["cadran", "mouvement", "cœur"], camera=["lentille", "engrenages", "capteur"], enceinte=["membrane", "bobine", "aimant"], rose=["grands pétales", "pétales", "cœur"])          # les objets creux ou à couches : la caméra y entre ; les autres s'ouvrent
+
+
+def ajoute(N, M):
+    """D'autres objets que ceux du moteur (usine/objets.txt) : {objet: {fr, en, pieces}} et le nom de leurs pièces à l'écran."""
+    global COMPOSES
+    O.update({k: v for k, v in N.items() if k not in O}); T["mots"].update(M); NOMS.update(noms()); COMPOSES = composes()
 
 
 def objets(x, lg):

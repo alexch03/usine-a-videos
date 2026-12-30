@@ -2,7 +2,7 @@
 
 **You write one sentence. You get a 3D animation, or a whole vertical video that edits itself in front of you**: the script, a spoken voice, 3D objects, music and captions, in 20 to 30 seconds, ready for Reels, TikTok and Shorts. Free, as many as you want, in English and in French.
 
-[Try it right now](https://atelier.kibernai.ch/?de=plugin&lang=en&metier=animation), even on a phone: type a sentence like “Take a guitar apart, piece by piece”, nothing to install, no account. Or [tap one of 141 objects](https://kibernai.ch/usine/free-3d-animations?utm_source=plugin). [Watch it in 3 minutes](https://kibernai.ch/usine/en?utm_source=plugin#comment): the install, the sentence, the finished video, and what it won't do.
+[Try it right now](https://atelier.kibernai.ch/?de=plugin&lang=en&metier=animation), even on a phone: type a sentence like “Take a guitar apart, piece by piece”, nothing to install, no account. Or [tap one of 233 objects](https://kibernai.ch/usine/free-3d-animations?utm_source=plugin). [Watch it in 3 minutes](https://kibernai.ch/usine/en?utm_source=plugin#comment): the install, the sentence, the finished video, and what it won't do.
 
 ## Install
 

@@ -20,7 +20,7 @@
 "basket": {"fr":["une basket","sneaker","chaussure"],"en":["a sneaker","shoe","trainer","running shoe"],"pieces":[["semelle",-0.75,0.94],["intersemelle",-0.4,1.1],["tige",0,1.29],["bout",0.05,0.66],["talon",0.05,0.86],["flanc",-0.05,0.39],["oeillets",0.4,0.77],["languette",0.75,0.69],["lacets",1.05,0.97]]},
 "enceinte": {"fr":["une enceinte","haut-parleur","baffle"],"en":["a speaker","loudspeaker"],"pieces":[["grille",1.6,0.68],["façade",1.25,1.03],["membrane",1,1.07],["bobine",0.45,0.82],["aimant",0,0.76],["caisse",-0.75,1.76]]},
 "livre": {"fr":["un livre","bouquin","roman"],"en":["a book"],"pieces":[["couverture",0,0.56],["pages",0,0.9],["dos",0,1.04]]},
-"cadenas": {"fr":["un cadenas"],"en":["a padlock","lock"],"pieces":[["anse",0.7,0.59],["corps",-0.43,0.85],["serrure",0,0.21]]},
+"cadenas": {"fr":["un cadenas"],"en":["a padlock"],"pieces":[["anse",0.7,0.59],["corps",-0.43,0.85],["serrure",0,0.21]]},
 "horloge": {"fr":["une horloge","réveil","pendule"],"en":["a clock","alarm clock"],"pieces":[["fond",-0.8,0.78],["rouages",-0.2,0.52],["cadran",0.3,0.56],["aiguilles",0.8,0.34],["lunette",1.2,1.05]]},
 "fusee": {"fr":["une fusée"],"en":["a rocket","rocket ship"],"pieces":[["nez",0.7,0.79],["corps",0.13,1.03],["ailerons",-0.4,1.16],["flamme",-1,0.54]]},
 "clap": {"fr":["un clap"],"en":["a clapperboard"],"pieces":[["ardoise",-0.07,0.73],["claquette",0.6,0.62]]},
@@ -143,7 +143,7 @@
 "bouee": {"fr":["une bouée"],"en":["a life buoy","buoy","lifebuoy"],"pieces":[["bouée",0,1.37],["bandes",0,1.27],["corde",0,0.75],["attaches",0,0.72],["eau",-0.7,1.01]]},
 "cartes": {"fr":["des cartes","jeu de cartes","tarot"],"en":["playing cards","tarot cards","cards","deck of cards"],"pieces":[["la Lune",0,0.55],["l'Étoile",0.3,0.48],["le Soleil",0,0.57],["éclats",0.9,0.39]]},
 "cigarette": {"fr":["une cigarette"],"en":["a cigarette"],"pieces":[["cendrier",-0.5,1.36],["cigarette",0.3,0.66],["filtre",0.5,0.42],["braise",0.3,0.22],["cendres",-0.1,0.47],["fumée",0.9,0.37]]},
-"imprimante_3d": {"fr":["une imprimante 3D","imprimante"],"en":["a 3D printer","printer"],"pieces":[["socle",-0.5,0.93],["cadre",0.1,0.89],["plateau",-0.2,0.46],["pièce imprimée",0.1,0.91],["tête",0.5,0.8],["bobine",0.7,0.91]]}
+"imprimante_3d": {"fr":["une imprimante 3D"],"en":["a 3D printer"],"pieces":[["socle",-0.5,0.93],["cadre",0.1,0.89],["plateau",-0.2,0.46],["pièce imprimée",0.1,0.91],["tête",0.5,0.8],["bobine",0.7,0.91]]}
 },
 "mots": {
 "carter": ["CARTER", "THE CRANKCASE"],

@@ -1,0 +1,2982 @@
+OBJET un arrosoir | en a watering can | 50 cm de long, 36 de haut, 20 de profond | famille : récipient
+PIÈCE cuve / tank
+tour 0 0 0 : 0,0 9.5,0 10,1 9,20 8.6,22 8,22 8.4,20 9.2,2 0,1.4 accent
+PIÈCE cerclages / hoops
+anneau 0 1.2 0 r=10 e=0.5 axe=y acier
+anneau 0 21.8 0 r=8.4 e=0.5 axe=y acier
+PIÈCE eau / water
+barre 0 1.4 0 > 0 17 0 r=8.4 liquide
+PIÈCE bec / spout
+barre 8 5 0 > 27 25 0 r=2.6 r2=1.5 accent
+barre 8.4 14 0 > 19 16.6 0 r=0.5 acier
+PIÈCE pomme / rose head
+barre 26 24 0 > 30 28.2 0 r=1.6 r2=4.2 laiton
+barre 30 28.2 0 > 30.6 28.8 0 r=4.2 or
+PIÈCE anse / handle
+tube -8.6 6 0 > -17 9 0 > -18 22 0 > -8 31 0 > 3 31 0 > 7 21.6 0 e=1 acier
+PIÈCE poignée / grip
+tube -16.6 13 0 > -17.4 17 0 > -16 22.5 0 e=1.7 bois
+
+OBJET une brouette | en a wheelbarrow | 145 cm de long, 65 de haut, 60 de large | famille : roulant
+PIÈCE bac / tray
+profil 38,34 92,34 118,60 14,60 z -24 24 vert b=2
+profil 42,37 90,37 113,62 18,62 z -21 21 mat b=1
+PIÈCE rebord / rim
+barre 13 60 25 > 119 60 25 r=1.4 acier miroir=z
+barre 13 60 -25 > 13 60 25 r=1.4 acier
+barre 119 60 -25 > 119 60 25 r=1.4 acier
+PIÈCE brancards / shafts
+tube 118 20 5 > 90 30 14 > 40 32 22 > -12 50 27 e=1.8 acier miroir=z
+PIÈCE poignées / grips
+barre -26 54.8 28 > -10 49.3 26.8 r=2.6 caoutchouc miroir=z
+PIÈCE pieds / legs
+tube 48 32 21 > 44 4 24 > 36 1.5 24 > 26 30 23 e=1.5 acier miroir=z
+barre 40 14 -23 > 40 14 23 r=1.2 acier
+PIÈCE roue / wheel
+roue 119 20 0 r=20 l=8 jaune
+PIÈCE axe / axle
+barre 119 20 -8 > 119 20 8 r=1.3 acier
+boite x 112 122 y 17.5 22.5 z 5 7 gris miroir=z
+
+OBJET une chaise de bureau; fauteuil de bureau; chaise | en an office chair; desk chair; chair | 65 cm de large, 115 de haut, 65 de profond | famille : meuble
+PIÈCE roulettes / casters
+barre 29 3 -1.6 > 29 3 1.6 r=3 noir fois=5 autour=y
+PIÈCE pied étoile / star base
+barre 0 9 0 > 29 6 0 r=2.4 r2=1.6 brosse fois=5 autour=y
+barre 0 5 0 > 0 12 0 r=4 brosse
+PIÈCE vérin / gas lift
+barre 0 12 0 > 0 28 0 r=2.8 noir
+barre 0 28 0 > 0 42 0 r=1.7 acier
+PIÈCE mécanisme / mechanism
+boite x -11 11 y 41 45 z -12 12 mat r=1
+barre 10 43 4 > 24 42 6 r=0.7 acier
+PIÈCE assise / seat
+boite x -25 25 y 45 53 z -24 25 accent r=4
+PIÈCE support du dossier / back support
+tube 0 43 -10 > 0 43 -26 > 0 52 -31 > 0 78 -31 e=2 noir
+PIÈCE dossier / backrest
+boite x -23 23 y 62 112 z -30 -23 accent r=4
+boite x -18 18 y 66 78 z -24 -20 accent r=2
+PIÈCE accoudoirs / armrests
+tube 12 44 0 > 28 45 0 > 30 52 0 > 30 68 0 e=1.6 noir miroir=x
+boite x 27 33 y 67 70.5 z -14 12 mat r=1.5 miroir=x
+
+OBJET un hélicoptère | en a helicopter | 1200 cm de long, 330 de haut, 1000 de large (pales) | famille : volant
+PIÈCE cabine / cabin
+profil 330,90 290,160 200,225 40,240 -110,225 -160,170 -110,85 60,55 250,55 z -85 85 rouge lisse b=40
+PIÈCE vitres / windows
+profil 338,105 296,170 205,222 110,226 110,120 230,112 z -78 78 vitre b=30
+boite x -10 80 y 125 205 z 84 88 vitre r=8 miroir=z
+PIÈCE moteur / engine
+boite x -120 70 y 225 262 z -50 50 gris r=16
+barre -120 244 24 > -165 244 24 r=15 r2=12 mat miroir=z
+PIÈCE poutre de queue / tail boom
+barre -120 175 0 > -640 215 0 r=46 r2=15 rouge
+PIÈCE dérive / tail fin
+profil -600,205 -690,340 -640,340 -545,215 z -7 7 blanc b=4
+boite x -540 -470 y 200 207 z -95 95 blanc r=3
+PIÈCE rotor arrière / tail rotor
+barre -640 225 12 > -640 225 24 r=9 acier
+tourne -640 225 20 axe=z v=7
+boite x -648 -632 y 160 290 z 20 24 noir r=2
+boite x -705 -575 y 217 233 z 20 24 noir r=2
+PIÈCE mât / mast
+barre 0 255 0 > 0 312 0 r=11 acier
+barre 0 304 0 > 0 322 0 r=30 mat
+PIÈCE pales / blades
+tourne 0 313 0 axe=y v=5
+boite x 20 500 y 310 316 z -17 17 noir r=3 fois=4 autour=y
+PIÈCE patins / skids
+tube 250 30 95 > 215 8 95 > -150 8 95 e=7 acier miroir=z
+tube 130 75 55 > 130 40 88 > 130 8 95 e=6 acier miroir=z
+tube -60 75 55 > -60 40 88 > -60 8 95 e=6 acier miroir=z
+
+OBJET une machine à café; machine à expresso; cafetière | en a coffee machine; espresso machine; coffee maker | 30 cm de large, 38 de haut, 32 de profond | famille : appareil
+PIÈCE socle / base
+boite x -15 15 y 0 6 z -16 16 noir r=1.5
+PIÈCE bac à gouttes / drip tray
+boite x -12 12 y 6 7.2 z 0 15 brosse r=0.5
+boite x -11 -10 y 7 7.6 z 1 14 noir fois=8 pas=3,0,0
+PIÈCE dos / back
+boite x -15 15 y 5 30 z -16 -2 accent r=2
+PIÈCE tête / head
+boite x -15 15 y 24 36 z -16 12 accent r=2.5
+boite x -13 13 y 35.5 37 z -14 9 brosse r=0.6
+PIÈCE commandes / controls
+barre -9 30 12 > -9 30 13.6 r=2 acier
+barre 9 30 12 > 9 30 13.6 r=2 acier
+boite x -4.5 4.5 y 28 32 z 11.5 12.4 noir r=0.4
+boule -2 30 12.5 r=0.5 lumiere
+boule 2 30 12.5 r=0.5 lumiere
+PIÈCE porte-filtre / portafilter
+barre 0 20.5 5 > 0 24.5 5 r=4.2 acier
+barre 0 22 8 > 0 21 21 r=1.4 noir
+tube -1.2 20.5 5 > -1.6 18.6 5 > -1.6 17.4 5 e=0.6 acier miroir=x
+PIÈCE buse vapeur / steam wand
+tube 12 25 7 > 13.5 20 9 > 13 13 10 e=0.6 acier
+barre 13 11.5 10.2 > 13 13.5 10 r=0.9 noir
+PIÈCE tasse / cup
+tour 0 7.2 5 : 0,0 2.6,0 3.6,2.4 4,5.6 3.6,5.6 3.2,2.6 0,1 blanc lisse
+barre 0 11.4 5 > 0 12 5 r=3.5 cafe
+anneau 4.6 10 5 r=1.6 e=0.45 axe=z blanc
+PIÈCE tasses dessus / cups on top
+tour -7 37 -4 : 0,0 2.4,0 3.6,4.6 3.2,4.6 0,0.8 ivoire lisse fois=3 pas=7,0,0
+
+OBJET un moulin à vent; moulin | en a windmill | 1700 cm de haut, 1500 de large (ailes), 900 de profond | famille : bâtiment
+PIÈCE colline / hill
+barre 0 0 0 > 0 40 0 r=480 r2=440 vert
+PIÈCE tour / tower
+barre 0 40 0 > 0 900 0 r=300 r2=200 ivoire
+barre 0 40 0 > 0 110 0 r=312 r2=304 marbre
+PIÈCE porte / door
+boite x -55 55 y 40 270 z 270 312 bois r=8
+boite x -70 70 y 262 288 z 270 316 marbre r=4
+PIÈCE fenêtres / windows
+boite x -38 38 y 480 580 z 225 262 lumiere r=4
+boite x -46 46 y 470 482 z 225 270 bois r=2
+boite x -32 32 y 690 770 z 200 238 lumiere r=4
+PIÈCE balcon / balcony
+anneau 0 420 0 r=300 e=11 axe=y bois
+barre 298 340 0 > 298 420 0 r=8 bois fois=16 autour=y
+barre 0 330 0 > 0 345 0 r=310 bois
+PIÈCE toit / roof
+tour 0 895 0 : 235,0 215,60 130,190 0,260 #7A4A26
+PIÈCE axe / axle
+barre 0 960 120 > 0 960 330 r=26 mat
+barre 0 960 318 > 0 960 345 r=52 mat
+PIÈCE ailes / sails
+tourne 0 960 330 axe=z v=-0.9
+boite x -9 9 y 960 1690 z 322 340 bois r=3 fois=4 autour=z centre=0,960,0
+boite x 9 130 y 1080 1680 z 326 332 blanc r=2 fois=4 autour=z centre=0,960,0
+boite x 0 134 y 1090 1100 z 330 338 bois r=2 fois=4 autour=z centre=0,960,0
+boite x 0 134 y 1380 1390 z 330 338 bois r=2 fois=4 autour=z centre=0,960,0
+boite x 0 134 y 1670 1680 z 330 338 bois r=2 fois=4 autour=z centre=0,960,0
+
+OBJET une pompe à vélo; pompe | en a bike pump; pump | 26 cm de large, 70 de haut, 14 de profond | famille : mécanisme
+PIÈCE base / base
+profil -13,0 13,0 13,2 4,5 -4,5 -13,2 z -5 5 noir b=0.6
+boite x -13 -8 y 2 2.8 z -4 4 caoutchouc r=0.3 miroir=x
+PIÈCE cylindre / cylinder
+barre 0 5 0 > 0 46 0 r=3.6 verre
+anneau 0 6 0 r=3.7 e=0.5 axe=y accent
+anneau 0 45.5 0 r=3.7 e=0.5 axe=y accent
+PIÈCE piston / piston
+barre 0 20 0 > 0 23.5 0 r=3.1 noir
+anneau 0 21.7 0 r=3.1 e=0.3 axe=y rouge
+PIÈCE tige / rod
+barre 0 23 0 > 0 64 0 r=0.8 acier
+PIÈCE bouchon / cap
+barre 0 45.5 0 > 0 48 0 r=4 mat
+PIÈCE poignée / handle
+barre -12 65 0 > 12 65 0 r=1.7 bois
+barre 0 62 0 > 0 67.5 0 r=2.2 accent
+PIÈCE manomètre / gauge
+barre 0 11 3 > 0 11 6.4 r=3.4 acier
+barre 0 11 6.4 > 0 11 6.7 r=3 blanc
+boite x -0.2 0.2 y 11 13.4 z 6.6 7 rouge
+PIÈCE tuyau / hose
+tube 3.4 8 0 > 9 9 1 > 12 20 2 > 10 36 3 > 7 46 3 e=0.7 caoutchouc
+PIÈCE embout / nozzle
+barre 7 45 3 > 6.4 50 3 r=1.2 laiton
+
+OBJET une trottinette électrique; trottinette | en an electric scooter; e-scooter; kick scooter | 115 cm de long, 118 de haut, 46 de large | famille : roulant
+PIÈCE roue arrière / rear wheel
+tourne -42 11 0 axe=z v=-3
+roue -42 11 0 r=11 l=5 accent
+PIÈCE roue avant / front wheel
+tourne 48 11 0 axe=z v=-3
+roue 48 11 0 r=11 l=5 accent
+PIÈCE plateau / deck
+boite x -30 30 y 11 18 z -8 8 noir r=2.5
+boite x -26 26 y 17.6 18.6 z -7 7 caoutchouc r=0.4
+PIÈCE batterie / battery
+boite x -22 22 y 8 12 z -6 6 accent r=1
+boite x -23 -21 y 9 11 z -4 4 lumiere r=0.4
+PIÈCE garde-boue / mudguard
+tube -28 17 0 > -34 22 0 > -43 23.5 0 > -52 19 0 e=2.6 noir
+boite x -55 -52 y 15 20 z -2.5 2.5 rouge r=1
+PIÈCE fourche / fork
+barre 48 11 -4 > 44 27 -4 r=1.3 acier miroir=z
+boite x 40 48 y 25 30 z -5.5 5.5 noir r=1.5
+tube 28 15 0 > 36 20 0 > 43 29 0 e=3 noir
+PIÈCE colonne / stem
+barre 44 28 0 > 34 108 0 r=2.4 brosse
+barre 43 34 0 > 41.6 45 0 r=3.4 noir
+PIÈCE guidon / handlebar
+barre 34 108 -22 > 34 108 22 r=1.4 noir
+barre 34 108 12 > 34 108 23 r=2 caoutchouc miroir=z
+PIÈCE écran / screen
+boite x 32 37 y 108 111 z -4 4 noir r=1
+boite x 32.6 36 y 110.8 111.3 z -3 3 lumiere r=0.2
+PIÈCE phare / headlight
+barre 38 98 0 > 41.5 98.4 0 r=2.6 noir
+boule 41.6 98.4 0 r=1,2.2,2.2 lumiere
+
+OBJET un accordéon | en an accordion | 46 cm de large, 40 de haut, 22 de profond | famille : musique
+PIÈCE caisse des basses / bass side
+boite x -25 -12 y 2 38 z -10 10 accent r=2
+boite x -25.6 -24 y 6 34 z -8 8 or r=0.6
+PIÈCE soufflet / bellows
+boite x -12 -10.6 y 3 37 z -9.4 9.4 noir r=0.5 fois=9 pas=2.6,0,0
+boite x -11 10 y 4.5 35.5 z -8 8 rouge r=0.5
+PIÈCE coins / corners
+boite x -12.2 -10.4 y 2.6 6 z 6.8 9.8 or r=0.4 fois=9 pas=2.6,0,0
+boite x -12.2 -10.4 y 34 37.4 z 6.8 9.8 or r=0.4 fois=9 pas=2.6,0,0
+PIÈCE caisse du clavier / treble side
+boite x 10 20 y 2 38 z -10 10 accent r=2
+boite x 12 18 y 7 33 z 9.6 10.6 or r=0.6
+PIÈCE grille / grille
+boite x 12.6 17.4 y 9 10 z 10.4 11 noir fois=9 pas=0,2.7,0
+PIÈCE clavier / keyboard
+boite x 19 26 y 3 37 z -3 9 noir r=0.8
+boite x 20 27 y 4 6 z 8.6 10 blanc r=0.3 fois=14 pas=0,2.3,0
+PIÈCE touches noires / black keys
+boite x 20 24.5 y 5.6 6.8 z 9.6 11 noir r=0.2 fois=5 pas=0,6.9,0
+boite x 20 24.5 y 7.9 9.1 z 9.6 11 noir r=0.2 fois=4 pas=0,6.9,0
+PIÈCE boutons / buttons
+barre -22 9 9.6 > -22 9 11 r=0.8 blanc fois=8 pas=0,3.2,0
+barre -18.6 9 9.6 > -18.6 9 11 r=0.8 noir fois=8 pas=0,3.2,0
+barre -15.2 9 9.6 > -15.2 9 11 r=0.8 blanc fois=8 pas=0,3.2,0
+PIÈCE bretelles / straps
+tube 14 37 -8 > 14 40 -14 > 14 22 -20 > 14 4 -14 > 14 3 -8 e=1.3 cuir
+tube -18 37 -8 > -18 40 -14 > -18 22 -19 > -18 4 -14 > -18 3 -8 e=1.3 cuir
+
+OBJET un réacteur d'avion; turbine d'avion; turboréacteur; moteur d'avion; turbine; réacteur | en a jet engine; turbofan; airplane engine; turbine | 420 cm de long, 280 de haut, 260 de profond | famille : mécanisme
+PIÈCE nacelle / nacelle
+tour -200 140 0 : 112,0 128,-14 136,20 134,200 112,330 106,330 124,200 122,30 112,0 axe=x blanc lisse coupe
+PIÈCE soufflante / fan
+tourne -170 140 0 axe=x v=4
+helice -170 140 0 r=116 n=20 axe=x l=26 e=5 acier
+PIÈCE cône / nose cone
+tour -215 140 0 : 0,0 14,10 26,30 32,52 0,52 axe=x noir lisse
+PIÈCE compresseur / compressor
+barre -110 140 0 > -104 140 0 r=64 brosse
+barre -92 140 0 > -86 140 0 r=60 brosse
+barre -74 140 0 > -68 140 0 r=56 brosse
+barre -56 140 0 > -50 140 0 r=52 brosse
+barre -38 140 0 > -32 140 0 r=48 brosse
+barre -115 140 0 > -25 140 0 r=36 mat
+PIÈCE carter / casing
+barre -120 140 0 > 100 140 0 r=74 r2=60 e=5 cuivre coupe
+PIÈCE chambre de combustion / combustor
+barre -18 140 34 > 40 140 34 r=13 #F28C28 fois=8 autour=x centre=0,140,0
+boule -10 140 34 r=9 lumiere fois=8 autour=x centre=0,140,0
+PIÈCE turbine / turbine
+barre 50 140 0 > 56 140 0 r=46 or
+barre 66 140 0 > 72 140 0 r=50 or
+barre 82 140 0 > 88 140 0 r=54 or
+PIÈCE arbre / shaft
+barre -165 140 0 > 100 140 0 r=9 acier
+PIÈCE tuyère / nozzle
+barre 98 140 0 > 175 140 0 r=62 r2=40 e=4 gris coupe
+tour 92 140 0 : 28,0 24,40 10,80 0,96 axe=x mat lisse
+PIÈCE mât / pylon
+profil -110,270 90,262 60,300 -70,300 z -14 14 gris b=3
+
+OBJET un distributeur de bonbons; distributeur de chewing-gum; machine à bonbons | en a gumball machine; candy dispenser | 30 cm de large, 62 de haut, 30 de profond | famille : récipient
+PIÈCE pied / foot
+tour 0 0 0 : 0,0 13,0 13.5,2 11,4 9,6 0,6 rouge lisse
+PIÈCE corps / body
+barre 0 5 0 > 0 26 0 r=9 r2=11.5 rouge
+anneau 0 26 0 r=11.4 e=0.8 axe=y or
+PIÈCE bonbons / candies
+boule -4 32 3 r=2.6 jaune fois=6 autour=y
+boule 8 33 0 r=2.6 bleu fois=9 autour=y
+boule 7.4 37 3 r=2.6 vert fois=8 autour=y
+boule 9.6 41 0 r=2.6 rose fois=10 autour=y
+boule 4 39 5 r=2.6 rouge fois=6 autour=y
+boule 5 43.6 2 r=2.6 blanc fois=6 autour=y
+boule 0 44 0 r=2.6 jaune
+PIÈCE globe / globe
+boule 0 39 0 r=14 verre
+PIÈCE couvercle / lid
+tour 0 51 0 : 0,0 8,0 8.4,1.6 5,4 0,5 rouge lisse
+boule 0 57 0 r=1.8 or
+PIÈCE molette / dial
+barre 0 18 9 > 0 18 12 r=4.4 acier
+boite x -3.8 3.8 y 17 19 z 12 14.4 brosse r=0.6
+PIÈCE fente / coin slot
+boite x 3 7.4 y 22 23.4 z 9.4 11.6 noir r=0.3
+PIÈCE trappe / flap
+boite x -4 4 y 7 13 z 7.4 12 acier r=1
+boite x -3 3 y 7.6 11 z 11.6 12.8 noir r=0.6
+
+OBJET une tondeuse à gazon; tondeuse | en a lawn mower; lawnmower | 150 cm de long, 105 de haut, 55 de large | famille : roulant
+PIÈCE carter / casing
+profil -30,14 32,14 36,24 24,32 -24,32 -34,24 z -25 25 accent b=3
+PIÈCE lame / blade
+tourne 0 9.7 0 axe=y v=7
+boite x -20 20 y 9 10.4 z -3 3 acier r=0.4
+barre 0 8 0 > 0 15 0 r=2 mat
+PIÈCE roues / wheels
+roue -28 11 28 r=11 l=6 gris miroir=z
+roue 28 10 28 r=10 l=6 gris miroir=z
+PIÈCE moteur / engine
+barre 2 31 0 > 2 44 0 r=14 noir
+boite x -10 14 y 34 42 z -15 15 mat r=2
+PIÈCE lanceur / starter
+barre 2 44 0 > 2 48 0 r=10 rouge
+barre 2 48 0 > 2 49 0 r=4 noir
+PIÈCE réservoir / tank
+boite x 13 24 y 33 44 z -9 9 rouge r=3
+barre 18 44 0 > 18 47 0 r=3 noir
+PIÈCE bac de ramassage / grass bag
+profil -34,18 -68,20 -72,46 -36,42 z -21 21 #3F4650 b=4
+PIÈCE mancheron / handle
+tube -26 28 23 > -50 55 23 > -88 98 21 e=1.3 noir miroir=z
+barre -88 98 -21 > -88 98 21 r=1.8 caoutchouc
+barre -60 66 -22 > -60 66 22 r=1.1 noir
+PIÈCE câble / cable
+tube 2 46 6 > -30 52 16 > -76 88 18 e=0.5 gris
+
+OBJET un métier à tisser | en a loom; weaving loom | 130 cm de large, 135 de haut, 110 de profond | famille : bâti
+PIÈCE bâti / frame
+boite x -62 -55 y 0 130 z -6 2 bois r=1 miroir=x
+boite x -62 -55 y 0 8 z -50 50 bois r=1 miroir=x
+boite x -62 -55 y 0 62 z 42 50 bois r=1 miroir=x
+boite x -62 -55 y 0 62 z -50 -42 bois r=1 miroir=x
+boite x -62 62 y 122 130 z -6 2 bois r=1
+boite x -58 58 y 10 16 z -48 -44 bois r=1
+PIÈCE ensouple / warp beam
+barre -64 60 -46 > 64 60 -46 r=6 #C89B63
+roue -66 60 -46 r=11 l=3 axe=x bois
+PIÈCE fils de chaîne / warp threads
+barre -46 66 -46 > -46 66 46 r=0.35 blanc fois=24 pas=4,0,0
+PIÈCE lisses / heddles
+boite x -52 52 y 84 88 z -10 -7 bois r=0.6
+boite x -52 52 y 48 52 z -10 -7 bois r=0.6
+barre -48 50 -8.5 > -48 86 -8.5 r=0.3 acier fois=25 pas=4,0,0
+barre -40 87 -8.5 > -40 124 -4 r=0.6 ivoire miroir=x
+PIÈCE peigne / reed
+boite x -52 52 y 78 84 z 8 12 bois r=1
+boite x -52 52 y 54 60 z 8 12 bois r=1
+barre -50 57 10 > -50 81 10 r=0.4 laiton fois=34 pas=3,0,0
+barre -54 82 10 > -54 124 0 r=1.6 bois miroir=x
+PIÈCE toile / cloth
+boite x -47 47 y 65.6 67 z 18 46 rouge r=0.4
+boite x -47 47 y 66.2 67.4 z 24 27 jaune r=0.3 fois=3 pas=0,0,7
+PIÈCE rouleau de toile / cloth roller
+barre -60 60 47 > 60 60 47 r=6.6 rouge
+PIÈCE navette / shuttle
+profil -12,68 0,71 12,68 0,65.5 z 12.5 17 or b=0.8 lisse
+PIÈCE pédales / pedals
+boite x -16 -8 y 7 11 z -46 30 bois r=0.8 fois=3 pas=12,0,0
+
+OBJET un aquarium | en an aquarium; fish tank | 80 cm de long, 52 de haut, 36 de profond | famille : récipient
+PIÈCE socle / base
+boite x -41 41 y 0 3 z -19 19 noir r=0.8
+PIÈCE sable / sand
+boite x -38.6 38.6 y 3 8 z -16.6 16.6 #D9BC86 r=1.5
+boule -24 9 4 r=6,4,5 gris
+boule 27 9 -4 r=7,5,6 mat
+PIÈCE eau / water
+boite x -38.8 38.8 y 41.6 42.2 z -16.8 16.8 #7FD4F2 r=0.2
+boite x -38.8 38.8 y 4 42 z -17.1 -16.7 #1C6FA8 r=0.1
+PIÈCE vitres / windows
+bac x -40 40 y 3 47 z -18 18 e=0.8 vitre
+PIÈCE poissons / fish
+boule 6 28 6 r=6,3.6,2 #F28C28
+profil 0.6,28 -5,32.5 -3.4,28 -5,23.5 z 5.6 6.4 #F28C28 lisse
+boite x 6 7.4 y 24.6 31.4 z 4 8 blanc r=0.6
+boule 10 28.8 7.6 r=0.6 noir
+boule -18 20 2 r=4.4,3,1.6 jaune
+profil -14,20 -9.6,23 -10.8,20 -9.6,17 z 1.6 2.4 jaune lisse
+boule -21 20.8 3.2 r=0.5 noir
+PIÈCE plantes / plants
+tube 20 8 -8 > 23 18 -8 > 19 27 -7 > 22 36 -8 e=0.9 feuille
+tube 25 8 -6 > 23 16 -6 > 28 24 -6 > 26 31 -6 e=0.9 vert
+tube 30 8 -9 > 32 18 -9 > 29 26 -9 > 32 38 -9 e=0.9 feuille
+tube -32 8 -8 > -34 18 -8 > -30 26 -8 > -33 34 -8 e=0.9 vert
+PIÈCE château / castle
+barre -8 8 -8 > -8 20 -8 r=4.4 rose
+barre -8 20 -8 > -8 26 -8 r=5.4 r2=0.2 accent
+barre -1 8 -8 > -1 15 -8 r=3.4 rose
+barre -1 15 -8 > -1 20 -8 r=4.2 r2=0.2 accent
+PIÈCE bulles / bubbles
+boule 14 32 0 r=1 verre
+boule 15 36 1 r=1.4 verre
+boule 13.4 39.6 0 r=1.1 verre
+PIÈCE couvercle / lid
+boite x -41 41 y 46.6 51 z -19 19 noir r=1.4
+boite x -30 30 y 45.8 47 z -6 6 lumiere r=0.4
+
+OBJET un pressoir à raisin; pressoir | en a wine press; grape press | 90 cm de large, 170 de haut, 90 de profond | famille : mécanisme
+PIÈCE pieds / legs
+barre 34 0 0 > 28 24 0 r=4 noir fois=3 autour=y
+PIÈCE maie / basin
+tour 0 22 0 : 0,0 42,0 45,2 46,12 43.6,12 42.6,4 0,4 accent
+barre 42 28 10 > 54 24 13 r=3.4 r2=2.6 accent
+PIÈCE jus / juice
+barre 0 25 0 > 0 28 0 r=42 #7B1235
+tube 52 25 12.4 > 56 22 13.4 > 57 10 13.6 e=1.3 #7B1235
+PIÈCE vis / screw
+vis 0 24 0 > 0 160 0 r=4 acier
+PIÈCE raisins / grapes
+boule 9 42 0 r=5 #5B1E6B fois=6 autour=y
+boule 20 46 4 r=5 #6E2A80 fois=12 autour=y
+boule 21 58 0 r=5 #5B1E6B fois=12 autour=y
+boule 19 70 5 r=5 #6E2A80 fois=11 autour=y
+boule 10 74 0 r=5 #5B1E6B fois=6 autour=y
+PIÈCE cage / basket
+boite x 28 31 y 28 94 z -3 3 bois r=0.8 fois=22 autour=y
+anneau 0 38 0 r=31.4 e=1.3 axe=y mat
+anneau 0 84 0 r=31.4 e=1.3 axe=y mat
+PIÈCE plateau de presse / press plate
+barre 0 78 0 > 0 84 0 r=26 bois
+boite x -24 24 y 84 92 z -6 6 bois r=1
+boite x -6 6 y 92 100 z -20 20 bois r=1
+PIÈCE écrou / nut
+barre 0 99 0 > 0 112 0 r=10 rouge
+barre 0 112 0 > 0 116 0 r=7 noir
+PIÈCE levier / lever
+barre -8 107 0 > 62 122 0 r=2.4 acier
+barre 46 118.6 0 > 64 122.4 0 r=3.4 bois
+
+OBJET une machine à laver; lave-linge; laveuse | en a washing machine; washer | 60 cm de large, 86 de haut, 58 de profond | famille : appareil
+PIÈCE caisse / cabinet
+boite x -30 30 y 3 80 z -28 24 blanc r=2
+PIÈCE couvercle / top
+boite x -30.6 30.6 y 80 84 z -28.6 25 ivoire r=1
+PIÈCE pieds / legs
+barre -24 0 -22 > -24 3.4 -22 r=2.4 noir miroir=xz
+PIÈCE tableau de bord / control panel
+boite x -29.6 29.6 y 68 79 z 23.6 25.6 #DDE2E8 r=0.8
+boite x 6 20 y 70.6 76.6 z 25.2 26.2 noir r=0.6
+boite x 8 18 y 72.4 74.8 z 26 26.5 lumiere r=0.2
+PIÈCE molette / dial
+barre 0 73.6 25 > 0 73.6 28.6 r=3.8 acier
+boite x -0.4 0.4 y 74 77 z 28.4 29 noir r=0.1
+PIÈCE bac à lessive / soap drawer
+boite x -27 -9 y 70 77.6 z 25.2 26.6 blanc r=0.8
+boite x -22 -14 y 71 72.4 z 26.4 27.4 gris r=0.4
+PIÈCE hublot / porthole
+anneau 0 38 25 r=19 e=3.2 axe=z acier
+anneau 0 38 25.6 r=15.6 e=1.2 axe=z noir
+boite x 17 21 y 34.6 41.4 z 25 29.6 brosse r=1.2
+PIÈCE tambour / drum
+tourne 0 38 20 axe=z v=2.4
+barre 0 38 10 > 0 38 24.6 r=16.4 #3A414B
+barre 0 38 22 > 0 38 24.9 r=1 acier
+barre 9 38 23.8 > 9 38 24.9 r=1 acier fois=8 autour=z centre=0,38,0
+PIÈCE linge / laundry
+boule -5 30 23.6 r=7,5,3 rouge
+boule 5 29 23.6 r=7,4.6,3 bleu
+boule 1 34.6 23.2 r=6,4,3 jaune
+PIÈCE vitre / glass
+boule 0 38 25 r=15.4,15.4,5 vitre
+
+OBJET une grue de chantier; grue | en a crane; tower crane; construction crane | 4600 cm de long, 4400 de haut, 400 de profond | famille : bâti
+PIÈCE socle / base
+boite x -300 300 y 0 120 z -300 300 gris r=20
+PIÈCE mât / mast
+boite x -110 -80 y 120 3300 z 80 110 jaune r=6 miroir=xz
+boite x -110 110 y 300 325 z 85 105 jaune r=4 fois=10 pas=0,320,0 miroir=z
+boite x -105 -85 y 300 325 z -110 110 jaune r=4 fois=10 pas=0,320,0 miroir=x
+barre -95 300 95 > 95 620 95 r=11 jaune fois=9 pas=0,320,0 miroir=z
+barre -95 300 -95 > -95 620 95 r=11 jaune fois=9 pas=0,320,0 miroir=x
+PIÈCE couronne / slewing ring
+barre 0 3280 0 > 0 3380 0 r=190 mat
+PIÈCE cabine / cabin
+boite x 60 300 y 3240 3500 z 130 340 blanc r=30
+boite x 160 312 y 3310 3480 z 150 350 vitre r=20
+PIÈCE flèche / jib
+boite x 0 3400 y 3400 3430 z -90 -60 jaune r=6 miroir=z
+boite x 0 3300 y 3600 3630 z -15 15 jaune r=6
+barre 60 3415 75 > 260 3612 0 r=11 jaune fois=8 pas=400,0,0 miroir=z
+barre 260 3612 0 > 460 3415 75 r=11 jaune fois=8 pas=400,0,0 miroir=z
+PIÈCE contre-flèche / counter-jib
+boite x -1200 0 y 3390 3440 z -100 100 jaune r=10
+PIÈCE contrepoids / counterweight
+boite x -1180 -820 y 3120 3440 z -120 120 #9AA0A8 r=14
+boite x -1060 -1040 y 3110 3450 z -124 124 mat r=4
+PIÈCE porte-flèche / tower top
+barre -80 3400 60 > 0 4100 0 r=20 jaune miroir=z
+barre 80 3400 60 > 0 4100 0 r=20 jaune miroir=z
+barre 0 4090 0 > 2200 3625 0 r=9 noir
+barre 0 4090 0 > -1100 3440 0 r=9 noir
+PIÈCE chariot / trolley
+boite x 2280 2520 y 3320 3400 z -100 100 rouge r=14
+PIÈCE crochet / hook
+barre 2360 3330 0 > 2360 1700 0 r=8 noir
+barre 2440 3330 0 > 2440 1700 0 r=8 noir
+boite x 2330 2470 y 1560 1710 z -40 40 rouge r=16
+tube 2400 1560 0 > 2400 1470 0 > 2470 1420 0 > 2480 1490 0 e=16 acier
+PIÈCE charge / load
+boite x 2150 2650 y 1080 1200 z -140 140 bois r=10
+barre 2200 1190 100 > 2400 1450 0 r=6 noir miroir=z
+barre 2600 1190 100 > 2400 1450 0 r=6 noir miroir=z
+
+OBJET un extincteur | en a fire extinguisher | 28 cm de large, 56 de haut, 17 de profond | famille : récipient
+PIÈCE bouteille / bottle
+tour 0 0 0 : 0,1 7,1 8,3 8,36 7,41 3.4,44.6 0,45 rouge lisse
+PIÈCE socle / base
+barre 0 0 0 > 0 3.4 0 r=8.3 noir
+PIÈCE étiquette / label
+barre 0 13 0 > 0 30 0 r=8.12 blanc
+barre 0 26 0 > 0 29 0 r=8.2 rouge
+PIÈCE vanne / valve
+barre 0 44 0 > 0 49 0 r=2.6 laiton
+boite x -3 6 y 47 50 z -1.6 1.6 mat r=0.6
+PIÈCE poignée / grip
+tube 2 48.6 0 > -7 49 0 > -14 46.6 0 e=1.1 noir
+PIÈCE levier / lever
+tube 2 50 0 > -6 53 0 > -15 52.6 0 e=1.1 rouge
+PIÈCE goupille / pin
+barre -2 51.4 -2.6 > -2 51.4 2.6 r=0.35 acier
+anneau -2 51.4 4.6 r=2 e=0.3 axe=x acier
+PIÈCE manomètre / gauge
+barre 0 47.4 1.4 > 0 47.4 4 r=2.2 acier
+barre 0 47.4 4 > 0 47.4 4.3 r=1.8 vert
+PIÈCE tuyau / hose
+tube 5.6 48.6 0 > 12 47 1 > 14 36 2 > 11.6 24 3 > 9.6 14 3 e=1.1 caoutchouc
+barre 9.8 15 3 > 9 5 3 r=1.2 r2=2.8 noir
+
+OBJET un sous-marin | en a submarine | 7200 cm de long, 1500 de haut, 900 de profond | famille : volant
+PIÈCE coque / hull
+tour -3400 500 0 : 0,0 120,60 260,600 420,1500 450,2600 450,5200 400,6100 240,6650 0,6800 axe=x #2F4A5E lisse
+PIÈCE ventre / belly
+boite x -1800 2500 y 30 260 z -200 200 noir r=100
+PIÈCE kiosque / conning tower
+profil 300,880 1500,880 1380,1260 480,1260 z -130 130 #2F4A5E b=40 lisse
+PIÈCE périscope / periscope
+barre 900 1240 0 > 900 1560 0 r=26 acier
+barre 900 1560 0 > 1010 1560 0 r=30 noir
+barre 720 1240 0 > 720 1460 0 r=18 acier
+PIÈCE barres de plongée / diving planes
+boite x 760 1080 y 1080 1106 z -480 480 noir r=10
+PIÈCE hublots / portholes
+barre 1700 640 425 > 1700 640 452 r=62 laiton fois=4 pas=330,0,0 miroir=z
+barre 1700 640 440 > 1700 640 458 r=44 lumiere fois=4 pas=330,0,0 miroir=z
+PIÈCE gouvernail / rudder
+profil -3150,560 -2650,640 -2750,1080 -3100,1080 z -24 24 noir b=8
+profil -3150,440 -2650,360 -2750,-40 -3100,-40 z -24 24 noir b=8
+boite x -3050 -2720 y 486 514 z -560 560 noir r=10
+PIÈCE hélice / propeller
+tourne -3480 500 0 axe=x v=4
+helice -3480 500 0 r=330 n=7 axe=x l=130 or
+barre -3520 500 0 > -3380 500 0 r=70 laiton
+PIÈCE proue / bow
+boule 3180 500 0 r=230,230,230 vitre
+
+OBJET une éolienne | en a wind turbine | 9000 cm de large (pales), 13000 de haut, 1300 de profond | famille : bâti
+PIÈCE colline / hill
+tour 0 0 0 : 0,0 2600,0 2300,180 1300,420 0,560 vert lisse
+PIÈCE mât / tower
+barre 0 380 0 > 0 8500 0 r=230 r2=130 blanc
+barre 0 380 0 > 0 900 0 r=245 r2=236 accent
+PIÈCE porte / door
+boite x -60 60 y 520 760 z 200 246 gris r=10
+PIÈCE nacelle / nacelle
+boite x -190 190 y 8420 8860 z -900 420 blanc r=120
+boite x -120 120 y 8840 8900 z -760 -300 gris r=20
+PIÈCE génératrice / generator
+barre 0 8640 -1010 > 0 8640 -880 r=150 cuivre
+barre 0 8640 420 > 0 8640 500 r=120 acier
+PIÈCE moyeu / hub
+tourne 0 8640 640 axe=z v=-1.2
+boule 0 8640 640 r=260,260,330 blanc
+PIÈCE pales / blades
+tourne 0 8640 640 axe=z v=-1.2
+profil -90,8700 100,8700 190,9500 120,11200 20,12900 -40,12900 -90,10800 -130,9300 z 600 660 blanc lisse b=18 fois=3 autour=z centre=0,8640,0
+PIÈCE bouts de pales / blade tips
+tourne 0 8640 640 axe=z v=-1.2
+boite x -52 60 y 12200 12500 z 594 668 rouge r=8 fois=3 autour=z centre=0,8640,0
+
+OBJET un réfrigérateur; frigo; frigidaire | en a fridge; refrigerator | 90 cm de large, 180 de haut, 110 de profond | famille : appareil
+PIÈCE caisse / cabinet
+boite x -32 -28 y 4 176 z -32 24 blanc r=1 miroir=x
+boite x -32 32 y 4 8 z -32 24 blanc r=1
+boite x -32 32 y 172 176 z -32 24 blanc r=1
+boite x -32 32 y 4 176 z -32 -29 blanc r=1
+boite x -28 28 y 6 172 z -29 -27 #E9F3F8 r=0.6
+PIÈCE congélateur / freezer
+boite x -28 28 y 128 131 z -28 23 ivoire r=0.6
+boite x -20 -2 y 131 140 z -10 16 #8FD3F0 r=1.5
+boite x 4 20 y 131 144 z -10 14 bleu r=1.5
+PIÈCE étagères / shelves
+boite x -28 28 y 50 51.4 z -27 22 vitre r=0.4 fois=3 pas=0,26,0
+PIÈCE bac à légumes / vegetable drawer
+boite x -26 26 y 10 30 z -20 24.6 #BFE3D0 r=2
+boite x -8 8 y 24 26 z 24 26 acier r=0.6
+boule -14 32 6 r=6 vert
+boule 0 32 8 r=5 rouge
+boule 13 32 4 r=6 #F28C28
+PIÈCE aliments / food
+barre -18 51 6 > -18 70 6 r=4.6 blanc
+barre -7 51 8 > -7 64 8 r=4.4 rouge
+boite x 4 24 y 51 60 z -4 14 jaune r=1
+barre -12 77 6 > -12 80 6 r=11 #C98A45
+barre 12 77 4 > 12 92 4 r=6 vert
+boite x -22 -2 y 103 112 z -4 12 accent r=1
+PIÈCE lampe / lamp
+boite x -10 10 y 124 128 z 4 16 lumiere r=1
+PIÈCE porte / door
+boite x -36 -32 y 4 176 z 24 86 blanc r=1.6
+boite x -32 -22 y 20 22 z 32 80 vitre r=0.4 fois=4 pas=0,36,0
+boite x -23 -22 y 20 30 z 32 80 vitre r=0.3 fois=4 pas=0,36,0
+PIÈCE bouteilles / bottles
+barre -27 22 42 > -27 40 42 r=3 r2=1.4 vert
+barre -27 22 56 > -27 42 56 r=3 #7B1235
+barre -27 58 48 > -27 72 48 r=3 jaune
+barre -27 58 62 > -27 68 62 r=3 rouge
+barre -27 94 54 > -27 106 54 r=3 #F28C28
+PIÈCE poignée / grip
+barre -37 74 78 > -37 114 78 r=1.4 acier
+PIÈCE compresseur / compressor
+barre 0 9 -38 > 0 9 -31 r=5 noir
+barre -24 40 -34 > 24 40 -34 r=0.7 noir fois=9 pas=0,13,0
+
+OBJET un ventilateur | en a fan; electric fan | 44 cm de large, 62 de haut, 26 de profond | famille : appareil
+PIÈCE socle / base
+tour 0 0 0 : 0,0 13,0 13.6,1.6 9,4 3,5.4 0,5.4 accent lisse
+PIÈCE boutons / buttons
+barre -4 3.6 9 > -4 5.6 9 r=1.1 blanc fois=3 pas=4,0,0
+PIÈCE pied / stand
+barre 0 4 0 > 0 26 0 r=2 acier
+boite x -3 3 y 24 32 z -8 0 noir r=1.4
+PIÈCE moteur / motor
+tour 0 40 -14 : 0,0 5,1 6.6,4 6.6,10 4,13 0,13 axe=z accent lisse
+barre 0 30 -6 > 0 36 -7 r=2 noir
+PIÈCE grille arrière / rear grille
+anneau 0 40 1 r=21 e=0.6 axe=z acier
+barre 0 44 -1 > 0 60.6 1 r=0.25 acier fois=32 autour=z centre=0,40,0
+PIÈCE pales / blades
+tourne 0 40 4 axe=z v=6
+helice 0 40 4 r=18 n=4 axe=z l=15 e=0.8 #9AD7F5
+PIÈCE grille avant / front grille
+anneau 0 40 8 r=21 e=0.7 axe=z acier
+anneau 0 40 9.4 r=13 e=0.3 axe=z acier
+barre 0 44 10 > 0 60.8 8 r=0.25 acier fois=32 autour=z centre=0,40,0
+barre 0 40 9 > 0 40 10.6 r=4.6 accent
+
+OBJET une moto; motocyclette; moto de course | en a motorcycle; motorbike | 210 cm de long, 115 de haut, 75 de large | famille : roulant
+PIÈCE roue arrière / rear wheel
+tourne -70 32 0 axe=z v=-3
+roue -70 32 0 r=32 l=17 accent
+anneau -70 32 9.6 r=12 e=1 axe=z acier
+PIÈCE roue avant / front wheel
+tourne 74 32 0 axe=z v=-3
+roue 74 32 0 r=32 l=13 accent
+anneau 74 32 8 r=15 e=1 axe=z acier miroir=z
+PIÈCE fourche / fork
+barre 74 32 10 > 48 90 9 r=2.6 or miroir=z
+boite x 44 56 y 74 82 z -13 13 noir r=2
+PIÈCE moteur / engine
+boite x -18 30 y 24 48 z -15 15 gris r=5
+barre 14 44 0 > 26 66 0 r=12 mat
+barre 15 47 0 > 16 49.4 0 r=14 acier fois=6 pas=1.8,3.2,0
+barre 0 36 14 > 0 36 19 r=9 brosse miroir=z
+PIÈCE cadre / frame
+tube 46 82 6 > 10 72 11 > -22 54 11 > -28 32 9 e=2.6 noir miroir=z
+tube 46 78 5 > 38 50 8 > 28 24 8 e=2.2 noir miroir=z
+PIÈCE bras oscillant / swingarm
+barre -26 34 11 > -72 32 11 r=3 brosse miroir=z
+PIÈCE réservoir / tank
+profil 40,86 28,97 4,99 -14,88 -18,76 10,74 38,76 z -13 13 accent b=6 lisse
+PIÈCE selle / saddle
+profil -12,84 -40,84 -62,92 -88,100 -84,92 -50,76 -14,76 z -11 11 noir b=3 lisse
+PIÈCE coque arrière / tail
+profil -40,80 -96,102 -100,96 -60,74 -40,72 z -9 9 accent b=3
+boite x -101 -97 y 94 101 z -7 7 rouge r=1
+PIÈCE carénage / fairing
+profil 78,86 60,104 46,100 40,84 60,70 72,72 z -14 14 accent b=6 lisse
+boule 74 84 0 r=6,6,9 lumiere
+boite x 52 62 y 98 112 z -9 9 vitre r=3
+PIÈCE guidon / handlebar
+barre 46 95 -34 > 46 95 34 r=1.6 noir
+barre 46 95 22 > 46 95 35 r=2.4 caoutchouc miroir=z
+tube 46 96 26 > 46 106 32 > 46 110 38 e=0.7 noir miroir=z
+PIÈCE échappement / exhaust
+tube 24 50 8 > 36 34 13 > 18 18 14 > -20 18 17 > -40 28 20 e=2.6 cuivre
+barre -40 28 20 > -92 46 21 r=5 r2=6 acier
+
+OBJET une locomotive à vapeur; train à vapeur; locomotive; train | en a steam locomotive; steam train; train | 1000 cm de long, 420 de haut, 300 de profond | famille : roulant
+PIÈCE rails / rails
+boite x -520 520 y 0 16 z -82 -68 acier r=2 miroir=z
+boite x -500 -470 y -14 2 z -130 130 bois r=3 fois=11 pas=97,0,0
+PIÈCE châssis / chassis
+boite x -470 440 y 92 128 z -90 90 noir r=8
+boite x 430 460 y 70 140 z -130 130 rouge r=8
+PIÈCE grandes roues / driving wheels
+roue -200 86 82 r=72 l=20 rouge rayons=12 miroir=z
+roue -30 86 82 r=72 l=20 rouge rayons=12 miroir=z
+roue 140 86 82 r=72 l=20 rouge rayons=12 miroir=z
+PIÈCE petites roues / small wheels
+roue 300 52 82 r=38 l=18 rouge miroir=z
+roue 400 52 82 r=38 l=18 rouge miroir=z
+roue -380 52 82 r=38 l=18 rouge miroir=z
+PIÈCE bielles / side rods
+boite x -210 160 y 62 78 z 98 108 acier r=4 miroir=z
+barre 140 70 112 > 330 104 112 r=8 acier miroir=z
+PIÈCE pistons / pistons
+barre 300 108 108 > 410 108 108 r=34 noir miroir=z
+barre 404 108 108 > 416 108 108 r=28 laiton miroir=z
+PIÈCE chaudière / boiler
+barre -190 215 0 > 420 215 0 r=88 #1E4D3A
+anneau -90 215 0 r=88 e=5 axe=x or fois=4 pas=140,0,0
+PIÈCE boîte à fumée / smokebox
+barre 380 215 0 > 446 215 0 r=94 noir
+barre 446 215 0 > 456 215 0 r=70 mat
+boule 460 215 0 r=6,14,14 or
+PIÈCE cheminée / chimney
+tour 340 296 0 : 0,0 26,0 24,60 42,104 36,110 0,96 noir lisse
+PIÈCE dôme / steam dome
+tour 160 290 0 : 0,0 40,0 38,34 22,58 0,64 or lisse
+tour 20 290 0 : 0,0 36,0 34,26 20,44 0,48 #1E4D3A lisse
+PIÈCE cabine / cabin
+boite x -440 -190 y 126 230 z -118 118 #1E4D3A r=6
+boite x -440 -424 y 226 360 z -118 118 #1E4D3A r=4
+boite x -206 -190 y 226 360 z -118 118 #1E4D3A r=4
+boite x -470 -160 y 356 378 z -136 136 noir r=10
+PIÈCE lampe / lamp
+barre 380 330 0 > 420 330 0 r=24 or
+barre 420 330 0 > 424 330 0 r=20 lumiere
+PIÈCE chasse-buffles / cowcatcher
+profil 455,120 455,24 540,24 z -110 110 rouge b=4
+PIÈCE fumée / smoke
+boule 330 440 0 r=44 blanc
+boule 270 490 14 r=58 ivoire
+boule 190 530 -8 r=70 blanc
+
+OBJET une pelleteuse; pelle mécanique; tractopelle | en an excavator; digger | 900 cm de long, 520 de haut, 280 de profond | famille : roulant
+PIÈCE chenilles / tracks
+profil -190,40 -150,0 150,0 190,40 150,84 -150,84 z 78 138 caoutchouc b=8 lisse miroir=z
+barre -140 42 74 > -140 42 142 r=30 gris miroir=z
+barre 140 42 74 > 140 42 142 r=30 gris miroir=z
+barre -60 30 74 > -60 30 142 r=14 gris miroir=z
+barre 20 30 74 > 20 30 142 r=14 gris miroir=z
+PIÈCE châssis / chassis
+boite x -110 110 y 40 100 z -90 90 mat r=10
+barre 0 96 0 > 0 116 0 r=90 noir
+PIÈCE tourelle / turret
+boite x -190 130 y 112 190 z -125 125 jaune r=16
+PIÈCE capot moteur / engine cover
+boite x -186 -20 y 186 270 z -120 120 jaune r=18
+boite x -190 -182 y 140 250 z -80 80 noir r=4
+barre -120 268 60 > -120 320 60 r=10 noir
+PIÈCE contrepoids / counterweight
+boite x -216 -180 y 112 210 z -122 122 mat r=16
+PIÈCE cabine / cabin
+boite x 0 124 y 186 330 z 14 122 vitre r=8
+cage x -4 128 y 184 336 z 10 126 e=9 jaune
+boite x 20 70 y 190 250 z 40 96 noir r=8
+PIÈCE flèche / boom
+profil 90,150 140,140 300,400 460,430 450,480 280,452 z -52 -16 jaune b=6
+PIÈCE balancier / arm
+profil 430,490 470,500 590,210 560,190 z -50 -18 jaune b=5
+PIÈCE vérins / hydraulic rams
+barre 128 180 -34 > 270 350 -34 r=13 noir
+barre 230 304 -34 > 300 396 -34 r=8 acier
+barre 330 462 -34 > 440 494 -34 r=11 acier
+barre 470 440 -34 > 580 260 -34 r=9 acier
+PIÈCE godet / bucket
+profil 556,214 604,214 640,150 610,90 520,70 560,130 z -92 24 #3A3F47 b=6
+boite x 500 524 y 62 74 z -88 -76 acier r=2 fois=5 pas=0,0,25
+
+OBJET une montgolfière; ballon à air chaud | en a hot air balloon | 1700 cm de large, 2500 de haut, 1700 de profond | famille : volant
+PIÈCE enveloppe / envelope
+tour 0 0 0 : 170,700 240,760 520,1080 780,1500 850,1850 760,2200 500,2430 200,2520 0,2535 accent lisse
+PIÈCE bandes / bands
+tube 0 705 176 > 0 900 372 > 0 1200 622 > 0 1500 792 > 0 1850 864 > 0 2200 774 > 0 2430 512 > 0 2524 180 e=26 rouge fois=12 autour=y
+PIÈCE couronne / rings
+anneau 0 1850 0 r=852 e=22 axe=y blanc
+anneau 0 1500 0 r=784 e=20 axe=y blanc
+barre 0 2520 0 > 0 2552 0 r=130 rouge
+PIÈCE jupe / skirt
+barre 0 600 0 > 0 705 0 r=140 r2=176 rouge
+PIÈCE brûleur / burner
+barre -30 440 0 > -30 500 0 r=20 acier miroir=x
+boite x -80 80 y 420 440 z -80 80 gris r=6
+PIÈCE flamme / flame
+tour 0 495 0 : 0,0 34,20 44,70 20,150 0,210 lumiere lisse
+PIÈCE cordes / ropes
+barre 72 200 72 > 104 610 104 r=5 ivoire miroir=xz
+PIÈCE nacelle / basket
+bac x -90 90 y 40 200 z -90 90 e=10 #A9713A
+boite x -96 96 y 192 212 z 80 98 cuir r=8 miroir=z
+boite x -98 -80 y 192 212 z -96 96 cuir r=8 miroir=x
+boite x -94 94 y 90 102 z 88 95 #7A4A26 r=3 miroir=z
+
+OBJET un satellite | en a satellite | 900 cm de large, 220 de haut, 230 de profond | famille : volant
+PIÈCE corps / body
+boite x -80 80 y 0 170 z -70 70 or r=6
+boite x -84 84 y 70 82 z -74 74 noir r=3
+PIÈCE bras / arm
+barre -190 85 0 > 190 85 0 r=7 acier
+PIÈCE panneaux solaires / solar panels
+boite x 180 300 y 20 150 z -4 4 #1B2A6B r=3 fois=3 pas=128,0,0 miroir=x
+PIÈCE cellules / cells
+boite x 218 221 y 22 148 z -5 5 blanc r=0.5 fois=3 pas=128,0,0 miroir=x
+boite x 258 261 y 22 148 z -5 5 blanc r=0.5 fois=3 pas=128,0,0 miroir=x
+boite x 182 556 y 62 64 z -5 5 blanc r=0.5 fois=2 pas=0,43,0 miroir=x
+PIÈCE parabole / dish
+tour 0 85 74 : 0,0 40,6 74,24 92,46 88,48 70,28 38,10 0,4 axe=z blanc lisse
+PIÈCE antenne / antenna
+barre 0 85 74 > 0 85 140 r=4 acier
+boule 0 85 142 r=11 rouge
+PIÈCE propulseur / thruster
+barre 0 0 0 > 0 -34 0 r=16 r2=32 mat
+PIÈCE capteurs / sensors
+barre -46 168 20 > -46 200 20 r=14 noir
+barre -46 200 20 > -46 203 20 r=10 bleu
+barre 44 168 -20 > 44 236 -20 r=2.6 acier
+boule 44 238 -20 r=6 accent
+
+OBJET un télescope; lunette astronomique | en a telescope | 130 cm de long, 165 de haut, 90 de profond | famille : mécanisme
+PIÈCE trépied / tripod
+barre 0 92 0 > 44 2 0 r=2.6 bois fois=3 autour=y
+barre 0 92 0 > 0 50 0 r=2.4 acier
+barre 0 54 0 > 22 47 0 r=1 acier fois=3 autour=y
+PIÈCE patins / skids
+boule 44 2 0 r=3.4,2.4,3.4 caoutchouc fois=3 autour=y
+PIÈCE monture / mount
+barre 0 90 0 > 0 104 0 r=6 noir
+boite x -5 5 y 102 120 z -9 -5 mat r=1.5 miroir=z
+barre 0 114 -14 > 0 114 14 r=2.4 or
+PIÈCE tube / tube
+barre -44 92 0 > 50 136 0 r=8.4 blanc
+PIÈCE bagues / rings
+barre -8 109 0 > -3 111.4 0 r=9.4 accent
+barre 6 115.8 0 > 11 118.2 0 r=9.4 accent
+PIÈCE pare-buée / dew shield
+barre 46 134 0 > 70 145.4 0 r=10.4 noir
+PIÈCE lentille / lens
+barre 69.6 145.2 0 > 70.8 145.8 0 r=9 lentille
+PIÈCE oculaire / eyepiece
+barre -56 86.4 0 > -43 92.4 0 r=5 noir
+barre -64 82.6 0 > -55 86.8 0 r=3 or
+barre -52 88 -8 > -52 88 8 r=2 acier
+PIÈCE chercheur / finder scope
+barre -26 113 0 > 0 125.2 0 r=2.6 noir
+barre -20 104 0 > -21 114 0 r=1.2 acier
+barre -5 111 0 > -6 122 0 r=1.2 acier
+
+OBJET un microscope | en a microscope | 22 cm de large, 42 de haut, 30 de profond | famille : mécanisme
+PIÈCE socle / base
+profil -9,-13 9,-13 9,10 5,15 -5,15 -9,10 y 0 4 noir axe=y b=1 lisse
+PIÈCE lampe / lamp
+barre 0 4 5 > 0 7 5 r=3 gris
+barre 0 7 5 > 0 7.6 5 r=2.3 lumiere
+PIÈCE bras / arm
+tube 0 3 -10 > 0 12 -13 > 0 24 -12 > 0 33 -5 e=2.4 blanc
+PIÈCE platine / stage
+boite x -8 8 y 14 15.6 z -4 13 mat r=0.8
+boite x -2.4 2.4 y 11 15 z -13 -3 mat r=0.6
+PIÈCE lamelle / slide
+boite x -5 5 y 15.6 16 z 3.4 6.8 verre r=0.1
+barre 0 16 5 > 0 16.3 5 r=1 rose
+boite x -6.4 -5.4 y 15.6 16.6 z 2 9 acier r=0.2 miroir=x
+PIÈCE objectifs / objectives
+barre 0 25 5 > 0 27 5 r=4 acier
+barre 0 25.4 5 > 0 18 5 r=1.5 r2=0.9 or
+barre 2.6 25.4 4 > 5.6 19.8 1.6 r=1.3 r2=0.9 rouge
+barre -2.6 25.4 4 > -5.6 19.8 1.6 r=1.3 r2=0.9 bleu
+PIÈCE tube / tube
+barre 0 27 5 > 0 33 5 r=3 blanc
+boite x -4 4 y 32 37 z -7 8 blanc r=1.6
+PIÈCE oculaire / eyepiece
+barre -2.6 35.4 5 > -2.6 42 10 r=1.9 noir miroir=x
+barre -2.6 41 9.2 > -2.6 42.4 10.3 r=2.3 caoutchouc miroir=x
+PIÈCE molettes / focus knobs
+barre -5 9 -12 > 5 9 -12 r=3 noir
+barre -6.4 9 -12 > 6.4 9 -12 r=1.8 acier
+
+OBJET une batterie de musique; percussions | en a drum kit; drums; drum set | 190 cm de large, 130 de haut, 120 de profond | famille : musique
+PIÈCE grosse caisse / bass drum
+barre 0 32 -24 > 0 32 24 r=30 accent
+anneau 0 32 24 r=30 e=1.8 axe=z acier
+barre 0 32 24 > 0 32 24.8 r=28.6 blanc
+barre 24 5 20 > 34 0 30 r=1.2 acier miroir=x
+PIÈCE toms / toms
+barre -19 70 2 > -19 90 -4 r=16 accent miroir=x
+barre -19 89.4 -3.8 > -19 90.6 -4.2 r=15 blanc miroir=x
+barre 0 60 0 > 0 84 -2 r=1.8 acier
+barre -8 78 0 > 8 78 0 r=1.4 acier
+PIÈCE caisse claire / snare
+barre -56 52 16 > -56 66 16 r=18 acier
+barre -56 66 16 > -56 67 16 r=17 blanc
+barre -56 0 16 > -56 52 16 r=1.4 acier
+barre -56 26 16 > -40 0 16 r=1 acier fois=3 autour=y centre=-56,0,16
+PIÈCE tom basse / floor tom
+barre 60 20 10 > 60 62 10 r=21 accent
+barre 60 62 10 > 60 63 10 r=20 blanc
+barre 80 0 10 > 80 34 10 r=1.2 acier fois=3 autour=y centre=60,0,10
+PIÈCE charleston / hi-hat
+barre -92 0 4 > -92 90 4 r=1.2 acier
+barre -92 84 4 > -92 86.6 4 r=18 r2=3 or
+barre -92 80 4 > -92 82.6 4 r=3 r2=18 or
+barre -92 24 4 > -76 0 4 r=1 acier fois=3 autour=y centre=-92,0,4
+PIÈCE cymbales / cymbals
+barre -56 0 -34 > -56 120 -34 r=1.3 acier
+barre -56 118 -34 > -55 121 -33 r=24 r2=4 or
+barre -56 26 -34 > -36 0 -34 r=1 acier fois=3 autour=y centre=-56,0,-34
+barre 62 0 -30 > 62 112 -30 r=1.3 acier
+barre 62 110 -30 > 61 113 -29 r=27 r2=4 or
+barre 62 26 -30 > 82 0 -30 r=1 acier fois=3 autour=y centre=62,0,-30
+PIÈCE baguettes / sticks
+barre -66 69 32 > -44 71 4 r=0.8 bois
+barre -50 69 34 > -62 71 6 r=0.8 bois
+
+OBJET un violon | en a violin; fiddle | 22 cm de large, 62 de haut, 12 de profond | famille : musique
+PIÈCE caisse / cabinet
+profil 0,0 7,1.4 10.4,7 9.6,12.6 6.4,16 6.2,20 8.2,25 7.4,31 3,35 0,35.6 -3,35 -7.4,31 -8.2,25 -6.2,20 -6.4,16 -9.6,12.6 -10.4,7 -7,1.4 z -2 2 #8A3A12 b=0.9 lisse
+PIÈCE table / top
+profil 0,0.6 6.6,1.9 9.8,7 9,12.4 5.9,16 5.7,20 7.7,25 6.9,30.6 2.8,34.4 0,35 -2.8,34.4 -6.9,30.6 -7.7,25 -5.7,20 -5.9,16 -9,12.4 -9.8,7 -6.6,1.9 z 1.8 2.6 #C4661F b=0.3 lisse
+PIÈCE ouïes / f-holes
+tube 3.4 21 2.6 > 4.2 20.4 2.6 > 4 17.6 2.6 > 4.8 14.6 2.6 > 5.4 14.2 2.6 e=0.26 noir miroir=x
+PIÈCE manche / neck
+boite x -1.3 1.3 y 33 52 z -0.4 2.4 bois r=0.6
+PIÈCE touche / fingerboard
+profil -1.9,24 1.9,24 1.3,52 -1.3,52 z 3 3.9 noir b=0.2
+PIÈCE volute / scroll
+boite x -1.2 1.2 y 51 58 z -0.8 2 bois r=0.6
+anneau 0 59.6 0.4 r=1.3 e=0.8 axe=x bois
+PIÈCE chevilles / pegs
+barre -4 53.4 0.6 > 1 53.4 0.6 r=0.5 noir
+barre -1 55 0.6 > 4 55 0.6 r=0.5 noir
+barre -4 56.6 0.6 > 1 56.6 0.6 r=0.5 noir
+PIÈCE chevalet / bridge
+boite x -2.6 2.6 y 17 17.7 z 2.4 5 ivoire r=0.3
+PIÈCE cordier / tailpiece
+profil -1.4,12.6 1.4,12.6 0.8,2 -0.8,2 z 3.4 4.2 noir b=0.2
+PIÈCE cordes / strings
+barre -1.05 12 4.2 > -1.05 17.4 5.2 r=0.08 acier fois=4 pas=0.7,0,0
+barre -1.05 17.4 5.2 > -0.9 52.4 4 r=0.08 acier fois=4 pas=0.7,0,0
+PIÈCE mentonnière / chin rest
+boule -5 3 3 r=3.6,2.4,1 noir
+PIÈCE archet / bow
+barre 14 -2 1 > 17 60 1 r=0.5 #6B2D10
+barre 15.6 -2 1 > 18.2 60 1 r=0.24 ivoire
+boite x 13.6 16.6 y 0 4 z 0.4 1.6 noir r=0.3
+
+OBJET une machine à écrire | en a typewriter | 38 cm de large, 26 de haut, 36 de profond | famille : mécanisme
+PIÈCE carrosserie / body
+profil -17,0 17,0 17,6 -17,6 z -16 17 accent b=1.4
+boite x -17 17 y 4 14 z -16 0 accent r=2.4
+boite x -13 13 y 13 15.4 z -12 -4 noir r=1
+PIÈCE clavier / keyboard
+boite x -14.6 14.6 y 5 6.6 z 1 16 noir r=0.6
+PIÈCE touches / keys
+barre -13.5 6.4 3.4 > -13.5 9.4 3.4 r=1.15 ivoire fois=10 pas=3,0,0
+barre -12.4 6.4 7 > -12.4 8.4 7 r=1.15 ivoire fois=9 pas=3.1,0,0
+barre -11 6.4 10.6 > -11 7.6 10.6 r=1.15 ivoire fois=8 pas=3.1,0,0
+boite x -9 9 y 6.4 7.4 z 13 15 ivoire r=0.4
+PIÈCE marteaux / typebars
+barre -8 13 -3 > -1.5 17.6 -8 r=0.3 acier
+barre -5 13 -2.4 > -0.8 17.8 -8 r=0.3 acier miroir=x
+barre 8 13 -3 > 1.5 17.6 -8 r=0.3 acier
+barre 0 13 -2 > 0 18 -8 r=0.3 acier
+PIÈCE ruban / ink ribbon
+barre -10 15 -7 > -10 16.6 -7 r=3 noir miroir=x
+barre -10 16.6 -7 > -10 17 -7 r=1 rouge miroir=x
+boite x -8 8 y 16.6 17.8 z -9.2 -9 rouge r=0.05
+PIÈCE rouleau / platen
+barre -17 19 -12 > 17 19 -12 r=2.6 noir
+barre -20 19 -12 > -17 19 -12 r=2.2 acier miroir=x
+PIÈCE chariot / carriage
+boite x -17.6 17.6 y 13.6 16.4 z -16 -9 acier r=0.8
+boite x -18 -16.8 y 15 21.6 z -15 -9 acier r=0.5 miroir=x
+PIÈCE levier de retour / return lever
+tube -18.6 19 -11 > -21 20 -7 > -21.4 21 -2 e=0.4 acier
+PIÈCE papier / paper
+boite x -10.5 10.5 y 18 33 z -15 -14.7 blanc r=0.05
+boite x -8 4 y 29.6 30 z -14.7 -14.5 gris r=0.05
+boite x -8 7 y 27.6 28 z -14.7 -14.5 gris r=0.05
+boite x -8 1 y 25.6 26 z -14.7 -14.5 gris r=0.05
+
+OBJET un four à micro-ondes; micro-ondes; micro-onde | en a microwave; microwave oven | 50 cm de large, 30 de haut, 38 de profond | famille : appareil
+PIÈCE caisse / cabinet
+boite x -25 25 y 2 30 z -19 -17 mat r=0.6
+boite x -25 25 y 27.6 30 z -19 17 blanc r=1
+boite x -25 25 y 2 4.4 z -19 17 blanc r=1
+boite x -25 -22.6 y 2 30 z -19 17 blanc r=1
+boite x 11 25 y 2 30 z -19 17 blanc r=1
+PIÈCE pieds / legs
+barre -20 0 -14 > -20 2.4 -14 r=1.6 noir miroir=xz
+PIÈCE lampe / lamp
+boite x 4 10 y 25.6 27.8 z -10 -4 lumiere r=0.6
+PIÈCE plateau tournant / turntable
+barre -6 4.4 -1 > -6 5.4 -1 r=1.6 acier
+barre -6 5.4 -1 > -6 6.2 -1 r=14 vitre
+anneau -6 6 -1 r=14 e=0.4 axe=y acier
+PIÈCE plat / dish
+tour -6 6.2 -1 : 0,0 5,0 8.6,4 8,4 4.8,1 0,1 rouge lisse
+boule -6 9.4 -1 r=6.6,2.6,6.6 jaune
+boule -8 11.4 1 r=1.8 #F28C28
+boule -4 11.4 -3 r=1.8 vert
+PIÈCE porte / door
+boite x -25 -23.4 y 3 29 z 17 52 noir r=0.8
+boite x -26 -24.6 y 7 25 z 21 46 vitre r=0.4
+barre -27 6 49 > -27 26 49 r=0.9 acier
+PIÈCE écran / screen
+boite x 13 23 y 22 26.6 z 16.6 17.8 noir r=0.4
+boite x 14 22 y 23 25.6 z 17.6 18 lumiere r=0.2
+PIÈCE boutons / buttons
+barre 14.6 18.6 17 > 14.6 18.6 18 r=1.1 gris fois=3 pas=3.4,0,0
+barre 14.6 15.2 17 > 14.6 15.2 18 r=1.1 gris fois=3 pas=3.4,0,0
+barre 18 9 17 > 18 9 19.4 r=3.2 acier
+
+OBJET un aspirateur; aspirateur traîneau | en a vacuum cleaner; vacuum; hoover | 110 cm de long, 95 de haut, 34 de profond | famille : appareil
+PIÈCE corps / body
+profil -52,8 -8,8 -4,18 -12,30 -34,32 -50,26 -56,16 z -13 13 accent b=5 lisse
+PIÈCE capot / hood
+profil -46,26 -16,28 -14,33 -28,36 -44,32 z -9 9 noir b=3 lisse
+PIÈCE roues / wheels
+roue -44 9 14 r=9 l=5 gris miroir=z
+barre -12 4 0 > -12 9 0 r=3 noir
+roue -12 4 0 r=4 l=4 gris
+PIÈCE bac à poussière / dust bin
+barre -20 20 0 > -2 23 0 r=8 vitre
+boule -14 20 0 r=5,4,5 gris
+PIÈCE bouton / button
+barre -34 34 0 > -34 37 0 r=3 rouge
+PIÈCE tuyau / hose
+tube -4 22 0 > 8 27 0 > 6 60 0 > 18 88 0 > 34 84 0 e=2.4 mat
+anneau 6.6 40 0 r=2.6 e=0.5 axe=y gris fois=6 pas=0,4,0
+PIÈCE poignée / grip
+barre 34 84 0 > 40 76 0 r=2.8 accent
+tube 32 87 0 > 24 82 0 > 30 72 0 > 40 74 0 e=1.4 noir
+PIÈCE tube / tube
+barre 39 78 0 > 62 10 0 r=1.9 acier
+barre 50 45.5 0 > 52 39.6 0 r=2.5 noir
+PIÈCE brosse / floor head
+boite x 54 76 y 0 6 z -17 17 noir r=2
+boite x 74 76.6 y 1 5 z -16 16 accent r=0.6
+boite x 58 72 y 0 1 z -15 15 rouge r=0.3
+
+OBJET une grande roue; manège; roue de fête foraine | en a ferris wheel | 3000 cm de large, 3400 de haut, 800 de profond | famille : bâti
+PIÈCE base / base
+boite x -1100 1100 y 0 90 z -340 340 #3F4650 r=20
+boite x -900 -500 y 90 330 z 120 330 rouge r=20
+boite x -940 -460 y 330 370 z 90 360 blanc r=10
+PIÈCE jambes / legs
+barre -700 80 260 > 0 1800 190 r=44 blanc miroir=xz
+barre -360 940 226 > 360 940 226 r=26 blanc miroir=z
+PIÈCE axe / axle
+barre 0 1800 -260 > 0 1800 260 r=90 rouge
+barre 0 1800 255 > 0 1800 280 r=150 or
+PIÈCE jantes / rims
+anneau 0 1800 130 r=1420 e=26 axe=z accent miroir=z
+anneau 0 1800 130 r=1000 e=16 axe=z accent miroir=z
+PIÈCE rayons / spokes
+barre 0 1800 130 > 0 3220 130 r=13 blanc fois=12 autour=z centre=0,1800,0
+barre 0 1800 -130 > 0 3220 -130 r=13 blanc fois=12 autour=z centre=0,1800,0
+PIÈCE traverses / crossbars
+barre 0 3220 -140 > 0 3220 140 r=16 acier fois=12 autour=z centre=0,1800,0
+PIÈCE nacelles rouges / red cabins
+boule 0 3100 0 r=150,130,120 rouge
+boule 1420 1680 0 r=150,130,120 rouge
+boule 0 260 0 r=150,130,120 rouge
+boule -1420 1680 0 r=150,130,120 rouge
+PIÈCE nacelles bleues / blue cabins
+boule 710 2910 0 r=150,130,120 bleu miroir=x
+boule 710 450 0 r=150,130,120 bleu miroir=x
+PIÈCE nacelles jaunes / yellow cabins
+boule 1230 2390 0 r=150,130,120 jaune miroir=x
+boule 1230 970 0 r=150,130,120 jaune miroir=x
+PIÈCE lumières / lights
+boule 0 3240 146 r=34 lumiere fois=24 autour=z centre=0,1800,0
+
+OBJET un phare | en a lighthouse | 1500 cm de large, 3200 de haut, 1300 de profond | famille : bâti
+PIÈCE rocher / rock
+boule 0 40 0 r=740,230,620 #6B6F76
+boule -420 120 200 r=260,190,220 #7C8088
+boule 440 90 -120 r=280,200,260 #5C6067
+PIÈCE mer / sea
+barre 0 -30 0 > 0 20 0 r=1000 #1C6FA8
+PIÈCE tour / tower
+barre 0 200 0 > 0 2300 0 r=260 r2=165 blanc
+PIÈCE bandes rouges / red stripes
+barre 0 620 0 > 0 1020 0 r=245 r2=227 rouge
+barre 0 1420 0 > 0 1820 0 r=209 r2=191 rouge
+PIÈCE porte / door
+boite x -70 70 y 230 480 z 200 275 bois r=20
+PIÈCE fenêtres / windows
+boite x -36 36 y 1130 1260 z 170 236 lumiere r=14
+boite x -32 32 y 1950 2060 z 140 196 lumiere r=14
+PIÈCE galerie / gallery
+barre 0 2290 0 > 0 2340 0 r=270 noir
+barre 250 2330 0 > 250 2450 0 r=8 noir fois=16 autour=y
+anneau 0 2450 0 r=250 e=10 axe=y noir
+PIÈCE lanterne / lantern room
+barre 0 2335 0 > 0 2640 0 r=140 vitre
+barre 140 2335 0 > 140 2640 0 r=9 noir fois=8 autour=y
+PIÈCE lampe / lamp
+barre 0 2335 0 > 0 2430 0 r=40 or
+boule 0 2500 0 r=80,90,80 lumiere
+PIÈCE coupole / dome
+tour 0 2635 0 : 170,0 160,60 100,160 0,220 rouge lisse
+boule 0 2870 0 r=26 or
+barre 0 2870 0 > 0 3050 0 r=7 acier
+
+OBJET un pont suspendu; pont | en a suspension bridge; bridge | 6000 cm de long, 1700 de haut, 700 de profond | famille : bâti
+PIÈCE rivière / river
+boite x -2600 2600 y -20 10 z -700 700 #1C6FA8 r=8
+PIÈCE rives / banks
+boite x -3000 -2300 y -20 440 z -700 700 #5F7F4A r=60 miroir=x
+PIÈCE tablier / deck
+boite x -2900 2900 y 440 500 z -230 230 #6B6F76 r=10
+boite x -2900 2900 y 500 506 z -190 190 noir r=2
+boite x -2700 -2500 y 505 510 z -8 8 blanc r=1 fois=14 pas=400,0,0
+PIÈCE pylônes / towers
+boite x -1330 -1210 y 0 1640 z 220 320 rouge r=14 miroir=xz
+boite x -1320 -1220 y 1180 1280 z -240 240 rouge r=10 miroir=x
+boite x -1320 -1220 y 1540 1620 z -240 240 rouge r=10 miroir=x
+PIÈCE piles / piers
+boite x -1420 -1120 y -20 120 z -400 400 marbre r=30 miroir=x
+PIÈCE câbles / cables
+tube -1270 1650 270 > -900 1130 270 > -450 760 270 > 0 640 270 > 450 760 270 > 900 1130 270 > 1270 1650 270 e=26 rouge miroir=z
+barre -1270 1650 270 > -2700 500 270 r=26 rouge miroir=xz
+PIÈCE suspentes / hangers
+barre -1000 480 270 > -1000 1240 270 r=8 acier miroir=xz
+barre -800 480 270 > -800 1030 270 r=8 acier miroir=xz
+barre -600 480 270 > -600 870 270 r=8 acier miroir=xz
+barre -400 480 270 > -400 740 270 r=8 acier miroir=xz
+barre -200 480 270 > -200 670 270 r=8 acier miroir=xz
+barre 0 480 270 > 0 640 270 r=8 acier miroir=z
+barre -1600 480 270 > -1600 1360 270 r=8 acier miroir=xz
+barre -1900 480 270 > -1900 1130 270 r=8 acier miroir=xz
+barre -2200 480 270 > -2200 890 270 r=8 acier miroir=xz
+PIÈCE voitures / cars
+boite x -560 -340 y 506 560 z 50 140 accent r=14
+boite x -510 -400 y 556 600 z 58 132 noir r=12
+boite x 640 860 y 506 560 z -140 -50 bleu r=14
+boite x 690 800 y 556 600 z -132 -58 noir r=12
+
+OBJET un château fort; château; château de princesse | en a castle | 3600 cm de large, 3000 de haut, 2600 de profond | famille : bâti
+PIÈCE colline / hill
+barre 0 0 0 > 0 120 0 r=1900 r2=1800 vert
+PIÈCE murailles / walls
+boite x -1000 1000 y 110 900 z 900 1040 marbre r=8
+boite x -1000 1000 y 110 900 z -1040 -900 #B9B4A8 r=8
+boite x -1040 -900 y 110 900 z -1000 1000 #B9B4A8 r=8 miroir=x
+boite x -960 -860 y 900 1010 z 900 1040 #B9B4A8 r=6 fois=10 pas=202,0,0
+PIÈCE façade / front wall
+boite x -1000 1000 y 110 890 z 1036 1050 #B9B4A8 r=4
+PIÈCE tours / towers
+barre -980 110 980 > -980 1350 980 r=260 #C9C4B8 miroir=xz
+barre -980 1330 980 > -980 1450 980 r=300 #B9B4A8 miroir=xz
+PIÈCE toits / roofs
+barre -980 1450 980 > -980 2150 980 r=310 r2=6 accent miroir=xz
+PIÈCE porte / gate
+boite x -190 190 y 110 560 z 1040 1070 bois r=10
+barre 0 540 1040 > 0 540 1072 r=190 bois
+boite x -230 230 y 108 124 z 1050 1700 bois r=6
+PIÈCE donjon / keep
+boite x -420 420 y 110 1700 z -420 420 #C9C4B8 r=10
+boite x -460 460 y 1680 1800 z -460 460 #B9B4A8 r=10
+boite x -450 -340 y 1800 1900 z 340 455 #B9B4A8 r=6 fois=4 pas=263,0,0
+PIÈCE grand toit / great roof
+barre 0 1790 0 > 0 2650 0 r=440 r2=8 accent
+PIÈCE fenêtres / windows
+boite x -60 60 y 1200 1420 z 412 432 lumiere r=20
+boite x -290 -190 y 1240 1400 z 412 432 lumiere r=20 miroir=x
+boite x -1020 -940 y 900 1080 z 1190 1246 lumiere r=16 miroir=x
+PIÈCE drapeaux / flags
+barre 0 2640 0 > 0 3000 0 r=10 acier
+profil 0,2990 300,2920 0,2840 z -5 5 rouge
+barre -980 2140 980 > -980 2400 980 r=9 acier miroir=x
+profil -980,2390 -760,2340 -980,2280 z 975 985 rouge
+profil 980,2390 1200,2340 980,2280 z 975 985 rouge
+
+OBJET une tronçonneuse; scie à chaîne | en a chainsaw; chain saw | 85 cm de long, 32 de haut, 26 de profond | famille : outil
+PIÈCE carter / casing
+profil -20,2 12,2 14,8 12,20 -4,22 -20,16 z -9 9 accent b=3
+PIÈCE moteur / engine
+barre -6 11 8 > -6 11 12 r=7.6 noir
+barre -6 11 12 > -6 11 12.8 r=2 acier
+boite x -12 8 y 20 25 z -7 7 noir r=2
+PIÈCE poignée arrière / rear handle
+tube -18 16 0 > -30 19 0 > -38 12 0 > -34 3 0 > -18 4 0 e=2 noir
+boite x -29 -24 y 11 15 z -1 1 rouge r=0.6
+PIÈCE poignée avant / front handle
+tube 2 3 -9 > 2 8 -13 > 3 24 -12 > 4 30 -4 > 4 30 5 > 4 21 9 e=1.5 noir
+PIÈCE protège-main / hand guard
+profil 9,20 12,20 15,34 11,34 z -10 8 noir b=1
+PIÈCE bouchons / caps
+barre -14 7 9 > -14 7 11 r=2.4 rouge
+barre 6 7 9 > 6 7 11 r=2.4 gris
+PIÈCE lanceur / starter
+barre -6 11 -9 > -6 11 -13 r=8 noir
+boite x -9 -3 y 19 21 z -13 -9 rouge r=0.8
+PIÈCE guide / guide bar
+profil 10,7 56,7.6 61,11 56,14.4 10,15 z -0.8 0.8 acier b=0.3 lisse
+PIÈCE chaîne / chain
+boite x 12 14 y 14.8 16.8 z -0.7 0.7 mat r=0.2 fois=16 pas=2.8,-0.02,0
+boite x 12 14 y 5.2 7.2 z -0.7 0.7 mat r=0.2 fois=16 pas=2.8,0.02,0
+boite x 59.6 62.4 y 9.8 12.2 z -0.7 0.7 mat r=0.2
+boite x 57 59.4 y 12.8 15 z -0.7 0.7 mat r=0.2
+boite x 57 59.4 y 7 9.2 z -0.7 0.7 mat r=0.2
+
+OBJET des toilettes; wc; cuvette | en a toilet; loo | 40 cm de large, 82 de haut, 68 de profond | famille : récipient
+PIÈCE pied / foot
+profil -11,-24 11,-24 13,0 10,20 0,26 -10,20 -13,0 y 0 24 blanc axe=y b=2 lisse
+PIÈCE cuvette / bowl
+tour 0 18 8 : 0,0 12,2 18,12 20,22 18,22.6 15,20 12,9 0,5 blanc lisse
+boite x -12 12 y 20 38 z -26 -4 blanc r=4
+PIÈCE eau / water
+barre 0 25 8 > 0 27 8 r=12 #7FD4F2
+PIÈCE lunette / seat
+anneau 0 41.4 8 r=15.6 e=2.6 axe=y bois
+PIÈCE abattant / lid
+boite x -17 17 y 42 80 z -15 -12.4 bois r=5
+barre -10 41 -13 > 10 41 -13 r=1.2 acier
+PIÈCE réservoir / tank
+boite x -21 21 y 42 80 z -34 -17 blanc r=3
+boite x -9 9 y 36 44 z -32 -18 blanc r=2
+PIÈCE couvercle / lid
+boite x -22 22 y 80 84 z -35 -16 ivoire r=1.4
+PIÈCE bouton / button
+barre 0 84 -25 > 0 85.4 -25 r=3 acier
+PIÈCE papier / paper
+barre 27 52 -10 > 27 52 2 r=5.6 papier
+barre 27 52 -14 > 27 52 3 r=1.2 acier
+barre 20 52 -14 > 28 52 -14 r=1 acier
+barre 20 52 -14 > 20 52 -20 r=1 acier
+
+OBJET une télévision; télé; téléviseur; vieille télé | en a television; tv; tv set | 66 cm de large, 90 de haut, 44 de profond | famille : appareil
+PIÈCE pieds / legs
+barre -24 0 14 > -20 16 10 r=1 r2=1.8 bois miroir=xz
+PIÈCE coffre / cabinet
+boite x -33 33 y 14 60 z -16 16 bois r=4
+boite x -30 30 y 18 56 z 14 17.4 ivoire r=3
+PIÈCE écran / screen
+boite x -27 12 y 21 53 z 16.6 18.4 noir r=5
+boite x -25 10 y 23 51 z 18 19 #9AD7F5 r=4
+PIÈCE image / picture
+barre -14 37 19 > -14 37 19.4 r=6 jaune
+profil -25,24 10,24 10,31 0,37 -8,29 -16,34 -25,28 z 18.9 19.3 vert b=0.05
+PIÈCE boutons / buttons
+barre 21 46 17 > 21 46 20.4 r=4 acier
+barre 21 36 17 > 21 36 20.4 r=4 acier
+boite x 20.6 21.4 y 46 49.6 z 20.2 20.8 rouge r=0.1
+PIÈCE haut-parleur / speaker
+boite x 15 27 y 21 21.8 z 17 18.2 noir r=0.2 fois=5 pas=0,2,0
+PIÈCE tube cathodique / picture tube
+barre 0 37 -30 > 0 37 -14 r=6 r2=20 mat
+PIÈCE antennes / antennas
+boule 0 60 -4 r=5,3,5 noir
+barre 0 61 -4 > -24 92 -8 r=0.5 acier
+barre 0 61 -4 > 24 92 -8 r=0.5 acier
+boule -24 92 -8 r=1.2 rouge miroir=x
+
+OBJET un moteur électrique | en an electric motor | 40 cm de long, 26 de haut, 24 de profond | famille : mécanisme
+PIÈCE socle / base
+boite x -13 13 y 0 2 z -11 11 mat r=0.6
+boite x -11 -7 y 2 6 z -8 8 mat r=0.6 miroir=x
+PIÈCE carcasse / housing
+barre -14 14 0 > 14 14 0 r=11 e=1.4 accent coupe
+boite x -14 14 y 23 25.6 z -3.4 -2.8 accent r=0.2 fois=3 pas=0,-0.8,-2.6
+PIÈCE stator / stator
+barre -9 14 0 > 9 14 0 r=9.4 e=1.8 gris coupe
+PIÈCE bobines / coils
+boite x -10.6 10.6 y 20 22.6 z -2 2 cuivre r=1 fois=3 autour=x centre=0,14,0
+boite x -10.6 10.6 y 12 16 z -9 -6 cuivre r=1
+PIÈCE aimants / magnets
+boite x -8 8 y 16.6 19 z -3 3 rouge r=0.6
+boite x -8 8 y 9 11.4 z -3 3 bleu r=0.6
+PIÈCE rotor / rotor
+tourne 0 14 0 axe=x v=5
+barre -8.4 14 0 > 8.4 14 0 r=4.6 brosse
+PIÈCE arbre / shaft
+barre -17 14 0 > 24 14 0 r=1.5 acier
+PIÈCE roulements / bearings
+anneau 14.6 14 0 r=2.8 e=0.9 axe=x or
+anneau -14.6 14 0 r=2.8 e=0.9 axe=x or
+PIÈCE flasque / end cap
+barre -15.4 14 0 > -14 14 0 r=11 e=8 accent coupe
+barre 14 14 0 > 15.4 14 0 r=11 e=8 accent coupe
+PIÈCE ventilateur / fan
+tourne -18 14 0 axe=x v=5
+helice -18 14 0 r=9 n=6 axe=x l=5 e=0.5 noir
+PIÈCE boîte à bornes / terminal box
+boite x -5 5 y 25 30 z -5 3 noir r=1
+tube 5 27.5 -1 > 9 28 0 > 13 31 2 e=0.6 rouge
+tube 5 26.5 1 > 10 26.6 3 > 14 28.6 5 e=0.6 bleu
+
+OBJET une pile électrique; pile; batterie électrique; batterie | en a battery | 16 cm de large, 52 de haut, 16 de profond | famille : mécanisme
+PIÈCE enveloppe / shell
+barre 0 0 0 > 0 46 0 r=8 e=0.7 accent coupe
+barre 0 0 0 > 0 14 0 r=8.1 e=0.7 noir coupe
+PIÈCE borne moins / minus terminal
+barre 0 -1.4 0 > 0 0.6 0 r=7.4 acier
+PIÈCE zinc / zinc
+barre 0 1 0 > 0 44 0 r=7.1 e=0.9 brosse coupe
+PIÈCE séparateur / separator
+barre 0 1.4 0 > 0 43 0 r=6 e=0.5 papier coupe
+PIÈCE électrolyte / electrolyte
+barre 0 1.6 0 > 0 40 0 r=5.4 e=1.6 #7FD4F2 coupe
+PIÈCE charbon / carbon rod
+barre 0 2 0 > 0 46 0 r=2.2 mat
+PIÈCE électrons / electrons
+boule -5 8 1 r=0.9 lumiere fois=5 pas=0,7,0
+boule 5 11 1 r=0.9 lumiere fois=5 pas=0,7,0
+PIÈCE joint / seal
+barre 0 43 0 > 0 46 0 r=7.6 noir
+PIÈCE borne plus / plus terminal
+barre 0 46 0 > 0 47.4 0 r=6 or
+barre 0 47.4 0 > 0 50.4 0 r=2.8 or
+boite x -1.6 1.6 y 50.3 50.8 z -0.4 0.4 rouge r=0.1
+boite x -0.4 0.4 y 50.3 50.8 z -1.6 1.6 rouge r=0.1
+
+OBJET un scooter; vespa | en a scooter; moped; vespa | 180 cm de long, 125 de haut, 70 de large | famille : roulant
+PIÈCE roue arrière / rear wheel
+tourne -58 24 0 axe=z v=-3
+roue -58 24 0 r=24 l=12 ivoire
+PIÈCE roue avant / front wheel
+tourne 62 24 0 axe=z v=-3
+roue 62 24 0 r=24 l=11 ivoire
+PIÈCE coque / body
+profil -88,42 -80,66 -44,76 -8,72 0,50 -8,34 -40,34 z -16 16 accent b=7 lisse
+boule -50 46 14 r=30,17,9 accent miroir=z
+PIÈCE plancher / floorboard
+profil -14,24 34,24 40,30 -14,34 z -16 16 accent b=2
+boite x -10 32 y 32.6 34.6 z -13 13 caoutchouc r=0.6
+PIÈCE tablier / leg shield
+profil 32,26 40,26 54,88 50,94 44,90 z -20 20 accent b=3
+PIÈCE garde-boue / mudguard
+profil 40,38 44,52 62,56 82,46 86,34 76,40 62,44 50,42 z -8 8 accent b=3 lisse
+PIÈCE fourche / fork
+barre 62 24 7 > 50 84 5 r=1.8 acier miroir=z
+PIÈCE guidon / handlebar
+boite x 42 58 y 92 106 z -10 10 accent r=5
+barre 48 99 -34 > 48 99 34 r=1.6 acier
+barre 48 99 22 > 48 99 35 r=2.4 caoutchouc miroir=z
+PIÈCE phare / headlight
+barre 56 100 0 > 61 100 0 r=6.4 acier
+barre 61 100 0 > 62 100 0 r=5.4 lumiere
+PIÈCE rétroviseurs / mirrors
+tube 48 100 16 > 46 112 22 > 46 120 26 e=0.6 acier miroir=z
+barre 45 122 27 > 47 122 27 r=5 noir miroir=z
+PIÈCE selle / saddle
+profil -74,76 -76,84 -50,88 -26,85 -4,86 0,78 -10,73 -44,76 z -12 12 cuir b=4 lisse
+PIÈCE feu arrière / tail light
+boite x -90 -84 y 58 66 z -5 5 rouge r=2
+PIÈCE pot d'échappement / exhaust
+barre -30 22 12 > -78 26 13 r=5 acier
+
+OBJET un bus; autobus; bus de ville | en a bus; city bus | 1100 cm de long, 310 de haut, 250 de profond | famille : roulant
+PIÈCE carrosserie / body
+boite x -550 550 y 45 150 z -125 125 accent r=14
+boite x -550 550 y 240 290 z -125 125 blanc r=20
+boite x -548 548 y 140 250 z -110 110 noir r=8
+PIÈCE vitres / windows
+boite x -520 -330 y 152 238 z 108 123 vitre r=8 fois=5 pas=210,0,0 miroir=z
+boite x 536 552 y 140 246 z -112 112 #9AD7F5 r=6
+PIÈCE montants / pillars
+boite x -326 -316 y 140 250 z 108 125 blanc r=2 fois=4 pas=210,0,0 miroir=z
+boite x 520 548 y 140 250 z 112 125 blanc r=3 miroir=z
+boite x -550 -530 y 140 250 z -125 125 blanc r=4
+PIÈCE portes / doors
+boite x 420 505 y 52 236 z 119 129 vitre r=6
+boite x 460 465 y 52 236 z 124 131 noir r=1
+boite x -110 0 y 52 236 z 119 129 vitre r=6
+boite x -58 -52 y 52 236 z 124 131 noir r=1
+PIÈCE roues / wheels
+roue 350 48 100 r=48 l=34 gris miroir=z
+roue -330 48 100 r=48 l=34 gris miroir=z
+PIÈCE sièges / seats
+boite x -480 -440 y 100 190 z 40 100 bleu r=8 fois=9 pas=80,0,0 miroir=z
+PIÈCE phares / headlights
+boite x 546 556 y 80 104 z 74 112 lumiere r=6 miroir=z
+boite x 546 556 y 56 70 z -110 110 noir r=3
+PIÈCE girouette / destination sign
+boite x 540 556 y 252 282 z -80 80 noir r=3
+texte "LINE 12" 557 267 0 taille=22 axe=x #FFC629
+PIÈCE climatiseur / air conditioner
+boite x -300 0 y 288 312 z -80 80 ivoire r=8
+
+OBJET un bateau pirate; galion; caravelle | en a pirate ship; galleon | 3400 cm de long, 3000 de haut, 900 de profond | famille : volant
+PIÈCE coque / hull
+profil -1500,700 -1420,300 -1100,60 900,60 1300,320 1600,720 1100,560 -700,520 -800,700 z -300 300 bois b=90
+PIÈCE pont / deck
+boite x -760 1150 y 500 545 z -260 260 #C89B63 r=6
+PIÈCE bastingage / railing
+boite x -700 1150 y 640 665 z 268 290 #7A4A26 r=5 miroir=z
+barre -640 520 279 > -640 650 279 r=10 #7A4A26 fois=10 pas=190,0,0 miroir=z
+PIÈCE château arrière / stern castle
+boite x -1500 -780 y 520 860 z -290 290 bois r=20
+boite x -1540 -760 y 850 890 z -310 310 #7A4A26 r=8
+boite x -1420 -1300 y 620 760 z 284 298 lumiere r=10 fois=3 pas=210,0,0 miroir=z
+barre -1500 880 0 > -1500 1060 0 r=14 or
+boule -1500 1100 0 r=50,64,50 lumiere
+PIÈCE canons / cannons
+barre -520 330 230 > -520 330 400 r=44 r2=36 noir fois=5 pas=330,0,0 miroir=z
+PIÈCE mâts / masts
+barre 200 500 0 > 200 2900 0 r=34 r2=20 #7A4A26
+barre 950 480 0 > 950 2300 0 r=28 r2=16 #7A4A26
+barre -950 860 0 > -950 2250 0 r=26 r2=16 #7A4A26
+barre 1450 640 0 > 2150 1060 0 r=30 r2=12 #7A4A26
+PIÈCE vergues / yards
+barre 200 2450 -560 > 200 2450 560 r=20 #7A4A26
+barre 200 1500 -620 > 200 1500 620 r=22 #7A4A26
+barre 950 1950 -440 > 950 1950 440 r=18 #7A4A26
+barre 950 1200 -480 > 950 1200 480 r=18 #7A4A26
+PIÈCE voiles / sails
+profil 180,1510 300,1620 380,1900 330,2250 180,2440 210,2200 230,1900 210,1650 z -520 520 noir b=4 lisse
+profil 930,1210 1020,1300 1080,1560 1040,1800 930,1940 960,1760 975,1560 955,1340 z -400 400 ivoire b=4 lisse
+profil -960,2150 -960,1000 -1550,1060 -1400,1750 z -8 8 ivoire b=2
+profil 980,2150 980,1100 2050,1010 z -8 8 ivoire b=2
+PIÈCE drapeau / flag
+profil 200,2890 -260,2850 -240,2640 200,2680 z -6 6 noir b=1 lisse
+boule -30 2780 8 r=56,50,8 blanc
+barre -110 2700 9 > 50 2690 9 r=11 blanc
+PIÈCE vigie / crow's nest
+barre 200 2520 0 > 200 2630 0 r=70 r2=100 bois
+
+OBJET un char d'assaut; tank; char | en a tank; battle tank | 900 cm de long, 260 de haut, 360 de profond | famille : roulant
+PIÈCE chenilles / tracks
+profil -340,70 -300,14 -240,0 220,0 300,30 340,86 300,116 -310,116 z 110 180 #2B2F2B b=8 miroir=z
+barre -220 42 106 > -220 42 186 r=36 #55603F fois=6 pas=86,0,0 miroir=z
+barre -300 74 106 > -300 74 186 r=28 gris miroir=z
+barre 290 78 106 > 290 78 186 r=28 gris miroir=z
+PIÈCE caisse / hull
+profil -330,60 260,60 350,110 250,150 -330,150 z -112 112 #6B7A45 b=6
+boite x -330 280 y 116 128 z -184 184 #6B7A45 r=3
+PIÈCE moteur / engine deck
+boite x -320 -170 y 148 160 z -90 90 #4A5531 r=3
+boite x -310 -300 y 158 166 z -80 80 noir r=1 fois=6 pas=24,0,0
+PIÈCE tourelle / turret
+profil -150,150 130,150 160,185 90,225 -110,225 -170,190 z -98 98 #6B7A45 b=16
+barre -10 140 0 > -10 154 0 r=100 noir
+PIÈCE canon / gun
+barre 140 188 0 > 200 188 0 r=26 #55603F
+barre 190 188 0 > 520 194 0 r=12 #6B7A45
+barre 510 193.8 0 > 560 194.8 0 r=18 noir
+PIÈCE écoutille / hatch
+barre -40 224 30 > -40 238 30 r=34 #4A5531
+barre -40 238 30 > -40 242 30 r=26 gris
+PIÈCE mitrailleuse / machine gun
+barre 30 222 -40 > 30 246 -40 r=5 noir
+barre 0 248 -40 > 90 252 -40 r=5 noir
+PIÈCE antenne / antenna
+barre -130 220 -70 > -160 380 -70 r=1.6 noir
+PIÈCE phares / headlights
+barre 312 128 80 > 328 128 80 r=11 lumiere miroir=z
+
+OBJET une catapulte; trébuchet | en a catapult; trebuchet | 420 cm de long, 330 de haut, 240 de profond | famille : mécanisme
+PIÈCE châssis / frame
+boite x -190 190 y 40 64 z 74 98 bois r=3 miroir=z
+boite x -180 -156 y 40 64 z -98 98 bois r=3
+boite x 156 180 y 40 64 z -98 98 bois r=3
+PIÈCE roues / wheels
+roue -130 42 112 r=42 l=16 bois miroir=z
+roue 130 42 112 r=42 l=16 bois miroir=z
+PIÈCE essieux / axles
+barre -130 42 -122 > -130 42 122 r=8 mat
+barre 130 42 -122 > 130 42 122 r=8 mat
+PIÈCE montants / uprights
+barre 20 60 86 > 50 236 86 r=11 bois miroir=z
+barre 160 60 86 > 56 226 86 r=9 bois miroir=z
+PIÈCE traverse / crossbar
+barre 52 232 -104 > 52 232 104 r=14 bois
+barre 52 232 -30 > 52 232 30 r=20 cuir
+PIÈCE torsion / rope spring
+barre 10 66 -98 > 10 66 98 r=17 ivoire
+anneau 10 66 -60 r=17 e=4 axe=z #C69C6D fois=9 pas=0,0,15
+PIÈCE bras / arm
+barre 10 66 0 > -170 176 0 r=11 r2=8 bois
+PIÈCE cuillère / cup
+tour -186 176 0 : 0,0 26,6 34,24 30,24 22,10 0,5 bois lisse
+PIÈCE boulet / stone
+boule -186 204 0 r=24 #8A8F98
+PIÈCE treuil / winch
+barre -150 76 -92 > -150 76 92 r=10 mat
+barre -150 76 92 > -150 76 112 r=5 acier
+barre -150 46 110 > -150 106 110 r=4 bois
+barre -180 76 110 > -120 76 110 r=4 bois
+PIÈCE corde / rope
+barre -150 84 0 > -150 164 0 r=3 ivoire
+
+OBJET une borne d'arcade; jeu d'arcade; arcade | en an arcade machine; arcade cabinet; arcade game | 70 cm de large, 178 de haut, 82 de profond | famille : appareil
+PIÈCE flancs / side panels
+profil -38,0 34,0 34,74 42,88 40,98 22,104 10,136 24,150 26,176 -38,176 x 31 34 accent b=0.8 axe=x
+profil -38,0 34,0 34,74 42,88 40,98 22,104 10,136 24,150 26,176 -38,176 x -34 -31 accent b=0.8 axe=x
+boite x 31 34 y 0 10 z -38 34 noir r=0.5 miroir=x
+PIÈCE meuble / cabinet
+boite x -31 31 y 0 86 z -36 32 noir r=1
+boite x -31 31 y 84 174 z -36 6 noir r=1
+PIÈCE écran / screen
+boite x -27 27 y 104 142 z 5 9 mat r=1
+boite x -24 24 y 107 139 z 8 10 #101B4D r=1.4
+PIÈCE image / picture
+barre -12 118 10 > -12 118 10.6 r=5 jaune
+boite x -2 0 y 117 119 z 10 10.6 blanc r=0.4 fois=4 pas=5,0,0
+barre 10 129 10 > 10 129 10.6 r=4 rouge
+boite x 6 14 y 124 129 z 10 10.6 rouge r=0.8
+boite x -22 22 y 109.6 111 z 10 10.6 bleu r=0.3
+boite x -22 22 y 135 136.4 z 10 10.6 bleu r=0.3
+PIÈCE pupitre / control panel
+profil 30,82 44,88 43,96 8,104 6,98 x -31 31 #2B3040 b=0.6 axe=x
+PIÈCE manette / joystick
+barre -16 96 28 > -16 106 30 r=1 acier
+boule -16 108 30.4 r=3 rouge
+PIÈCE boutons / buttons
+barre 4 97 28 > 4 101 28.6 r=2.4 jaune fois=3 pas=8,0,0
+barre 6 95 36 > 6 98.6 36.6 r=2.4 bleu fois=3 pas=8,0,0
+PIÈCE enseigne / marquee
+boite x -31 31 y 150 172 z 4 24 lumiere r=1.4
+texte "ARCADE" 0 161 25 taille=11 rouge
+PIÈCE monnayeur / coin door
+boite x -13 13 y 34 62 z 31 34 gris r=1
+boite x -8 -4 y 46 56 z 33.6 35 rouge r=0.6 miroir=x
+boite x -8 8 y 37 42 z 33.6 35 noir r=0.6
+
+OBJET une trompette | en a trumpet | 54 cm de long, 18 de haut, 13 de profond | famille : musique
+PIÈCE pavillon / bell
+tour 27 12 0 : 6.4,0 6.1,-0.6 3.6,-4 2,-8 1.2,-14 0.8,-20 0.8,-27 1,-27 1.05,-20 1.5,-14 2.3,-8 4,-4 6.4,0 axe=x or lisse
+PIÈCE tube principal / main tube
+tube 0.6 12 0 > -10 12 0 > -15.4 10.4 0 > -16.6 8 0 > -15.4 5.6 0 > -10 4 0 > 2 4 0 e=0.75 or
+PIÈCE coulisse d'accord / tuning slide
+tube 6 12 -1.4 > 14 12 -1.4 > 18 10.6 -1.4 > 19 8 -1.4 > 18 5.4 -1.4 > 14 4 -1.4 > 2 4 0 e=0.8 or
+barre 18.6 6 -1.4 > 18.6 10 -1.4 r=0.3 acier
+PIÈCE branche d'embouchure / leadpipe
+barre -24 12 -1.4 > 8 12 -1.4 r=0.75 or
+PIÈCE embouchure / mouthpiece
+barre -29 12 -1.4 > -24 12 -1.4 r=0.5 r2=0.8 acier
+barre -31 12 -1.4 > -28.6 12 -1.4 r=1.7 r2=0.6 acier
+PIÈCE pistons / valves
+barre -4.4 1.4 0 > -4.4 14 0 r=1.5 or fois=3 pas=4.2,0,0
+barre -4.4 14 0 > -4.4 15 0 r=1.65 acier fois=3 pas=4.2,0,0
+barre -4.4 0.4 0 > -4.4 1.4 0 r=1.65 acier fois=3 pas=4.2,0,0
+PIÈCE touches / finger buttons
+barre -4.4 15 0 > -4.4 17.4 0 r=0.4 acier fois=3 pas=4.2,0,0
+barre -4.4 17.4 0 > -4.4 18 0 r=1.3 ivoire fois=3 pas=4.2,0,0
+PIÈCE coulisses / valve slides
+tube -4.4 7 1 > -4.4 7 4.6 > -2.4 7 5.6 > -0.4 7 4.6 > -0.2 7 1 e=0.6 or
+tube 4 6 1 > 5 6 5 > 8 6 5 > 9 7 1.6 > 4 8 1 e=0.6 or
+PIÈCE anneau / finger ring
+anneau 9 10 1 r=1.2 e=0.25 axe=z acier
+
+OBJET une guitare électrique | en an electric guitar | 34 cm de large, 100 de haut, 6 de profond | famille : musique
+PIÈCE corps / body
+profil 0,0 11,1 17,7 16,16 11.6,22 12.6,29 16,37 13,41 8,37 4,32 -4,32 -9,38 -15,43 -17,38 -13,29 -12,22 -16.4,15 -17,7 -11,1 z -2.2 2.2 accent b=1 lisse
+PIÈCE plaque / pickguard
+profil 2,9 9,8 9.6,17 7.4,24 8,31 3,31 -6,31 -10,33 -8,25 -3,22 -3.6,12 z 2.2 2.6 blanc b=0.1 lisse
+PIÈCE manche / neck
+boite x -2.4 2.4 y 26 82 z 0.8 3.2 #C89B63 r=0.8
+PIÈCE touche / fingerboard
+boite x -2.4 2.4 y 28 82 z 3 3.7 #4A2A18 r=0.2
+boite x -2.4 2.4 y 32 32.3 z 3.6 3.9 acier r=0.05 fois=14 pas=0,3.7,0
+boule 0 38 3.7 r=0.5,0.5,0.1 ivoire fois=6 pas=0,7.4,0
+PIÈCE tête / headstock
+profil -2.4,81 2.4,81 3,85 5.6,97 3,99.6 -1,95 -3,86 z 0.6 2.6 #C89B63 b=0.3 lisse
+PIÈCE mécaniques / tuners
+barre -2.6 85 1.6 > -5.6 86 1.6 r=0.55 acier fois=6 pas=0.6,1.9,0
+barre -0.8 85.4 2.4 > -0.8 85.4 3.8 r=0.45 acier fois=6 pas=0.6,1.9,0
+PIÈCE micros / pickups
+boite x -3.8 3.8 y 25 27 z 2.4 3.6 noir r=0.5
+boite x -3.8 3.8 y 19.4 21.4 z 2.4 3.6 noir r=0.5
+boite x -3.8 3.8 y 13.6 15.6 z 2.4 3.6 noir r=0.5
+PIÈCE chevalet / bridge
+boite x -3.8 3.8 y 8.6 11.4 z 2.4 3.8 acier r=0.4
+tube 4 9 3.6 > 7 11 5.4 > 10 20 6 e=0.35 acier
+PIÈCE cordes / strings
+barre -1.7 10 4.1 > -1.7 82 4 r=0.07 acier fois=6 pas=0.68,0,0
+PIÈCE boutons / knobs
+barre 7.4 14.6 2.4 > 7.4 14.6 4 r=1.2 noir
+barre 9.6 10.6 2.4 > 9.6 10.6 4 r=1.2 noir
+barre 11 6.4 2.2 > 11 6.4 3.8 r=1.2 noir
+
+OBJET un œil humain; œil; oeil | en a human eye; eye; eyeball | 26 cm de large, 26 de haut, 34 de profond | famille : organe
+PIÈCE globe / eyeball
+tour 0 13 0 : 0,-12 5,-10.9 9,-7.9 11.4,-3.7 12,0 11.4,3.7 9,7.9 7,9.7 6.6,9.4 8.5,7.6 10.8,3.5 11.3,0 10.8,-3.5 8.5,-7.4 4.7,-10.3 0,-11.3 axe=z blanc coupe
+PIÈCE rétine / retina
+tour 0 13 0 : 0,-11.2 4.7,-10.2 8.5,-7.3 10.8,-3.4 11.2,0 10.8,0 10.3,-3.3 8.1,-7 4.5,-9.8 0,-10.7 axe=z #E8674A coupe
+PIÈCE vaisseaux / blood vessels
+tube 0 13 -10.6 > 3 16 -9.8 > 5 20 -7 > 5 22.6 -3 e=0.22 rouge miroir=x
+tube 0 13 -10.6 > 4 12 -9.6 > 8 9 -6.6 > 9.6 6.6 -2 e=0.22 rouge miroir=x
+tube 0 13 -10.6 > 2 9 -9.6 > 2.6 5 -7 > 1 3 -4 e=0.22 rouge miroir=x
+PIÈCE nerf optique / optic nerve
+barre 0 13 -11 > -2.4 11.6 -21 r=2.4 r2=2 #F2C46D
+barre 0 13 -10.6 > 0 13 -10.2 r=1.8 jaune
+PIÈCE cristallin / lens
+boule 0 13 6.6 r=4.6,4.6,2.2 lentille
+PIÈCE iris / iris
+anneau 0 13 9 r=4.6 e=1.7 axe=z #2F7FC1
+barre 0 13 8.8 > 0 13 9.4 r=5.8 #2F7FC1
+PIÈCE pupille / pupil
+barre 0 13 9.2 > 0 13 9.9 r=2.7 noir
+PIÈCE cornée / cornea
+boule 0 13 8.6 r=7,7,5 verre
+PIÈCE muscles / muscles
+tube 0 25 2 > 0 24.6 -7 > -1 18 -18 e=1.2 #C24A3A
+tube 0 1 2 > 0 1.4 -7 > -1 8 -18 e=1.2 #C24A3A
+
+OBJET un cœur humain; organe du cœur; muscle cardiaque | en a human heart | 13 cm de large, 17 de haut, 10 de profond | famille : organe
+PIÈCE ventricule gauche / left ventricle
+tour 0 0 0 : 0,0 1.6,0.8 3,3 3.7,6 3.4,8.6 2,10 0,10.4 #B5352C lisse
+boule 1.4 5.4 0.4 r=3.2,4.6,3 #B5352C
+PIÈCE ventricule droit / right ventricle
+boule -2 5.6 1 r=3.2,4,2.8 #C9483C
+PIÈCE oreillette droite / right atrium
+boule -4 9.8 0 r=2.3,2.6,2.2 #D2604F
+PIÈCE oreillette gauche / left atrium
+boule 3 10 -0.6 r=2.3,2,2.2 #A92E27
+PIÈCE aorte / aorta
+tube 0.4 9 0.2 > 0 12.6 0.4 > 1.2 15.4 -0.2 > 3.6 15 -1.4 > 4.2 12 -2.4 > 4 8 -3 e=1.15 #D9362B
+barre 0.8 15 0 > 0.4 17.4 0.2 r=0.5 #D9362B
+barre 1.9 15.6 -0.4 > 1.9 17.8 -0.4 r=0.5 #D9362B
+barre 3 15.4 -1 > 3.4 17.4 -1 r=0.5 #D9362B
+PIÈCE artère pulmonaire / pulmonary artery
+tube -1 9 2 > -0.4 11.6 2.2 > 1.4 13 1.6 > 4.4 13 0.4 > 6.2 12.6 0 e=0.95 #3F6FB5
+barre 1 12.6 1.6 > -4.6 13 0 r=0.75 #3F6FB5
+PIÈCE veine cave / vena cava
+barre -4 10 -0.4 > -3.8 16.4 -0.6 r=0.95 #2F5A9E
+barre -4.2 8 -1 > -4.4 2.6 -1.4 r=0.9 #2F5A9E
+PIÈCE veines pulmonaires / pulmonary veins
+barre 4 10.4 -0.8 > 7 11 -1 r=0.5 #D9362B
+barre 4 9.4 -0.8 > 7 9 -1 r=0.5 #D9362B
+PIÈCE artères coronaires / coronary arteries
+tube -0.6 9.4 3 > 0 7 3.7 > 0.8 4.4 3.5 > 1.2 2 2.7 e=0.24 #F0B44A
+tube 0 7 3.7 > 2 6 3.4 > 3.6 4.4 2.4 e=0.18 #F0B44A
+tube -0.8 9 3 > -2.6 7.4 3.7 > -4 5 3 e=0.2 #F0B44A
+tube 0.3 5.8 3.7 > -1 4.4 3.8 > -1.8 2.8 3 e=0.16 #F0B44A
+
+OBJET une imprimante; imprimante laser; photocopieuse | en a printer; laser printer; copier | 46 cm de large, 42 de haut, 44 de profond | famille : appareil
+PIÈCE base / base
+boite x -22 22 y 0 12 z -18 18 #DDE2E8 r=1.4
+PIÈCE bac à papier / paper tray
+boite x -19 19 y 1.6 9 z 15 20 noir r=1
+boite x -6 6 y 6 7.4 z 19.6 20.6 gris r=0.4
+PIÈCE corps / body
+boite x -23 23 y 12 26 z -19 19 blanc r=2
+PIÈCE sortie / output slot
+boite x -16 16 y 15 21 z 14 19.6 noir r=0.6
+PIÈCE feuille imprimée / printed page
+profil 13,18 24,17 31,15.4 31,15.8 24,17.5 13,18.5 x -10.5 10.5 papier axe=x
+boite x -7 7 y 18.4 18.9 z 17 18 bleu r=0.05
+boite x -7 3 y 17.8 18.4 z 20 21 noir r=0.05
+PIÈCE scanner / scanner
+boite x -23 23 y 26 29 z -19 19 noir r=0.8
+PIÈCE couvercle / lid
+boite x -23 23 y 29 33 z -19 17 blanc r=1.6
+PIÈCE écran / screen
+boite x 6 21 y 22 25.4 z 18.4 21 noir r=0.6
+boite x 7 15 y 22.6 24.8 z 20.8 21.4 lumiere r=0.2
+barre 18.4 23.8 20.6 > 18.4 23.8 21.6 r=1 vert
+PIÈCE chargeur / paper feeder
+boite x -16 16 y 31 44 z -18.4 -15.4 gris r=0.6
+boite x -10.5 10.5 y 32 49 z -15.4 -15 papier r=0.05
+PIÈCE cartouches / toner cartridges
+barre -26 16 -2 > 26 16 -2 r=1.8 mat
+boite x 22.6 24 y 13 23 z -14 6 #C9D0D8 r=0.6
+
+OBJET une lampe de bureau; lampe; lampe de chevet | en a desk lamp; lamp | 48 cm de large, 56 de haut, 20 de profond | famille : appareil
+PIÈCE socle / base
+tour -10 0 0 : 0,0 9.4,0 9.8,1 8.6,2.4 2,3.4 0,3.4 accent lisse
+PIÈCE interrupteur / switch
+barre -4.6 2 5 > -4.4 3.6 5.2 r=1 rouge
+PIÈCE bras du bas / lower arm
+barre -10 3 1.2 > -20 27 1.2 r=0.6 acier miroir=z
+PIÈCE coude / elbow
+barre -20 27 -2 > -20 27 2 r=1.8 noir
+PIÈCE bras du haut / upper arm
+barre -20 27 1.2 > 4 46 1.2 r=0.6 acier miroir=z
+PIÈCE ressorts / springs
+ressort -11.6 8 0 > -17 20.6 0 r=0.9 e=0.18 tours=9 acier
+ressort -15 31 0 > -3 40.4 0 r=0.9 e=0.18 tours=9 acier
+PIÈCE articulation / joint
+barre 4 46 -2 > 4 46 2 r=1.7 noir
+PIÈCE abat-jour / shade
+barre 5 47 0 > 9 42 0 r=2.6 r2=3.4 noir
+barre 8 43.4 0 > 15 34.6 0 r=3.4 r2=9 accent
+PIÈCE ampoule / bulb
+boule 14.4 35.4 0 r=4,4,4 lumiere
+PIÈCE câble / cable
+tube -18 1.4 -2 > -26 0.6 -5 > -31 0.6 2 > -38 0.6 0 e=0.35 noir
+
+OBJET un lave-vaisselle | en a dishwasher | 60 cm de large, 85 de haut, 110 de profond | famille : appareil
+PIÈCE caisse / cabinet
+boite x -30 -27.4 y 4 85 z -28 28 blanc r=0.8 miroir=x
+boite x -30 30 y 82 85 z -28 28 #3F4650 r=0.8
+boite x -30 30 y 4 8 z -28 28 blanc r=0.8
+boite x -27.6 27.6 y 6 83 z -28 -26 brosse r=0.6
+PIÈCE pieds / feet
+barre -25 0 -22 > -25 4.4 -22 r=2 noir miroir=xz
+PIÈCE porte / door
+boite x -29.6 29.6 y 5 9 z 28 84 blanc r=1
+boite x -26 26 y 8.8 10 z 32 80 brosse r=0.6
+boite x -8 8 y 9.8 11 z 46 58 noir r=0.6
+PIÈCE panneau / control panel
+boite x -29.6 29.6 y 4.6 9.4 z 74 85 noir r=0.8
+barre -20 9 80 > -20 10.4 80 r=1.2 lumiere fois=4 pas=5,0,0
+PIÈCE panier du haut / upper rack
+cage x -25 25 y 54 64 z -24 24 e=0.7 acier
+barre -25 54.4 -20 > 25 54.4 -20 r=0.35 acier fois=9 pas=0,0,5
+PIÈCE verres / glasses
+barre -18 55 -10 > -18 66 -10 r=3 r2=3.8 verre fois=5 pas=9,0,0
+barre -18 55 4 > -18 64 4 r=3 r2=4 #9AD7F5 fois=5 pas=9,0,0
+PIÈCE panier du bas / lower rack
+cage x -25 25 y 18 28 z -22 34 e=0.8 acier
+barre -25 18.4 -18 > 25 18.4 -18 r=0.4 acier fois=10 pas=0,0,5.4
+PIÈCE assiettes / plates
+barre -20 29 4 > -19 29 4 r=10.6 blanc fois=6 pas=4.4,0,0
+barre 10 28 4 > 11 28 4 r=8 bleu fois=4 pas=4,0,0
+PIÈCE bras de lavage / spray arm
+tourne 0 13.8 0 axe=y v=2
+boite x -22 22 y 13 14.6 z -2 2 bleu r=0.7
+barre 0 8 0 > 0 14 0 r=2.4 bleu
+tourne 0 49.7 0 axe=y v=-2
+boite x -20 20 y 49 50.4 z -2 2 bleu r=0.6
+barre 0 49 0 > 0 54.6 0 r=1.4 bleu
+PIÈCE eau / water
+barre -16 14 0 > -21 22 5 r=0.5 #7FD4F2 fois=5 pas=8,0,0
+
+OBJET un blender; mixeur; robot mixeur; mixer | en a blender; mixer | 20 cm de large, 44 de haut, 20 de profond | famille : appareil
+PIÈCE socle / base
+tour 0 0 0 : 0,0 9.4,0 9.6,1 8,12 6.4,14 0,14 accent lisse
+PIÈCE bouton / dial
+barre 0 6 8 > 0 6 10.4 r=2.4 acier
+boite x -0.3 0.3 y 6 8 z 10.2 10.8 noir r=0.1
+PIÈCE moteur / motor
+barre 0 13.6 0 > 0 16 0 r=4.6 noir
+PIÈCE lames / blades
+tourne 0 17 0 axe=y v=8
+barre 0 15.6 0 > 0 18.4 0 r=0.7 acier
+barre 0 18 0 > 3.6 20 0 r=0.5 r2=0.15 acier fois=4 autour=y
+PIÈCE smoothie / smoothie
+barre 0 16.4 0 > 0 28 0 r=5 r2=6.3 rose
+PIÈCE fruits / fruit
+boule -2 28.4 2 r=1.9 rouge
+boule 2.4 28.2 1 r=1.7 bleu
+boule 0.4 28.6 -2.4 r=2 #F28C28
+PIÈCE bol / jar
+barre 0 16 0 > 0 37 0 r=5.6 r2=8 verre
+anneau 0 16.4 0 r=5.8 e=0.6 axe=y acier
+PIÈCE poignée / handle
+tube 7.4 34 0 > 12 33 0 > 12.4 24 0 > 6.4 20 0 e=0.9 noir
+PIÈCE couvercle / lid
+barre 0 36.6 0 > 0 39 0 r=8.2 noir
+barre 0 39 0 > 0 41 0 r=3.4 accent
+
+OBJET une pyramide; pyramide de Khéops; pyramide d'Égypte | en a pyramid; great pyramid | 230 cm de large, 150 de haut, 230 de profond | famille : bâti
+PIÈCE désert / desert
+barre 0 -4 0 > 0 0 0 r=170 #D9BC86
+PIÈCE blocs / blocks
+boite x -110 110 y 0 12 z -110 -10 #D8B26A r=1
+boite x -98 98 y 12 24 z -98 -10 #CFA75E r=1
+boite x -86 86 y 24 36 z -86 -10 #D8B26A r=1
+boite x -74 74 y 36 48 z -74 -10 #CFA75E r=1
+boite x -62 62 y 48 60 z -62 -10 #D8B26A r=1
+boite x -50 50 y 60 72 z -50 -10 #CFA75E r=1
+boite x -38 38 y 72 84 z -38 -10 #D8B26A r=1
+PIÈCE côtés / side walls
+boite x -110 -84 y 0 12 z -12 110 #CFA75E r=1 miroir=x
+boite x -98 -72 y 12 24 z -12 98 #D8B26A r=1 miroir=x
+boite x -86 -60 y 24 36 z -12 86 #CFA75E r=1 miroir=x
+boite x -74 -48 y 36 48 z -12 74 #D8B26A r=1 miroir=x
+boite x -62 -38 y 48 60 z -12 62 #CFA75E r=1 miroir=x
+boite x -50 50 y 60 72 z -12 50 #D8B26A r=1
+boite x -38 38 y 72 84 z -12 38 #CFA75E r=1
+PIÈCE sommet / top
+boite x -26 26 y 84 96 z -26 26 #D8B26A r=1
+boite x -14 14 y 96 108 z -14 14 #CFA75E r=1
+PIÈCE pyramidion / capstone
+profil -9,108 9,108 0,122 z -9 9 or b=1
+PIÈCE chambre du roi / king's chamber
+boite x -16 16 y 40 58 z -10 6 #6B3F1E r=1
+boite x -8 8 y 40 46 z -2 8 or r=1.4
+PIÈCE grande galerie / grand gallery
+barre 0 14 8 > 0 40 0 r=4 lumiere
+PIÈCE chambre souterraine / lower chamber
+boite x -14 14 y 0 14 z -10 6 #6B3F1E r=1
+boule -6 4 5 r=3 lumiere miroir=x
+PIÈCE palmiers / palm trees
+tube -126 0 60 > -124 14 60 > -128 28 60 e=1.6 bois
+boule -128 29 60 r=11,3,3 vert fois=3 autour=y centre=-128,29,60
+tube 128 0 40 > 130 12 40 > 127 24 40 e=1.6 bois
+boule 127 25 40 r=10,3,3 vert fois=3 autour=y centre=127,25,40
+
+OBJET un disque dur | en a hard drive; hard disk | 10 cm de large, 15 de haut, 3 de profond | famille : mécanisme
+PIÈCE boîtier / case
+boite x -5 5 y 0 15 z -1.4 -0.7 gris r=0.2
+boite x -5 -4.6 y 0 15 z -1.4 0.6 brosse r=0.15 miroir=x
+boite x -5 5 y 0 0.4 z -1.4 0.6 brosse r=0.15
+boite x -5 5 y 14.6 15 z -1.4 0.6 brosse r=0.15
+PIÈCE plateaux / platters
+tourne 0 9.9 0 axe=z v=5
+barre 0 9.9 -0.4 > 0 9.9 -0.28 r=4.5 acier
+barre 0 9.9 0 > 0 9.9 0.12 r=4.5 acier
+PIÈCE moteur / motor
+tourne 0 9.9 0 axe=z v=5
+barre 0 9.9 -0.8 > 0 9.9 0.4 r=1.3 mat
+barre 0 9.9 0.4 > 0 9.9 0.5 r=1 brosse
+barre 0.7 9.9 0.46 > 0.7 9.9 0.6 r=0.12 noir fois=6 autour=z centre=0,9.9,0
+PIÈCE bras / arm
+profil 2.6,3.4 3.8,3 4.1,4 1.5,9 1.1,8.9 z 0.2 0.36 or b=0.03
+PIÈCE tête de lecture / read head
+boite x 0.9 1.7 y 8.6 9.2 z 0.14 0.4 noir r=0.05
+PIÈCE pivot / pivot
+barre 3.2 3.6 -0.8 > 3.2 3.6 0.6 r=0.8 acier
+PIÈCE aimant / magnet
+profil 1.2,0.8 4.3,0.8 4.4,2.6 3,2 1.6,2.6 z -0.7 0.3 brosse b=0.1
+PIÈCE bobine / coil
+anneau 2.6 2.4 0.36 r=0.6 e=0.14 axe=z cuivre
+PIÈCE nappe / ribbon cable
+tube 2.6 4 0.1 > 0.6 3.6 0.2 > -1 2.4 0.1 > -2.4 2.4 -0.2 e=0.12 #F28C28
+PIÈCE carte électronique / circuit board
+boite x -4.4 -0.6 y 0.8 4.4 z -0.8 -0.4 vert r=0.1
+boite x -3.6 -2 y 1.6 3.4 z -0.5 -0.1 noir r=0.08
+PIÈCE vis / screws
+barre -4.6 0.6 0.5 > -4.6 0.6 0.76 r=0.26 noir miroir=x
+barre -4.6 14.4 0.5 > -4.6 14.4 0.76 r=0.26 noir miroir=x
+
+OBJET une ruche; ruche d'abeilles | en a beehive; hive | 54 cm de large, 66 de haut, 48 de profond | famille : bâti
+PIÈCE pieds / legs
+boite x -20 -16 y 0 12 z -18 -14 bois r=0.6 miroir=xz
+PIÈCE plancher / floor board
+boite x -24 24 y 11.6 15 z -21 28 bois r=0.6
+PIÈCE corps / brood box
+boite x -24 24 y 15 40 z -21 -18.6 #E8D9B0 r=0.5
+boite x -24 -21.6 y 15 40 z -21 21 #E8D9B0 r=0.5 miroir=x
+boite x -24 24 y 15 18 z 18.6 21 #E8D9B0 r=0.5
+boite x -24 -8 y 15 40 z 18.6 21 #E8D9B0 r=0.5
+boite x -14 14 y 15 16.8 z 20.8 21.4 noir r=0.3
+PIÈCE cadres / frames
+boite x -21.6 21.6 y 37 39 z 13 15 bois r=0.3 fois=6 pas=0,0,-5.4
+boite x -20 -18.6 y 18 38 z 13 15 bois r=0.3 fois=6 pas=0,0,-5.4 miroir=x
+boite x -20 20 y 18 19.4 z 13 15 bois r=0.3 fois=6 pas=0,0,-5.4
+PIÈCE cire / honeycomb
+boite x -18.8 18.8 y 19 37.4 z 13.4 14.6 jaune r=0.3 fois=6 pas=0,0,-5.4
+barre -16 21.6 14.4 > -16 21.6 15 r=1.5 #B9770E fois=10 pas=3.6,0,0
+barre -14.2 24.8 14.4 > -14.2 24.8 15 r=1.5 #B9770E fois=9 pas=3.6,0,0
+barre -16 28 14.4 > -16 28 15 r=1.5 #B9770E fois=10 pas=3.6,0,0
+barre -14.2 31.2 14.4 > -14.2 31.2 15 r=1.5 #B9770E fois=9 pas=3.6,0,0
+barre -16 34.4 14.4 > -16 34.4 15 r=1.5 #B9770E fois=10 pas=3.6,0,0
+PIÈCE grille à reine / queen excluder
+barre -22 40.4 -20 > -22 40.4 20 r=0.35 acier fois=16 pas=2.93,0,0
+barre -23 40.4 -20 > 23 40.4 -20 r=0.5 acier miroir=z
+PIÈCE hausse / honey super
+boite x -24 24 y 40.8 55 z -21 21 accent r=0.8
+boite x -6 6 y 47 49.4 z 20.8 21.6 noir r=0.6
+PIÈCE couvre-cadres / inner cover
+boite x -24 24 y 55 57 z -21 21 bois r=0.4
+PIÈCE toit / roof
+boite x -26.4 26.4 y 56 64 z -23.4 23.4 brosse r=0.8
+PIÈCE abeilles / bees
+boule -8 16.2 25 r=1.9,1.3,1.3 jaune
+boule -9.4 16.2 25 r=0.8,1.2,1.2 noir
+boule -8 17.4 25 r=0.9,0.3,2.2 blanc
+boule 7 16.2 26 r=1.9,1.3,1.3 jaune
+boule 8.4 16.2 26 r=0.8,1.2,1.2 noir
+boule 7 17.4 26 r=0.9,0.3,2.2 blanc
+boule -16 29 21.6 r=1.3,1.9,1.3 jaune
+boule -16 30.4 21.6 r=1.2,0.8,1.2 noir
+boule -16 29 22.8 r=2.2,0.9,0.3 blanc
+
+OBJET un hamac | en a hammock | 420 cm de long, 330 de haut, 130 de profond | famille : bâti
+PIÈCE sable / sand
+barre 0 -8 0 > 0 0 0 r=212 #E8CF9A
+PIÈCE troncs / palm trunks
+tube -190 -4 0 > -204 90 0 > -200 180 0 > -176 262 0 e=10 bois miroir=x
+anneau -199 60 0 r=10 e=2 axe=y #7A4A26 miroir=x fois=4 pas=-1,36,0
+PIÈCE palmes / palm leaves
+boule -128 262 0 r=52,5,11 vert fois=6 autour=y centre=-176,262,0
+boule 128 262 0 r=52,5,11 vert fois=6 autour=y centre=176,262,0
+PIÈCE noix de coco / coconuts
+boule -168 250 10 r=9 #6B3F1E miroir=x
+boule -184 250 8 r=9 #6B3F1E miroir=x
+PIÈCE cordes / ropes
+barre -120 118 38 > -200 168 0 r=1.8 ivoire miroir=xz
+barre -120 118 0 > -200 168 0 r=1.8 ivoire miroir=x
+anneau -201 168 0 r=11 e=2.4 axe=y ivoire miroir=x
+PIÈCE barres / spreader bars
+barre -120 118 -46 > -120 118 46 r=3.4 bois miroir=x
+PIÈCE toile / cloth
+profil -120,117 -84,86 -44,68 0,62 44,68 84,86 120,117 120,121 84,90 44,72 0,66 -44,72 -84,90 -120,121 z -42 42 accent b=0.6 lisse
+profil -120,118 -84,87 -44,69 0,63 44,69 84,87 120,118 120,122.4 84,91.4 44,73.4 0,67.4 -44,73.4 -84,91.4 -120,122.4 z 18 28 blanc b=0.4 lisse miroir=z
+PIÈCE coussin / pillow
+boule -78 96 0 r=20,8,26 rouge
+
+OBJET un saxophone; saxo | en a saxophone; sax | 40 cm de large, 74 de haut, 16 de profond | famille : musique
+PIÈCE corps / body
+barre 0 9 0 > 0 62 0 r=4.2 r2=1.6 or
+PIÈCE culasse / bow
+tube 0 11 0 > 0.6 5 0 > 4 1.4 0 > 9 1 0 > 13 4 0 > 14 11 0 e=4.4 or
+anneau 0 11 0 r=4.3 e=0.5 axe=y laiton
+anneau 14 11 0 r=4.5 e=0.5 axe=y laiton
+PIÈCE pavillon / bell
+tour 14 0 0 : 4.4,10 4.8,18 6,26 8,31 11.6,34.4 11,34.8 7.2,31.4 5.2,26 4,18 3.8,10 or lisse
+PIÈCE bocal / neck
+tube 0 61 0 > 0 66 0 > -2.6 69.6 0 > -8 71 0 > -14 69 0 e=1.35 or
+anneau 0 62 0 r=1.8 e=0.5 axe=y laiton
+PIÈCE bec / mouthpiece
+barre -13.6 69.2 0 > -20.6 66 0 r=1.9 r2=0.8 noir
+PIÈCE anche / reed
+barre -15 67.4 0 > -20.4 65 0 r=0.9 r2=0.4 ivoire
+PIÈCE clés / keys
+barre 0 14 3.4 > 0 14 5.2 r=2.7 laiton
+barre 0 21 3 > 0 21 4.8 r=2.5 laiton
+barre 0 27.6 2.8 > 0 27.6 4.4 r=2.2 laiton
+barre 0 36 2.4 > 0 36 4 r=1.9 laiton
+barre 0 41.6 2.2 > 0 41.6 3.7 r=1.7 laiton
+barre 0 47 2 > 0 47 3.4 r=1.5 laiton
+barre 14 17 4 > 14 17 6 r=3 laiton
+PIÈCE nacres / pearls
+barre 0 27.6 4.4 > 0 27.6 4.9 r=1.2 blanc
+barre 0 36 4 > 0 36 4.5 r=1.1 blanc
+barre 0 41.6 3.7 > 0 41.6 4.2 r=1.1 blanc
+barre 0 47 3.4 > 0 47 3.9 r=1 blanc
+PIÈCE tringles / rods
+barre 3.6 12 2.4 > 1.8 56 1.4 r=0.4 acier
+barre -3.4 13 2.4 > -1.6 52 1.6 r=0.4 acier
+barre 4 20 1 > 10 20 1 r=0.4 acier
+PIÈCE renfort / brace
+barre 2.6 25 0 > 9 26 0 r=0.7 laiton
+
+OBJET un skateboard; skate; planche à roulettes | en a skateboard | 82 cm de long, 17 de haut, 24 de profond | famille : roulant
+PIÈCE planche / deck
+profil -41,16 -31,11 31,11 41,16 41,17.2 31,12.4 -31,12.4 -41,17.2 z -10 10 bois b=0.4
+PIÈCE antidérapant / grip tape
+profil -40.6,17 -31,12.3 31,12.3 40.6,17 40.6,17.5 31,12.8 -31,12.8 -40.6,17.5 z -9.7 9.7 noir b=0.1
+PIÈCE semelles / base plates
+boite x -26 -17 y 9.8 11.2 z -3.4 3.4 acier r=0.4 miroir=x
+PIÈCE gommes / bushings
+barre -21.4 6.4 0 > -21.4 10 0 r=2 rouge miroir=x
+PIÈCE essieux / trucks
+barre -21.4 5.6 -7 > -21.4 5.6 7 r=1.7 brosse miroir=x
+barre -21.4 5.6 -12 > -21.4 5.6 12 r=0.6 acier miroir=x
+barre -24.6 9.8 0 > -21.4 6 0 r=1.2 brosse miroir=x
+PIÈCE roues / wheels
+tour -21.4 5.6 9.4 : 0,-1.9 2.6,-1.9 3.2,-1.2 3.2,1.2 2.6,1.9 0,1.9 axe=z accent miroir=xz
+PIÈCE roulements / bearings
+barre -21.4 5.6 11.1 > -21.4 5.6 11.6 r=1.5 acier miroir=xz
+barre -21.4 5.6 11.5 > -21.4 5.6 12.3 r=0.8 noir miroir=xz
+PIÈCE vis / bolts
+barre -25 12.6 1.8 > -25 13 1.8 r=0.5 acier miroir=xz
+barre -18 12.6 1.8 > -18 13 1.8 r=0.5 acier miroir=xz
+
+OBJET un parachute; parachutiste | en a parachute; parachutist | 560 cm de large, 500 de haut, 560 de profond | famille : volant
+PIÈCE voile / canopy
+tour 0 0 0 : 0,492 94,485 186,452 250,392 278,322 272,322 244,388 182,445 92,478 0,485 accent lisse
+PIÈCE coutures / seams
+tube 0 494 0 > 95 487 0 > 188 454 0 > 252 393 0 > 280 322 0 e=4 blanc fois=12 autour=y
+anneau 0 322 0 r=277 e=5 axe=y blanc
+PIÈCE cheminée / vent
+barre 0 486 0 > 0 498 0 r=26 blanc
+PIÈCE suspentes / lines
+barre 276 322 0 > 20 172 0 r=1.6 blanc fois=12 autour=y
+PIÈCE élévateurs / risers
+barre 18 138 0 > 20 176 0 r=3.4 noir miroir=x
+PIÈCE harnais / harness
+boite x -18 18 y 96 102 z -11 11 noir r=2
+boite x 8 13 y 98 146 z 7 11 noir r=1 miroir=x
+PIÈCE sac / pack
+boite x -15 15 y 98 146 z -24 -8 rouge r=5
+PIÈCE parachutiste / jumper
+boite x -17 17 y 92 146 z -9 9 bleu r=7
+boule 0 163 0 r=11,13,12 #E8B48C
+barre 0 144 0 > 0 154 0 r=5 #E8B48C
+barre 19 142 0 > 25 178 3 r=5 bleu miroir=x
+boule 25 182 3 r=5.4 #E8B48C miroir=x
+barre 9 94 0 > 11 20 6 r=7.6 r2=5.6 bleu miroir=x
+boite x 5 17 y 8 20 z -4 18 noir r=3 miroir=x
+PIÈCE casque / helmet
+tour 0 0 0 : 0,179.6 7,178.6 12,173 13.4,166 12,166 0,166 rouge lisse
+
+OBJET un train à grande vitesse; TGV; train rapide | en a high-speed train; bullet train | 1300 cm de long, 460 de haut, 280 de profond | famille : roulant
+PIÈCE rails / rails
+boite x -680 680 y 0 14 z 68 80 acier r=2 miroir=z
+boite x -670 -640 y -10 1 z -125 125 #8A8F98 r=2 fois=15 pas=93,0,0
+PIÈCE bogies / bogies
+boite x -500 -270 y 40 70 z -92 92 noir r=6
+boite x 90 320 y 40 70 z -92 92 noir r=6
+PIÈCE roues / wheels
+barre -450 58 64 > -450 58 86 r=45 gris miroir=z fois=2 pas=130,0,0
+barre 140 58 64 > 140 58 86 r=45 gris miroir=z fois=2 pas=130,0,0
+PIÈCE caisse / car body
+profil -620,64 440,64 590,76 644,108 600,152 480,236 340,322 240,346 -620,346 z -140 140 blanc b=26
+PIÈCE bande / stripe
+boite x -616 430 y 150 178 z 136 143 accent r=2 miroir=z
+boite x -616 470 y 66 96 z 136 143 #3F4650 r=2 miroir=z
+PIÈCE pare-brise / windshield
+profil 488,240 346,328 326,318 470,230 z -92 92 noir b=5
+PIÈCE vitres / windows
+boite x -590 -500 y 206 282 z 134 143 noir r=10 miroir=z fois=6 pas=120,0,0
+PIÈCE portes / doors
+boite x 160 230 y 100 296 z 137 144 brosse r=5 miroir=z
+boite x 174 216 y 206 280 z 142 146 noir r=6 miroir=z
+PIÈCE phares / headlights
+boite x 596 634 y 112 128 z 62 112 lumiere r=6 miroir=z
+PIÈCE pantographe / pantograph
+barre -330 344 0 > -250 400 0 r=6 noir
+barre -250 400 0 > -320 452 0 r=5 noir
+barre -350 346 0 > -290 346 0 r=14 rouge
+boite x -334 -306 y 450 460 z -84 84 acier r=3
+PIÈCE climatisation / roof units
+boite x -180 100 y 342 362 z -80 80 gris r=8
+
+OBJET un camion de pompiers; camion de pompier; voiture de pompiers | en a fire truck; fire engine | 700 cm de long, 360 de haut, 230 de profond | famille : roulant
+PIÈCE châssis / chassis
+boite x -300 300 y 40 66 z -92 92 noir r=4
+PIÈCE roues / wheels
+roue 220 46 92 r=46 l=32 gris miroir=z
+roue -150 46 92 r=46 l=32 gris miroir=z
+PIÈCE cabine / cab
+boite x 140 306 y 62 248 z -112 112 rouge r=16
+boite x 296 318 y 44 78 z -112 112 blanc r=6
+PIÈCE vitres / windows
+boite x 300 309 y 152 230 z -94 94 #9AD7F5 r=6
+boite x 226 290 y 152 228 z 108 114 #9AD7F5 r=8 miroir=z
+boite x 152 212 y 152 228 z 108 114 #9AD7F5 r=8 miroir=z
+PIÈCE caisson / body
+boite x -306 134 y 62 226 z -112 112 rouge r=8
+boite x -306 306 y 104 120 z 109 115 blanc r=2 miroir=z
+PIÈCE rideaux / shutters
+boite x -290 -226 y 126 214 z 109 115 brosse r=3 fois=6 pas=70,0,0 miroir=z
+PIÈCE tuyau / hose
+anneau -310 146 0 r=44 e=12 axe=x jaune
+barre -300 146 0 > -322 146 0 r=16 acier
+PIÈCE tourelle / turntable
+barre -210 224 0 > -210 266 0 r=52 gris
+boite x -240 -180 y 262 292 z -34 34 noir r=5
+PIÈCE échelle / ladder
+barre -240 284 30 > 350 332 30 r=7 acier miroir=z
+barre -240 312 30 > 350 356 30 r=4.4 acier miroir=z
+barre -226 285 -30 > -226 285 30 r=4.4 acier fois=18 pas=33.6,2.74,0
+barre -226 284 30 > -196 316 30 r=3 acier fois=17 pas=33.6,2.7,0 miroir=z
+PIÈCE nacelle / bucket
+bac x 346 404 y 312 372 z -44 44 e=5 blanc
+PIÈCE gyrophares / beacons
+barre 236 246 74 > 236 272 74 r=17 bleu miroir=z
+PIÈCE phares / headlights
+boite x 302 312 y 88 112 z 62 98 lumiere r=5 miroir=z
+
+OBJET un fer à repasser; fer à vapeur; fer | en an iron; steam iron; clothes iron | 40 cm de long, 16 de haut, 13 de profond | famille : appareil
+PIÈCE semelle / soleplate
+profil 15,0 9,4.6 1,6.3 -12,6 -12,-6 1,-6.3 9,-4.6 y 0 1.2 acier b=0.2 axe=y lisse
+PIÈCE jupe / skirt
+profil 13.6,0 8,4.2 1,5.8 -11.4,5.5 -11.4,-5.5 1,-5.8 8,-4.2 y 1.2 2.6 noir b=0.2 axe=y lisse
+PIÈCE corps / body
+profil 11.6,2.4 -11,2.4 -11.4,5 -7,7.4 1,7 8,4.6 z -4.6 4.6 accent b=1.4 lisse
+PIÈCE réservoir / water tank
+boule 5.6 5.2 0 r=5,2.7,4 #7FD4F2
+PIÈCE poignée / handle
+tube -7.6 6 0 > -9.6 10 0 > -7 13.4 0 > 0 14.4 0 > 6 12.4 0 > 6.4 6.6 0 e=1.7 noir
+PIÈCE thermostat / dial
+barre -1.4 6.6 0 > -1.4 8.6 0 r=3 blanc
+boite x -1.7 -1.1 y 8.5 8.9 z 0.4 2.6 rouge r=0.1
+PIÈCE boutons / steam buttons
+barre 1.4 15.4 0 > 1.8 17 0 r=1 rouge
+barre 4 14.4 0 > 4.6 16 0 r=1 bleu
+PIÈCE buse / spray nozzle
+barre 9.4 5.6 0 > 12.4 6 0 r=1 r2=0.7 noir
+PIÈCE câble / cord
+barre -9.4 11 0 > -13 12 0 r=1.1 r2=0.6 noir
+tube -13 12 0 > -18 11 1 > -21 5 3 > -25 0.6 5 > -30 0.6 2 e=0.5 noir
+
+OBJET un clavier d'ordinateur; clavier | en a computer keyboard; keyboard | 46 cm de large, 5 de haut, 16 de profond | famille : appareil
+PIÈCE boîtier / case
+profil 7.6,0 -7.6,0 -7.6,3 7.6,1.4 x -22.6 22.6 mat b=0.4 axe=x
+PIÈCE plaque / switch plate
+profil 6.6,1.4 -6.6,2.7 -6.6,3.1 6.6,1.8 x -21.6 21.6 accent b=0.05 axe=x
+PIÈCE interrupteurs / switches
+boite x -20.6 -19.4 y 2 2.9 z 4 5.2 rouge r=0.1 fois=14 pas=3,0,0
+boite x -20.6 -19.4 y 2.3 3.2 z 1.4 2.6 rouge r=0.1 fois=14 pas=3,0,0
+boite x -20.6 -19.4 y 2.6 3.5 z -1.2 0 rouge r=0.1 fois=14 pas=3,0,0
+boite x -20.6 -19.4 y 2.9 3.8 z -3.8 -2.6 rouge r=0.1 fois=14 pas=3,0,0
+PIÈCE touches / keycaps
+boite x -21.2 -18.8 y 3.2 4.6 z 0.8 3.2 blanc r=0.4 fois=14 pas=3,0,0
+boite x -21.2 -18.8 y 3.5 4.9 z -1.8 0.6 blanc r=0.4 fois=14 pas=3,0,0
+boite x -21.2 -18.8 y 3.8 5.2 z -4.4 -2 blanc r=0.4 fois=14 pas=3,0,0
+PIÈCE barre d'espace / space bar
+boite x -9 9 y 2.8 4.2 z 3.6 6 blanc r=0.4
+boite x -21.2 -18.4 y 2.8 4.2 z 3.6 6 gris r=0.4 fois=3 pas=3.6,0,0
+boite x 10 12.8 y 2.8 4.2 z 3.6 6 gris r=0.4 fois=3 pas=3.6,0,0
+PIÈCE échap / escape key
+boite x -21.2 -18.8 y 4 5.6 z -7 -4.7 rouge r=0.4
+PIÈCE touches de fonction / function keys
+boite x -17 -14.8 y 4 5.4 z -7 -4.8 gris r=0.4 fois=12 pas=3.1,0,0
+PIÈCE câble / cable
+tube 0 1.6 -7 > 0 1.4 -10 > 5 0.6 -13 > 14 0.6 -14 e=0.35 noir
+
+OBJET des poumons; poumon | en human lungs; lungs; lung | 22 cm de large, 27 de haut, 9 de profond | famille : organe
+PIÈCE trachée / windpipe
+barre 0 14.4 0 > 0 24 0 r=1.25 ivoire
+anneau 0 15.4 0 r=1.3 e=0.3 axe=y #E7A39A fois=9 pas=0,1,0
+PIÈCE bronches / bronchi
+tube 0 14.8 0 > 1.6 12.8 0.4 > 4.2 10.6 0.8 e=0.85 ivoire
+tube 0 14.8 0 > -1.6 12.8 0.4 > -4.2 10.6 0 e=0.85 ivoire
+PIÈCE poumon droit / right lung
+profil -1.8,12 -2.8,17 -4.8,19 -7.4,16.4 -9.6,9.6 -10.4,2.4 -9.6,0.4 -6.4,2 -3.4,3 -2.2,6.4 z -3 3 rose b=1.6 lisse
+PIÈCE scissures / fissures
+tube -2.4 11.4 4.2 > -5.4 10.4 4.7 > -9.2 8.4 3.6 e=0.16 #A63A4A
+tube -3 6.6 4.4 > -6 4.6 4.8 > -9.8 3.6 3.6 e=0.16 #A63A4A
+PIÈCE poumon gauche ouvert / open left lung
+profil 1.8,12 2.8,17 4.8,19 7.4,16.4 9.6,9.6 10.4,2.4 9.6,0.4 6.4,2 4.4,3.4 3.4,6.4 z -3 -0.4 #C9485A b=1 lisse
+PIÈCE bronchioles / bronchioles
+tube 4.2 10.6 0.8 > 5 13.6 0.9 > 5 16.4 0.8 e=0.42 ivoire
+tube 4.2 10.6 0.8 > 6 9 0.9 > 7.6 5.6 0.8 > 8.6 2.6 0.7 e=0.46 ivoire
+tube 5 13 0.9 > 6.6 13.8 0.9 > 7.2 15.2 0.8 e=0.28 ivoire
+tube 6 9 0.9 > 7.8 9.8 0.9 > 8.6 11 0.8 e=0.28 ivoire
+tube 6.6 7.8 0.9 > 5.6 6 0.9 > 5.2 4 0.8 e=0.28 ivoire
+tube 7.6 5.6 0.8 > 9 6 0.8 > 9.4 7.2 0.8 e=0.24 ivoire
+PIÈCE alvéoles / air sacs
+boule 5 16.8 0.9 r=0.9 rose
+boule 7.4 15.6 0.9 r=0.8 rose
+boule 8.8 11.4 0.9 r=0.8 rose
+boule 5.1 3.8 0.9 r=0.8 rose
+boule 8.8 2.4 0.8 r=0.9 rose
+boule 9.4 7.4 0.9 r=0.7 rose
+PIÈCE diaphragme / diaphragm
+boule 0 -1.4 0 r=11,2.6,5 #A8322C
+
+OBJET un atome; noyau atomique | en an atom | 44 cm de large, 44 de haut, 44 de profond | famille : mécanisme
+PIÈCE protons / protons
+boule 2 24 1.6 r=2.5 rouge
+boule -2.2 23.4 -1.4 r=2.5 rouge
+boule 0.4 20 2.6 r=2.5 rouge
+boule -1.4 25.4 1.6 r=2.5 rouge
+boule 2 20.4 -2 r=2.5 rouge
+boule -2.6 19.8 -0.4 r=2.5 rouge
+PIÈCE neutrons / neutrons
+boule -2.2 22.4 2.6 r=2.5 gris
+boule 2.4 22 -0.6 r=2.5 gris
+boule 1.2 25.4 -1.2 r=2.5 gris
+boule 0 18.6 0 r=2.5 gris
+boule 2.6 19.6 1.6 r=2.5 gris
+boule -0.6 21.8 -2.8 r=2.5 gris
+PIÈCE première couche / inner shell
+anneau 0 22 0 r=11 e=0.28 axe=y accent
+PIÈCE électrons intérieurs / inner electrons
+tourne 0 22 0 axe=y v=2.2
+boule 11 22 0 r=1.4 bleu miroir=x
+PIÈCE couche verticale / upright shell
+anneau 0 22 0 r=20 e=0.28 axe=z accent
+PIÈCE électrons / electrons
+tourne 0 22 0 axe=z v=1.4
+boule 14.14 36.14 0 r=1.5 bleu
+boule -14.14 7.86 0 r=1.5 bleu
+PIÈCE couche de profil / side shell
+anneau 0 22 0 r=20 e=0.28 axe=x accent
+PIÈCE électrons lointains / outer electrons
+tourne 0 22 0 axe=x v=-1.4
+boule 0 32 17.32 r=1.5 bleu
+boule 0 12 -17.32 r=1.5 bleu
+
+OBJET le système solaire; système solaire; planètes | en the solar system; solar system; planets | 206 cm de large, 206 de haut, 32 de profond | famille : bâti
+PIÈCE soleil / Sun
+boule 0 100 0 r=15 lumiere
+PIÈCE orbites / orbits
+anneau 0 100 0 r=21 e=0.55 axe=z #A9B2BD
+anneau 0 100 0 r=28 e=0.55 axe=z #A9B2BD
+anneau 0 100 0 r=36 e=0.55 axe=z #A9B2BD
+anneau 0 100 0 r=44 e=0.55 axe=z #A9B2BD
+anneau 0 100 0 r=58 e=0.55 axe=z #A9B2BD
+anneau 0 100 0 r=74 e=0.55 axe=z #A9B2BD
+anneau 0 100 0 r=87 e=0.55 axe=z #A9B2BD
+anneau 0 100 0 r=98 e=0.55 axe=z #A9B2BD
+PIÈCE mercure / Mercury
+tourne 0 100 0 axe=z v=1.5
+boule 10.5 118.2 0 r=2.2 #9A8F86
+PIÈCE vénus / Venus
+tourne 0 100 0 axe=z v=1.1
+boule -26.3 90.4 0 r=3.2 #E8B45A
+PIÈCE terre / Earth
+tourne 0 100 0 axe=z v=0.9
+boule 29.5 79.4 0 r=3.6 bleu
+boule 30.5 80.6 1.6 r=2 vert
+boule 24.1 82.4 0 r=1 blanc
+PIÈCE mars / Mars
+tourne 0 100 0 axe=z v=0.7
+boule -15.0 141.3 0 r=2.8 #C1502E
+PIÈCE jupiter / Jupiter
+tourne 0 100 0 axe=z v=0.4
+boule -47.5 66.7 0 r=8.6 #D8A56C
+boule -47.5 69.3 0 r=8.5,1,8.5 #A8683C
+boule -47.5 64.1 0 r=8.5,1,8.5 #A8683C
+PIÈCE saturne / Saturn
+tourne 0 100 0 axe=z v=0.28
+boule 60.6 142.4 0 r=7 #E6C98A
+boule 60.6 142.4 0 r=13,0.6,13 #C9A66B
+PIÈCE uranus / Uranus
+tourne 0 100 0 axe=z v=0.2
+boule -71.3 149.9 0 r=5 #8FDCE6
+PIÈCE neptune / Neptune
+tourne 0 100 0 axe=z v=0.16
+boule 25.4 5.3 0 r=5 #3459C9
+
+OBJET un ascenseur; monte-charge | en an elevator; lift | 150 cm de large, 480 de haut, 150 de profond | famille : bâti
+PIÈCE gaine / shaft
+cage x -74 74 y 0 400 z -70 70 e=6 gris
+boite x -74 74 y 126 132 z 64 70 gris r=1
+boite x -74 74 y 262 268 z 64 70 gris r=1
+boite x -74 74 y 0 6 z -70 70 gris r=1
+PIÈCE cabine / car
+boite x -48 36 y 132 138 z -50 50 bois r=1
+boite x -48 36 y 246 252 z -50 50 brosse r=1
+boite x -48 36 y 136 248 z -50 -46 accent r=1
+boite x -48 -44 y 136 248 z -50 50 accent r=1
+boite x 32 36 y 136 248 z -50 50 accent r=1
+boite x -30 18 y 243 247 z -28 28 lumiere r=1
+PIÈCE portes / doors
+boite x -46 -22 y 138 246 z 47 50 brosse r=1
+boite x 10 34 y 138 246 z 47 50 brosse r=1
+PIÈCE boutons / buttons
+boite x 29 32.4 y 176 212 z 10 26 noir r=1
+barre 27.6 206 18 > 29.6 206 18 r=2.4 lumiere fois=4 pas=0,-8,0
+PIÈCE rails / guide rails
+barre -54 0 0 > -54 400 0 r=3 acier
+barre 42 0 0 > 42 400 0 r=3 acier
+PIÈCE coulisseaux / guide shoes
+boite x -57 -46 y 246 256 z -7 7 noir r=1
+boite x 34 45 y 246 256 z -7 7 noir r=1
+boite x -57 -46 y 130 140 z -7 7 noir r=1
+boite x 34 45 y 130 140 z -7 7 noir r=1
+PIÈCE câbles / cables
+barre -6 250 -4 > -6 430 -4 r=1.4 acier fois=3 pas=0,0,4
+barre 58 330 -4 > 58 430 -4 r=1.4 acier fois=3 pas=0,0,4
+PIÈCE poulie / pulley
+barre 26 430 -8 > 26 430 8 r=32 noir
+barre 26 430 -9 > 26 430 9 r=8 acier
+PIÈCE moteur / motor
+barre 26 430 8 > 26 430 56 r=22 bleu
+boite x -14 66 y 398 410 z -30 60 gris r=2
+PIÈCE contrepoids / counterweight
+boite x 50 68 y 250 332 z -30 30 rouge r=2
+PIÈCE amortisseur / buffer
+ressort -6 4 0 > -6 44 0 r=11 e=2.4 tours=5 acier
+barre -6 44 0 > -6 49 0 r=14 noir
+
+OBJET une boîte de vitesses; boîte à vitesses; boîte manuelle | en a gearbox; manual gearbox; transmission | 48 cm de long, 44 de haut, 20 de profond | famille : mécanisme
+PIÈCE carter / housing
+bac x -19 19 y -6 2 z -9 9 e=0.9 brosse
+boite x -20.4 -18 y -6 22 z -9 9 brosse r=1
+boite x 18 20.4 y -6 22 z -9 9 brosse r=1
+PIÈCE arbre d'entrée / input shaft
+tourne 0 15 0 axe=x v=1.6
+barre -26 15 0 > 21 15 0 r=1.3 acier
+PIÈCE arbre de sortie / output shaft
+barre -21 4 0 > 26 4 0 r=1.3 acier
+PIÈCE première / first gear
+tourne -14 15 0 axe=x v=1.6
+engrenage -14 15 0 r=3 dents=12 ep=2.6 axe=x rouge
+tourne -14 4 0 axe=x v=-0.600
+engrenage -14 4 0 r=8 dents=32 ep=2.6 axe=x rouge
+PIÈCE deuxième / second gear
+tourne -6.6 15 0 axe=x v=1.6
+engrenage -6.6 15 0 r=4.2 dents=17 ep=2.6 axe=x jaune
+tourne -6.6 4 0 axe=x v=-0.988
+engrenage -6.6 4 0 r=6.8 dents=27 ep=2.6 axe=x jaune
+PIÈCE troisième / third gear
+tourne 0.8 15 0 axe=x v=1.6
+engrenage 0.8 15 0 r=5.5 dents=22 ep=2.6 axe=x vert
+tourne 0.8 4 0 axe=x v=-1.600
+engrenage 0.8 4 0 r=5.5 dents=22 ep=2.6 axe=x vert
+PIÈCE quatrième / fourth gear
+tourne 8.2 15 0 axe=x v=1.6
+engrenage 8.2 15 0 r=6.6 dents=26 ep=2.6 axe=x bleu
+tourne 8.2 4 0 axe=x v=-2.400
+engrenage 8.2 4 0 r=4.4 dents=18 ep=2.6 axe=x bleu
+PIÈCE crabots / synchronizers
+barre -11.6 4 0 > -9 4 0 r=3 laiton
+barre 3.4 4 0 > 5.6 4 0 r=3 laiton
+PIÈCE fourchettes / shift forks
+boite x -10.7 -9.9 y 6 24.6 z -1.2 1.2 laiton r=0.2
+boite x 4.1 4.9 y 6 24.6 z -1.2 1.2 laiton r=0.2
+barre -20 24 0 > 20 24 0 r=0.8 acier
+PIÈCE levier / gear stick
+barre 1 24 0 > 6 37 0 r=0.8 acier
+boule 6.4 38.4 0 r=2.6 noir
+PIÈCE roulements / bearings
+barre -21 15 0 > -20 15 0 r=3 mat
+barre 20 4 0 > 21 4 0 r=3 mat
+
+OBJET un turbo; turbocompresseur | en a turbocharger; turbo | 34 cm de long, 24 de haut, 26 de profond | famille : mécanisme
+PIÈCE carter compresseur / compressor housing
+anneau -9 11 0 r=7.4 e=3 axe=x brosse
+barre -9 18 0 > -9 18 13 r=2.7 brosse
+barre -9 18 12 > -9 18 13.6 r=3.3 brosse
+PIÈCE entrée d'air / air inlet
+tour -9 11 0 : 5,0 5,8 5.8,8.4 5.8,9.4 5.2,9.4 4.6,8.6 4.6,0 5,0 axe=x brosse
+PIÈCE roue de compresseur / compressor wheel
+tourne -12 11 0 axe=x v=6
+helice -12 11 0 r=4.4 n=9 axe=x l=2.6 e=0.35 acier
+PIÈCE axe / shaft
+tourne 0 11 0 axe=x v=6
+barre -13.6 11 0 > 13.6 11 0 r=0.7 acier
+PIÈCE palier / bearing housing
+barre -5.4 11 0 > 5.4 11 0 r=3.4 gris
+barre -5.8 11 0 > -4.6 11 0 r=6 gris
+barre 4.6 11 0 > 5.8 11 0 r=6 gris
+PIÈCE roue de turbine / turbine wheel
+tourne 12 11 0 axe=x v=6
+helice 12 11 0 r=4.4 n=9 axe=x l=2.6 e=0.35 #C98A4A
+PIÈCE carter turbine / turbine housing
+anneau 9 11 0 r=7.4 e=3.2 axe=x #7A4030
+barre 9 4 0 > 9 4 13 r=2.8 #7A4030
+boite x 5 13 y 0.4 7.6 z 12 13.6 #7A4030 r=0.4
+PIÈCE arrivée d'huile / oil feed
+barre 0 14 0 > 0 19 0 r=0.9 cuivre
+barre 0 18.4 0 > 0 20 0 r=1.5 laiton
+PIÈCE retour d'huile / oil drain
+barre 0 8 0 > 0 2 0 r=1.3 cuivre
+PIÈCE soupape / wastegate
+barre 3 19.6 -5 > 3 22.6 -5 r=3 jaune
+barre 3 20 -5 > 8 16.6 -5 r=0.5 acier
+
+OBJET un distributeur automatique; distributeur de boissons; distributeur de snacks | en a vending machine | 95 cm de large, 185 de haut, 80 de profond | famille : appareil
+PIÈCE pieds / feet
+barre -40 0 -28 > -40 6 -28 r=3.4 noir miroir=xz
+PIÈCE caisse / cabinet
+boite x -47 47 y 5 185 z -38 -34 accent r=1
+boite x -47 -43 y 5 185 z -38 36 accent r=1.4
+boite x 20 47 y 5 185 z -38 36 accent r=1.4
+boite x -47 47 y 5 46 z -38 36 accent r=1.4
+boite x -47 47 y 170 185 z -38 36 accent r=1.4
+PIÈCE éclairage / lighting
+boite x -42 19 y 47 169 z -34 -32 lumiere r=0.5
+PIÈCE étagères / shelves
+boite x -43 20 y 48 50 z -32 24 brosse r=0.4 fois=4 pas=0,30,0
+PIÈCE spirales / coils
+ressort -34 55 -22 > -34 55 22 r=4 e=0.5 tours=7 acier fois=4 pas=15,0,0
+ressort -34 85 -22 > -34 85 22 r=4 e=0.5 tours=7 acier fois=4 pas=15,0,0
+PIÈCE canettes / cans
+barre -34 110 18 > -34 124 18 r=4.6 rouge fois=2 pas=30,0,0
+barre -19 110 18 > -19 124 18 r=4.6 bleu fois=2 pas=30,0,0
+barre -34 140 18 > -34 154 18 r=4.6 vert fois=2 pas=30,0,0
+barre -19 140 18 > -19 154 18 r=4.6 jaune fois=2 pas=30,0,0
+PIÈCE paquets / snacks
+boite x -39 -29 y 51 66 z 14 19 jaune r=1.6 fois=2 pas=30,0,0
+boite x -24 -14 y 51 66 z 14 19 rouge r=1.6 fois=2 pas=30,0,0
+boite x -39 -29 y 81 96 z 14 19 bleu r=1.6 fois=2 pas=30,0,0
+boite x -24 -14 y 81 96 z 14 19 #F28C28 r=1.6 fois=2 pas=30,0,0
+PIÈCE vitre / glass
+boite x -43 20 y 46 170 z 32 34 vitre r=0.5
+PIÈCE écran / screen
+boite x 25 43 y 128 148 z 35.6 37 noir r=0.8
+boite x 27 41 y 134 146 z 36.8 37.6 lumiere r=0.4
+PIÈCE touches / keypad
+boite x 26.6 30 y 116 119.4 z 35.6 37 blanc r=0.5 fois=3 pas=5.2,0,0
+boite x 26.6 30 y 110.6 114 z 35.6 37 blanc r=0.5 fois=3 pas=5.2,0,0
+boite x 26.6 30 y 105.2 108.6 z 35.6 37 blanc r=0.5 fois=3 pas=5.2,0,0
+PIÈCE monnayeur / coin slot
+boite x 28 40 y 84 98 z 35.6 37.4 acier r=0.8
+boite x 33.4 34.6 y 87 95 z 37.2 37.8 noir r=0.1
+PIÈCE trappe / pickup door
+boite x -36 12 y 16 36 z 35.4 37.4 noir r=1.4
+boite x -32 8 y 19 31 z 37 38.4 gris r=1
+
+OBJET un tapis de course; tapis roulant de sport | en a treadmill; running machine | 180 cm de long, 140 de haut, 80 de profond | famille : appareil
+PIÈCE châssis / frame
+boite x -90 66 y 8 18 z 27 36 gris r=2 miroir=z
+barre -70 0 32 > -70 9 32 r=4 noir miroir=z
+barre 60 0 32 > 60 9 32 r=5 noir miroir=z
+PIÈCE rouleaux / rollers
+barre -82 14 -27 > -82 14 27 r=4.6 acier
+barre 58 14 -27 > 58 14 27 r=4.6 acier
+PIÈCE bande / belt
+boite x -82 58 y 18 19.4 z -26 26 mat r=0.5
+boite x -82 58 y 8.6 10 z -26 26 mat r=0.5
+barre -82 14 -26 > -82 14 26 r=5.4 mat
+PIÈCE repose-pieds / side rails
+boite x -88 58 y 18 21 z 26 37 noir r=1 miroir=z
+PIÈCE capot moteur / motor cover
+profil 46,12 88,12 88,24 78,32 52,30 z -36 36 accent b=3
+PIÈCE montants / uprights
+barre 74 26 33 > 54 112 33 r=4 brosse miroir=z
+PIÈCE barres d'appui / handrails
+tube 56 104 33 > 40 106 34 > 16 100 34 e=2.6 noir miroir=z
+PIÈCE console / console
+profil 40,108 66,112 58,136 48,132 z -36 36 noir b=2
+PIÈCE écran / screen
+profil 43.4,112 47.6,130 46.4,130.6 42.2,112.6 z -24 24 lumiere b=0.3
+PIÈCE arrêt d'urgence / safety key
+barre 40 108 0 > 37.6 107 0 r=3 rouge
+tube 37.6 107 0 > 34 98 2 > 33 88 1 e=0.5 rouge
+
+OBJET une cabine téléphonique; cabine anglaise | en a phone booth; telephone box | 92 cm de large, 250 de haut, 92 de profond | famille : bâti
+PIÈCE socle / plinth
+boite x -46 46 y 0 12 z -46 46 rouge r=1.4
+PIÈCE montants / corner posts
+boite x -45 -36 y 11 204 z -45 -36 rouge r=1.4 miroir=xz
+PIÈCE vitres / glass panes
+boite x -37 37 y 34 200 z -42 -40 #CFE8F2 r=0.4
+boite x -42 -40 y 34 200 z -37 37 vitre r=0.4 miroir=x
+PIÈCE croisillons / glazing bars
+boite x -42 -39 y 34 200 z -14 -11 rouge r=0.4 miroir=xz
+boite x -42 -39 y 34 37 z -37 37 rouge r=0.4 miroir=x fois=8 pas=0,22,0
+boite x -14 -11 y 34 200 z -43 -39 rouge r=0.4 miroir=x
+boite x -37 37 y 34 37 z -43 -39 rouge r=0.4 fois=8 pas=0,22,0
+PIÈCE bas des murs / lower panels
+boite x -43 -38 y 11 35 z -37 37 rouge r=0.6 miroir=x
+boite x -37 37 y 11 35 z -43 -38 rouge r=0.6
+PIÈCE porte / door
+boite x 33 37 y 12 200 z 40 46 rouge r=0.8 fois=2 pas=0,0,68
+boite x 34 36.4 y 12 200 z 64 67 rouge r=0.4 fois=2 pas=0,0,23
+boite x 33 37 y 12 35 z 40 114 rouge r=0.8
+boite x 34 36.4 y 34 37 z 42 112 rouge r=0.4 fois=8 pas=0,22,0
+boite x 34.8 35.6 y 34 196 z 44 110 vitre r=0.2
+boite x 33 37 y 194 200 z 40 114 rouge r=0.8
+PIÈCE téléphone / telephone
+boite x -14 14 y 104 146 z -39 -26 noir r=2
+boite x -11 11 y 98 104 z -39 -18 acier r=1
+barre 0 126 -26 > 0 126 -24.4 r=6 acier
+PIÈCE combiné / handset
+barre -20 116 -26 > -20 138 -26 r=2.4 noir
+boule -20 114 -24.6 r=4 noir
+boule -20 140 -24.6 r=4 noir
+boite x -20 -13 y 124 130 z -30 -25 noir r=0.8
+tube -20 112 -26 > -18 92 -24 > -8 90 -25 > -4 100 -28 e=0.8 acier
+PIÈCE enseigne / sign
+boite x -46 46 y 204 224 z -46 46 rouge r=2
+boite x -34 34 y 207.6 220.4 z 45 47.4 blanc r=1
+texte "TELEPHONE" 0 214 47.8 taille=9 noir
+PIÈCE toit / roof
+boite x -48 48 y 222 228 z -48 48 rouge r=2
+tour 0 0 0 : 0,248 14,246.4 28,241 38,233 42,227 0,227 rouge lisse
+
+OBJET une girafe | en a giraffe | 260 cm de long, 440 de haut, 90 de profond | famille : bâti
+PIÈCE pattes / legs
+barre 62 0 20 > 56 190 22 r=8 r2=15 #E8B04A miroir=z
+barre -64 0 20 > -56 180 22 r=8 r2=17 #E8B04A miroir=z
+boule 60 90 20.6 r=11 #E8B04A miroir=z
+boule -62 86 20.6 r=11 #E8B04A miroir=z
+PIÈCE sabots / hooves
+barre 62 0 20 > 61.6 12 20 r=12 r2=10 #5A3418 miroir=z
+barre -64 0 20 > -63.6 12 20 r=12 r2=10 #5A3418 miroir=z
+PIÈCE corps / body
+boule 0 214 0 r=88,46,38 #E8B04A
+PIÈCE cou / neck
+barre 54 226 0 > 112 388 0 r=29 r2=13 #E8B04A
+PIÈCE tête / head
+boule 128 398 0 r=26,16,14 #E8B04A
+boule 150 390 0 r=16,11,11 #F2D9A8
+boule 163 393 5 r=1.8 noir miroir=z
+PIÈCE yeux / eyes
+boule 130 404 12.4 r=3.6 noir miroir=z
+PIÈCE oreilles / ears
+boule 108 412 20 r=5,6,13 #E8B04A miroir=z
+PIÈCE cornes / horns
+barre 116 408 7 > 112 428 8 r=2.6 #E8B04A miroir=z
+boule 112 430 8 r=4.4 #5A3418 miroir=z
+PIÈCE crinière / mane
+barre 32 246 0 > 98 396 0 r=5 #8A4A1E
+PIÈCE taches / spots
+boule 40 222 33 r=16,14,6 #A85A22 miroir=z
+boule 4 226 36 r=15,14,6 #A85A22 miroir=z
+boule -34 220 34 r=15,15,6 #A85A22 miroir=z
+boule 20 196 34 r=14,10,6 #A85A22 miroir=z
+boule -16 194 34 r=13,10,6 #A85A22 miroir=z
+boule -60 212 25 r=11,13,6 #A85A22 miroir=z
+boule 68 256 22 r=10,12,6 #A85A22 miroir=z
+boule 80 292 18 r=8,12,5 #A85A22 miroir=z
+boule 92 326 15 r=7,11,5 #A85A22 miroir=z
+boule 102 358 12.6 r=6,9,4 #A85A22 miroir=z
+PIÈCE queue / tail
+tube -84 226 0 > -100 200 0 > -104 150 0 e=3 #E8B04A
+boule -104 140 0 r=6,14,6 #5A3418
+
+OBJET une abeille; guêpe; bourdon | en a bee; honeybee; wasp | 34 cm de long, 22 de haut, 40 de profond | famille : volant
+PIÈCE abdomen / abdomen
+boule -9 11 0 r=9,5.6,5.6 jaune
+PIÈCE rayures / stripes
+barre -6.4 11 0 > -4.4 11 0 r=5.6 noir
+barre -10.4 11 0 > -8.4 11 0 r=5.8 noir
+barre -14 11 0 > -12.6 11 0 r=5 noir
+PIÈCE dard / stinger
+barre -17.4 11 0 > -21 10.4 0 r=0.6 r2=0.08 noir
+PIÈCE thorax / thorax
+boule 2 12 0 r=5,5,5 #C98A2A
+PIÈCE tête / head
+boule 9 11.6 0 r=3.6,4,4 noir
+PIÈCE yeux / eyes
+boule 10 12.6 2.8 r=1.9,2.6,1.6 #5A2A14 miroir=z
+PIÈCE antennes / antennae
+tube 11.4 14.4 1.2 > 13.6 18 2.4 > 17 18.6 3 e=0.3 noir miroir=z
+PIÈCE ailes avant / front wings
+boule -1 17.6 11 r=5,0.35,11 verre miroir=z
+barre 2 16.4 2 > 0 17.8 19 r=0.25 noir miroir=z
+PIÈCE ailes arrière / hind wings
+boule -7 17 8 r=3.6,0.3,7.4 verre miroir=z
+barre 0 16 2 > -6 17 13 r=0.2 noir miroir=z
+PIÈCE pattes / legs
+tube 4 8.6 3 > 7 6 7 > 8 0.4 8 e=0.45 noir miroir=z
+tube 2 8 3 > 1.6 5.6 8 > 1 0.4 10 e=0.45 noir miroir=z
+tube 0 8.4 3 > -4 6 7.4 > -7 0.4 9 e=0.5 noir miroir=z
+PIÈCE pollen / pollen
+boule -4 5.6 7.6 r=1.9 #F2A81D miroir=z
+
+OBJET l'ADN; ADN; double hélice | en DNA; double helix; DNA strand | 16 cm de large, 46 de haut, 16 de profond | famille : organe
+PIÈCE premier brin / first strand
+tube 7.00 0.00 0.00 > 6.06 1.92 3.50 > 3.50 3.83 6.06 > 0.00 5.75 7.00 > -3.50 7.67 6.06 > -6.06 9.58 3.50 > -7.00 11.50 0.00 > -6.06 13.42 -3.50 > -3.50 15.33 -6.06 > -0.00 17.25 -7.00 > 3.50 19.17 -6.06 > 6.06 21.08 -3.50 > 7.00 23.00 -0.00 > 6.06 24.92 3.50 > 3.50 26.83 6.06 > 0.00 28.75 7.00 > -3.50 30.67 6.06 > -6.06 32.58 3.50 > -7.00 34.50 0.00 > -6.06 36.42 -3.50 > -3.50 38.33 -6.06 > -0.00 40.25 -7.00 > 3.50 42.17 -6.06 > 6.06 44.08 -3.50 > 7.00 46.00 -0.00 e=0.95 bleu
+PIÈCE second brin / second strand
+tube -7.00 0.00 0.00 > -6.06 1.92 -3.50 > -3.50 3.83 -6.06 > -0.00 5.75 -7.00 > 3.50 7.67 -6.06 > 6.06 9.58 -3.50 > 7.00 11.50 -0.00 > 6.06 13.42 3.50 > 3.50 15.33 6.06 > 0.00 17.25 7.00 > -3.50 19.17 6.06 > -6.06 21.08 3.50 > -7.00 23.00 0.00 > -6.06 24.92 -3.50 > -3.50 26.83 -6.06 > -0.00 28.75 -7.00 > 3.50 30.67 -6.06 > 6.06 32.58 -3.50 > 7.00 34.50 -0.00 > 6.06 36.42 3.50 > 3.50 38.33 6.06 > 0.00 40.25 7.00 > -3.50 42.17 6.06 > -6.06 44.08 3.50 > -7.00 46.00 0.00 e=0.95 #F2A81D
+PIÈCE adénine / adenine
+barre 0 4.18 0 > -2.91 4.18 -6.37 r=0.6 rouge
+barre -1.00 6.27 6.93 > 0 6.27 0 r=0.6 rouge
+barre -6.72 12.55 -1.97 > 0 12.55 0 r=0.6 rouge
+barre 0 16.73 0 > 1.00 16.73 6.93 r=0.6 rouge
+barre 2.91 18.82 -6.37 > 0 18.82 0 r=0.6 rouge
+barre 5.89 25.09 3.78 > 0 25.09 0 r=0.6 rouge
+barre 0 29.27 0 > 1.00 29.27 -6.93 r=0.6 rouge
+barre -4.58 31.36 5.29 > 0 31.36 0 r=0.6 rouge
+barre -4.58 37.64 -5.29 > 0 37.64 0 r=0.6 rouge
+barre 0 41.82 0 > -2.91 41.82 6.37 r=0.6 rouge
+barre 5.89 43.91 -3.78 > 0 43.91 0 r=0.6 rouge
+PIÈCE thymine / thymine
+barre 2.91 4.18 6.37 > 0 4.18 0 r=0.6 vert
+barre 0 6.27 0 > 1.00 6.27 -6.93 r=0.6 vert
+barre 0 12.55 0 > 6.72 12.55 1.97 r=0.6 vert
+barre -1.00 16.73 -6.93 > 0 16.73 0 r=0.6 vert
+barre 0 18.82 0 > -2.91 18.82 6.37 r=0.6 vert
+barre 0 25.09 0 > -5.89 25.09 -3.78 r=0.6 vert
+barre -1.00 29.27 6.93 > 0 29.27 0 r=0.6 vert
+barre 0 31.36 0 > 4.58 31.36 -5.29 r=0.6 vert
+barre 0 37.64 0 > 4.58 37.64 5.29 r=0.6 vert
+barre 2.91 41.82 -6.37 > 0 41.82 0 r=0.6 vert
+barre 0 43.91 0 > -5.89 43.91 3.78 r=0.6 vert
+PIÈCE guanine / guanine
+barre 5.89 2.09 3.78 > 0 2.09 0 r=0.6 accent
+barre 0 8.36 0 > 4.58 8.36 -5.29 r=0.6 accent
+barre -6.72 10.45 1.97 > 0 10.45 0 r=0.6 accent
+barre -4.58 14.64 -5.29 > 0 14.64 0 r=0.6 accent
+barre 0 20.91 0 > -5.89 20.91 3.78 r=0.6 accent
+barre 7.00 23.00 -0.00 > 0 23.00 0 r=0.6 accent
+barre 2.91 27.18 6.37 > 0 27.18 0 r=0.6 accent
+barre 0 33.45 0 > 6.72 33.45 -1.97 r=0.6 accent
+barre -6.72 35.55 -1.97 > 0 35.55 0 r=0.6 accent
+barre -1.00 39.73 -6.93 > 0 39.73 0 r=0.6 accent
+PIÈCE cytosine / cytosine
+barre 0 2.09 0 > -5.89 2.09 -3.78 r=0.6 rose
+barre -4.58 8.36 5.29 > 0 8.36 0 r=0.6 rose
+barre 0 10.45 0 > 6.72 10.45 -1.97 r=0.6 rose
+barre 0 14.64 0 > 4.58 14.64 5.29 r=0.6 rose
+barre 5.89 20.91 -3.78 > 0 20.91 0 r=0.6 rose
+barre 0 23.00 0 > -7.00 23.00 0.00 r=0.6 rose
+barre 0 27.18 0 > -2.91 27.18 -6.37 r=0.6 rose
+barre -6.72 33.45 1.97 > 0 33.45 0 r=0.6 rose
+barre 0 35.55 0 > 6.72 35.55 1.97 r=0.6 rose
+barre 0 39.73 0 > 1.00 39.73 6.93 r=0.6 rose
+PIÈCE liaisons / hydrogen bonds
+boule 0 2.09 0 r=0.8 blanc
+boule 0 4.18 0 r=0.8 blanc
+boule 0 6.27 0 r=0.8 blanc
+boule 0 8.36 0 r=0.8 blanc
+boule 0 10.45 0 r=0.8 blanc
+boule 0 12.55 0 r=0.8 blanc
+boule 0 14.64 0 r=0.8 blanc
+boule 0 16.73 0 r=0.8 blanc
+boule 0 18.82 0 r=0.8 blanc
+boule 0 20.91 0 r=0.8 blanc
+boule 0 23.00 0 r=0.8 blanc
+boule 0 25.09 0 r=0.8 blanc
+boule 0 27.18 0 r=0.8 blanc
+boule 0 29.27 0 r=0.8 blanc
+boule 0 31.36 0 r=0.8 blanc
+boule 0 33.45 0 r=0.8 blanc
+boule 0 35.55 0 r=0.8 blanc
+boule 0 37.64 0 r=0.8 blanc
+boule 0 39.73 0 r=0.8 blanc
+boule 0 41.82 0 r=0.8 blanc
+boule 0 43.91 0 r=0.8 blanc
+
+OBJET une écluse; écluse de canal | en a canal lock | 520 cm de long, 170 de haut, 220 de profond | famille : bâti
+PIÈCE bassin / chamber
+boite x -260 260 y -12 0 z -80 76 gris r=2
+boite x -260 260 y 0 124 z -84 -70 #A9A296 r=2
+PIÈCE berge / bank
+boite x -260 260 y -12 112 z -170 -84 #8A6B45 r=2
+boite x -260 260 y 110 124 z -170 -84 vert r=4
+PIÈCE eau haute / high water
+boite x -260 -93 y 0 106 z -70 74 #2F7FC1 r=1
+PIÈCE eau du sas / chamber water
+boite x -85 85 y 0 62 z -70 74 #4FB0E6 r=1
+PIÈCE eau basse / low water
+boite x 93 260 y 0 34 z -70 74 #2F7FC1 r=1
+PIÈCE porte du haut / upper gate
+boite x -93 -85 y 0 120 z -72 76 bois r=1
+boite x -96 -82 y 12 20 z -72 76 #5A3A1E r=1 fois=4 pas=0,30,0
+boite x -95 -83 y 120 130 z -150 30 blanc r=2
+PIÈCE porte du bas / lower gate
+boite x 85 93 y 0 120 z -72 76 bois r=1
+boite x 82 96 y 12 20 z -72 76 #5A3A1E r=1 fois=4 pas=0,30,0
+boite x 83 95 y 120 130 z -150 30 blanc r=2
+PIÈCE vannes / sluices
+boite x -100 -94 y 8 34 z 20 50 rouge r=1
+barre -98 30 35 > -98 146 35 r=2.4 acier
+barre -98 146 26 > -98 146 44 r=5 rouge
+boite x 94 100 y 8 34 z 20 50 rouge r=1
+barre 98 30 35 > 98 146 35 r=2.4 acier
+barre 98 146 26 > 98 146 44 r=5 rouge
+PIÈCE bateau / boat
+profil -66,76 -60,54 46,54 70,80 z -30 34 accent b=5
+boite x -52 4 y 76 100 z -22 26 blanc r=3
+boite x -46 -32 y 84 94 z 24 27.4 noir r=2 fois=3 pas=17,0,0
+barre -36 98 2 > -36 116 2 r=5 noir
+PIÈCE maison de l'éclusier / lock keeper's house
+boite x 120 200 y 122 168 z -156 -104 blanc r=2
+profil 112,166 208,166 160,204 z -162 -98 #B5532E b=2
+boite x 132 148 y 124 152 z -104.6 -102.6 bois r=1
+boite x 166 186 y 136 154 z -104.6 -102.6 #9AD7F5 r=1
+PIÈCE feux / signal lights
+barre -120 122 -92 > -120 168 -92 r=2.6 noir
+boule -120 172 -92 r=7 #22C55E
+
+OBJET un barrage; barrage hydroélectrique; centrale hydroélectrique | en a dam; hydroelectric dam | 500 cm de long, 200 de haut, 200 de profond | famille : bâti
+PIÈCE sol / ground
+boite x -250 250 y -14 0 z -100 80 #8A6B45 r=2
+PIÈCE montagne / mountain
+profil -250,0 40,0 20,120 -60,230 -140,190 -200,240 -250,200 z -140 -96 #6F7F5C b=6
+PIÈCE lac / reservoir
+boite x -250 -30 y 0 142 z -98 78 #2F7FC1 r=1
+PIÈCE mur / wall
+profil -32,0 46,0 12,110 6,166 -32,166 z -98 78 #B9BEC6 b=2
+boite x -38 16 y 164 172 z -98 78 gris r=2
+barre -34 172 -92 > -34 184 -92 r=1.4 blanc fois=9 pas=0,0,21
+PIÈCE vanne / intake gate
+boite x -42 -33 y 60 92 z 30 62 rouge r=1
+barre -39 90 46 > -39 190 46 r=2.2 acier
+barre -39 190 38 > -39 190 54 r=7 rouge
+PIÈCE conduite / penstock
+tube -36 76 80 > 0 70 82 > 40 34 84 > 80 16 84 > 112 14 84 e=12 accent
+PIÈCE turbine / turbine
+tour 134 0 84 : 0,4 24,4 28,14 24,26 0,26 brosse
+tourne 134 34 84 axe=y v=3
+barre 134 14 84 > 134 76 84 r=4 acier
+barre 134 28 84 > 156 28 84 r=2 or fois=8 autour=y centre=134,28,84
+PIÈCE alternateur / generator
+barre 134 48 84 > 134 74 84 r=27 bleu
+boite x 104 107 y 50 72 z 80 88 noir r=1 fois=10 autour=y centre=134,61,84
+PIÈCE usine / powerhouse
+boite x 84 194 y 0 6 z 20 118 gris r=2
+boite x 84 194 y 0 110 z 14 20 ivoire r=2
+boite x 80 198 y 108 116 z 12 70 #B5532E r=2
+PIÈCE rivière / river
+boite x 46 250 y 0 9 z -98 12 #4FB0E6 r=1
+PIÈCE pylône / pylon
+barre 214 0 40 > 226 170 34 r=2.4 acier
+barre 238 0 40 > 226 170 34 r=2.4 acier
+barre 226 0 20 > 226 170 34 r=2.4 acier
+barre 200 130 34 > 252 130 34 r=2 acier
+barre 206 154 34 > 246 154 34 r=2 acier
+PIÈCE câbles électriques / power lines
+tube 134 74 84 > 150 104 70 > 176 112 50 > 204 130 34 e=1.2 noir
+tube 134 74 84 > 160 118 74 > 190 136 50 > 208 154 34 e=1.2 noir
+
+OBJET une pompe à chaleur; unité extérieure; climatiseur; climatisation | en a heat pump; air conditioner; AC unit | 110 cm de large, 90 de haut, 42 de profond | famille : appareil
+PIÈCE pieds / feet
+boite x -46 -36 y 0 6 z -18 18 noir r=1 miroir=x
+PIÈCE caisse / casing
+boite x -52 52 y 6 9 z -18 16 blanc r=0.8
+boite x -52 52 y 83 87 z -18 17 blanc r=1
+boite x -52 -50 y 6 86 z -18 16 blanc r=0.6
+boite x 50 52 y 6 86 z -18 16 blanc r=0.6
+PIÈCE échangeur / heat exchanger
+boite x -48 14 y 10 82 z -17.6 -13 brosse r=0.4
+boite x -48 14 y 10 10.7 z -13.4 -12.4 #C98A4A r=0.1 fois=24 pas=0,3.1,0
+PIÈCE ventilateur / fan
+barre -17 46 -12 > -17 46 0 r=8 noir
+tourne -17 46 2 axe=z v=4
+helice -17 46 2 r=29 n=5 axe=z l=20 e=1.2 bleu
+PIÈCE grille / grille
+anneau -17 46 13 r=33 e=1 axe=z noir
+anneau -17 46 13.6 r=24 e=0.5 axe=z noir
+anneau -17 46 13.6 r=15 e=0.5 axe=z noir
+barre -17 46 13.6 > -17 79 13 r=0.5 noir fois=16 autour=z centre=-17,46,0
+boite x -52 -49 y 8 84 z 12 16 blanc r=0.6
+PIÈCE cloison / partition
+boite x 16 18 y 9 83 z -17 15 gris r=0.4
+PIÈCE compresseur / compressor
+barre 33 10 -2 > 33 42 -2 r=11 mat
+boule 33 42 -2 r=11,6,11 mat
+barre 33 46 -2 > 33 50 -2 r=2.4 noir
+PIÈCE tuyaux / copper pipes
+tube 33 48 -2 > 33 58 -2 > 24 62 -4 > 21 70 -8 > 10 72 -15 e=1.1 cuivre
+tube 42 22 -2 > 46 24 0 > 47 40 2 > 46 60 0 > 40 66 -4 > 20 66 -14 e=1 cuivre
+PIÈCE détendeur / expansion valve
+barre 28 64 2 > 28 72 2 r=2.4 laiton
+tube 28 64 2 > 28 60 0 > 24 60 -6 > 18 40 -14 e=0.6 cuivre
+PIÈCE carte électronique / circuit board
+boite x 22 48 y 74 80 z -12 10 vert r=0.4
+boite x 26 32 y 79.6 82 z -8 -2 noir r=0.3 fois=3 pas=7,0,3
+PIÈCE raccords / connectors
+barre 50 24 4 > 57 24 4 r=2 laiton
+barre 50 16 4 > 57 16 4 r=2.6 laiton
+
+OBJET une serrure; serrure à goupilles; barillet; verrou | en a lock; pin tumbler lock; door lock | 12 cm de long, 7 de haut, 3 de profond | famille : mécanisme
+PIÈCE corps / body
+boite x -4 4 y 0 6.4 z -1.5 -0.6 laiton r=0.1
+boite x -4 4 y 5.9 6.4 z -1.5 1.3 laiton r=0.1
+boite x -4 -3.6 y 3.2 6.4 z -1.5 1.3 laiton r=0.1
+boite x 3.6 4 y 3.2 6.4 z -1.5 1.3 laiton r=0.1
+PIÈCE rotor / plug
+barre -4.2 1.7 0 > 4.2 1.7 0 r=1.36 or coupe e=0.4
+barre -4.5 1.7 0 > -4.1 1.7 0 r=1.6 or
+PIÈCE ressorts / springs
+ressort -2.6 4.5 0 > -2.6 5.9 0 r=0.24 e=0.05 tours=6 acier fois=5 pas=1.25,0,0
+PIÈCE goupilles du haut / driver pins
+barre -2.6 3.1 0 > -2.6 4.5 0 r=0.3 acier fois=5 pas=1.25,0,0
+PIÈCE goupilles du bas / key pins
+barre -2.6 1.8 0 > -2.6 3.06 0 r=0.3 r2=0.3 rouge
+barre -1.35 2.2 0 > -1.35 3.06 0 r=0.3 r2=0.3 rouge
+barre -0.1 1.95 0 > -0.1 3.06 0 r=0.3 r2=0.3 rouge
+barre 1.15 2.35 0 > 1.15 3.06 0 r=0.3 r2=0.3 rouge
+barre 2.4 1.8 0 > 2.4 3.06 0 r=0.3 r2=0.3 rouge
+PIÈCE clé / key
+profil -4.4,1 3.6,1 3.9,1.4 3,1.8 2.6,1.8 2.2,1.8 1.7,2.35 1.15,2.35 0.7,2.35 0.3,1.95 -0.1,1.95 -0.5,1.95 -0.9,2.2 -1.35,2.2 -1.8,2.2 -2.2,1.8 -2.6,1.8 -3.1,1.8 -3.5,2.4 -4.4,2.4 z -0.13 0.13 acier b=0.02
+PIÈCE tête de clé / key bow
+boite x -5.2 -4.3 y 0.9 2.5 z -0.13 0.13 acier r=0.05
+anneau -6.6 1.7 0 r=1.25 e=0.36 axe=z acier
+PIÈCE came / cam
+barre 4.1 1.7 0 > 4.5 1.7 0 r=1.2 gris
+boite x 4.1 4.6 y 0 1.8 z -0.4 0.4 gris r=0.1
+
+OBJET un coffre-fort; coffre | en a safe; vault | 60 cm de large, 66 de haut, 90 de profond | famille : appareil
+PIÈCE pieds / feet
+barre -23 0 -20 > -23 5 -20 r=3.4 noir miroir=xz
+PIÈCE caisse / cabinet
+boite x -30 30 y 4 9 z -27 24 #3F4650 r=1.2
+boite x -30 30 y 60 66 z -27 24 #3F4650 r=1.2
+boite x -30 -24 y 4 66 z -27 24 #3F4650 r=1.2
+boite x 24 30 y 4 66 z -27 24 #3F4650 r=1.2
+boite x -29 29 y 5 65 z -27 -22 #2B3038 r=1
+PIÈCE étagère / shelf
+boite x -25 25 y 34 36 z -23 18 brosse r=0.4
+PIÈCE lingots / gold bars
+boite x -20 -6 y 8.6 13.6 z -6 14 or r=1 fois=3 pas=13.4,0,0
+boite x -13 0 y 13.4 18.4 z -6 14 or r=1 fois=2 pas=13.4,0,0
+PIÈCE billets / banknotes
+boite x -20 -7 y 35.8 42 z -4 12 #7FB77E r=0.5 fois=3 pas=14,0,0
+boite x -20 -7 y 37.8 40 z -4.2 12.4 blanc r=0.2 fois=3 pas=14,0,0
+PIÈCE charnières / hinges
+barre -31 14 25 > -31 22 25 r=2 acier
+barre -31 46 25 > -31 54 25 r=2 acier
+PIÈCE porte / door
+boite x -36 -29 y 6 64 z 26 80 #3F4650 r=1.4
+boite x -29.6 -26 y 10 60 z 31 75 #59616D r=1
+PIÈCE pênes / bolts
+barre -32.4 18 78 > -32.4 18 85 r=1.9 acier fois=4 pas=0,11,0
+PIÈCE volant / wheel handle
+tourne -41 30 54 axe=x v=1.2
+barre -41 30 54 > -36 30 54 r=1.6 acier
+barre -41 30 54 > -41 39 54 r=0.8 acier fois=5 autour=x centre=-41,30,54
+anneau -41 30 54 r=9 e=0.9 axe=x acier
+PIÈCE cadran / dial
+barre -39 48 54 > -36 48 54 r=5 noir
+barre -40 48 54 > -39 48 54 r=2.4 acier
+PIÈCE mécanisme / mechanism
+engrenage -25.6 30 54 r=6 dents=18 ep=1 axe=x laiton
+engrenage -25.6 41 57 r=5 dents=15 ep=1 axe=x acier
+barre -25.4 14 68 > -25.4 56 68 r=0.9 acier
+
+OBJET un moulin à café; moulin à grains | en a coffee grinder; coffee mill | 24 cm de large, 34 de haut, 17 de profond | famille : mécanisme
+PIÈCE socle / base
+boite x -9.4 9.4 y 0 1.8 z -8 8 bois r=0.6
+PIÈCE boîte / box
+boite x -8 8 y 1.6 14 z -6.6 5.6 #A9713A r=0.5
+boite x -9 9 y 13.6 15 z -7.6 7.6 bois r=0.5
+PIÈCE tiroir / drawer
+boite x -6 6 y 3 8.4 z 5 7.2 bois r=0.4
+barre 0 5.8 7 > 0 5.8 8 r=0.5 laiton
+boule 0 5.8 8.8 r=1.1 laiton
+PIÈCE café moulu / ground coffee
+boite x -5.4 5.4 y 7.6 9 z -4 5 cafe r=0.4
+PIÈCE trémie / hopper
+tour 0 0 0 : 2.6,15 4,17 6.6,19 7.6,22 7,22 6,19.4 3.4,17.4 2,15.4 laiton lisse
+PIÈCE meule / burr
+barre 0 15 0 > 0 18.4 0 r=1.8 r2=2.8 acier
+PIÈCE grains / beans
+boule 4 21 1 r=1.3,0.8,0.9 #4A2A14 fois=7 autour=y
+boule 2.4 21.6 0 r=1.3,0.8,0.9 #5A3418 fois=5 autour=y
+PIÈCE pont / bridge
+tube -7 22 0 > -5 25 0 > 0 26 0 > 5 25 0 > 7 22 0 e=0.6 laiton
+PIÈCE manivelle / crank
+tourne 0 27 0 axe=y v=2.4
+barre 0 18 0 > 0 28.4 0 r=0.6 acier
+tube 0 28 0 > 5 29 0 > 11 28 0 e=0.55 laiton
+barre 11 27.6 0 > 11 29.4 0 r=0.6 acier
+boule 11 31 0 r=1.5,2.2,1.5 bois
+PIÈCE écrou / nut
+boule 0 29 0 r=1 laiton
+
+OBJET une station spatiale; station spatiale internationale; ISS | en a space station; the space station | 1100 cm de large, 520 de haut, 500 de profond | famille : volant
+PIÈCE poutre / truss
+boite x -500 500 y 240 262 z -11 11 brosse r=2
+barre -490 240 12 > -470 262 12 r=2 blanc fois=20 pas=50,0,0
+PIÈCE panneaux solaires / solar panels
+boite x -505 -415 y 276 500 z -2 2 #1F3A8A r=1 fois=2 pas=105,0,0 miroir=x
+boite x -505 -415 y 2 226 z -2 2 #1F3A8A r=1 fois=2 pas=105,0,0 miroir=x
+boite x -505 -415 y 298 300 z 1.6 3 #9FB7E8 r=0.4 fois=9 pas=0,24,0 miroir=x
+boite x -400 -310 y 298 300 z 1.6 3 #9FB7E8 r=0.4 fois=9 pas=0,24,0 miroir=x
+boite x -505 -415 y 24 26 z 1.6 3 #9FB7E8 r=0.4 fois=9 pas=0,24,0 miroir=x
+boite x -400 -310 y 24 26 z 1.6 3 #9FB7E8 r=0.4 fois=9 pas=0,24,0 miroir=x
+PIÈCE mâts / masts
+barre -460 230 0 > -460 500 0 r=4 or fois=2 pas=105,0,0 miroir=x
+barre -460 2 0 > -460 260 0 r=4 or fois=2 pas=105,0,0 miroir=x
+PIÈCE module central / main module
+barre 0 220 -150 > 0 220 130 r=42 blanc
+barre 0 220 -60 > 0 220 -50 r=44 gris fois=3 pas=0,0,60
+PIÈCE laboratoires / laboratories
+barre -150 220 60 > 150 220 60 r=36 ivoire
+barre -156 220 60 > -148 220 60 r=30 gris miroir=x
+PIÈCE sas / airlock
+barre 0 180 60 > 0 116 60 r=26 blanc
+barre 0 120 60 > 0 112 60 r=20 noir
+PIÈCE coupole / cupola
+barre 0 220 130 > 0 220 150 r=30 gris
+boule 0 220 150 r=24,24,16 #9AD7F5
+PIÈCE vaisseau / docked capsule
+barre 0 220 -150 > 0 220 -200 r=24 r2=40 mat
+barre 0 220 -200 > 0 220 -250 r=40 accent
+boite x 40 130 y 216 224 z -240 -210 #1F3A8A r=1 miroir=x
+PIÈCE radiateurs / radiators
+boite x -120 -60 y 262 400 z -3 3 blanc r=1 miroir=x
+PIÈCE antenne / antenna
+barre 40 262 0 > 40 320 0 r=3 acier
+barre 40 320 0 > 40 326 14 r=4 r2=34 blanc
+
+OBJET un frein à disque; frein; frein de voiture | en a disc brake; brake; car brake | 34 cm de large, 34 de haut, 20 de profond | famille : mécanisme
+PIÈCE disque / disc
+tourne 0 17 0 axe=z v=2
+barre 0 17 -1.3 > 0 17 -0.5 r=16 brosse
+barre 0 17 0.5 > 0 17 1.3 r=16 brosse
+boite x -0.3 0.3 y 26 32 z -0.6 0.6 gris r=0.1 fois=24 autour=z centre=0,17,0
+barre 0 27 1.2 > 0 27 1.5 r=0.7 noir fois=12 autour=z centre=0,17,0
+barre 2.8 30 1.2 > 2.8 30 1.5 r=0.7 noir fois=12 autour=z centre=0,17,0
+PIÈCE moyeu / hub
+tourne 0 17 0 axe=z v=2
+barre 0 17 -2 > 0 17 4 r=7.4 mat
+barre 0 17 4 > 0 17 6.4 r=3.4 acier
+PIÈCE goujons / wheel studs
+tourne 0 17 0 axe=z v=2
+barre 0 22 3.6 > 0 22 7.6 r=0.7 acier fois=5 autour=z centre=0,17,0
+PIÈCE étrier / caliper
+profil 6,24 11,18 17.6,21 18.4,27 13.6,33.4 8,34 z 3 6.4 rouge b=0.8
+profil 6,24 11,18 17.6,21 18.4,27 13.6,33.4 8,34 z -6 -3 rouge b=0.8
+profil 12.8,33.6 18.2,26.6 19.6,27.6 14.2,35 z -5.4 5.6 rouge b=0.6
+PIÈCE plaquettes / brake pads
+profil 6.6,24.4 10.6,19 15.6,21.6 16.2,26 12.4,30.6 8.4,31.4 z 1.5 2.7 noir b=0.2
+profil 6.6,24.4 10.6,19 15.6,21.6 16.2,26 12.4,30.6 8.4,31.4 z -2.7 -1.5 noir b=0.2
+PIÈCE piston / piston
+barre 12 26 2.6 > 12 26 7.4 r=2.4 acier
+PIÈCE flexible / brake hose
+tube 12 26 7 > 13 28 9 > 18 32 9 > 22 30 6 > 24 24 2 e=0.6 noir
+barre 12 26 7 > 12.4 27 8.4 r=0.9 laiton
+PIÈCE capteur / speed sensor
+barre -10 8 -5 > -7 11 -1.6 r=0.8 bleu
+tube -10 8 -5 > -14 6 -7 > -19 8 -7 e=0.35 noir
+
+OBJET un amortisseur; suspension; combiné amortisseur | en a shock absorber; suspension; coilover | 16 cm de large, 56 de haut, 16 de profond | famille : mécanisme
+PIÈCE fixation basse / lower mount
+anneau 0 4 0 r=2.6 e=1.1 axe=z noir
+barre 0 4 -2.4 > 0 4 2.4 r=1.5 acier
+barre 0 6 0 > 0 9 0 r=2.2 acier
+PIÈCE corps / body
+barre 0 8 0 > 0 30 0 r=3.4 accent coupe e=0.5
+PIÈCE huile / oil
+barre 0 9 -0.5 > 0 25 -0.5 r=2.5 #D9A441
+PIÈCE piston / piston
+barre 0 24.4 0 > 0 26.6 0 r=2.9 noir
+barre 1.4 24 1.6 > 1.4 27 1.6 r=0.4 or fois=5 autour=y
+PIÈCE tige / rod
+barre 0 26 0 > 0 48 0 r=1.1 acier
+PIÈCE ressort / spring
+ressort 0 14 0 > 0 44 0 r=6.2 e=0.8 tours=7 rouge
+PIÈCE coupelle basse / lower seat
+barre 0 12.6 0 > 0 14 0 r=7.2 gris
+barre 0 10.6 0 > 0 12.8 0 r=4.6 mat
+PIÈCE coupelle haute / upper seat
+barre 0 44 0 > 0 45.4 0 r=7.2 gris
+PIÈCE butée / bump stop
+barre 0 38 0 > 0 44 0 r=2 r2=2.8 jaune
+PIÈCE fixation haute / upper mount
+barre 0 45 0 > 0 49 0 r=3 r2=5 noir
+barre 3.4 49 0 > 3.4 52 0 r=0.6 acier fois=3 autour=y
+barre 0 48 0 > 0 54 0 r=1 acier
+
+OBJET un éléphant | en an elephant | 600 cm de long, 330 de haut, 220 de profond | famille : bâti
+PIÈCE pattes / legs
+barre 118 0 52 > 112 150 50 r=38 r2=46 #8E959E miroir=z
+barre -118 0 52 > -112 150 50 r=38 r2=48 #8E959E miroir=z
+PIÈCE ongles / toenails
+boule 150 8 40 r=9,8,9 ivoire miroir=z
+boule 150 8 62 r=9,8,9 ivoire miroir=z
+boule -86 8 40 r=9,8,9 ivoire miroir=z
+boule -86 8 62 r=9,8,9 ivoire miroir=z
+PIÈCE corps / body
+boule 0 195 0 r=185,112,104 #9AA1AB
+PIÈCE tête / head
+boule 198 242 0 r=74,78,64 #9AA1AB
+PIÈCE trompe / trunk
+barre 246 232 0 > 300 176 0 r=36 r2=28 #9AA1AB
+tube 298 180 0 > 312 130 0 > 306 80 0 > 316 44 0 > 344 32 0 e=23 #9AA1AB
+PIÈCE défenses / tusks
+tube 252 196 32 > 288 168 40 > 326 172 42 > 350 194 38 e=8 ivoire miroir=z
+PIÈCE oreilles / ears
+boule 160 236 96 r=58,76,9 #7F8690 miroir=z
+boule 160 232 104 r=40,54,5 #D9A6A0 miroir=z
+PIÈCE yeux / eyes
+boule 246 262 46 r=7 noir miroir=z
+PIÈCE queue / tail
+tube -180 220 0 > -204 180 0 > -206 120 0 e=6 #8E959E
+boule -206 108 0 r=9,20,9 noir
+
+OBJET un tire-bouchon; tire-bouchon à leviers | en a corkscrew; wing corkscrew | 18 cm de large, 30 de haut, 9 de profond | famille : mécanisme
+PIÈCE bouteille / bottle
+barre 0 -6 0 > 0 1.6 0 r=4 r2=1.7 #2E6B3E
+barre 0 1.4 0 > 0 8.4 0 r=1.6 #2E6B3E
+anneau 0 7.6 0 r=1.6 e=0.3 axe=y #2E6B3E
+PIÈCE bouchon / cork
+barre 0 3.4 0 > 0 10 0 r=1.15 #C89B63
+PIÈCE cloche / bell
+tour 0 0 0 : 2,8 2.3,8 2.3,11.4 1.7,13 1.4,13 1.4,11.6 2,11 acier lisse
+PIÈCE cadre / frame
+boite x -2.4 -1.5 y 12 21 z -0.9 0.9 acier r=0.2 miroir=x
+boite x -2.4 2.4 y 20 21.4 z -0.9 0.9 acier r=0.3
+PIÈCE mèche / worm
+ressort 0 4 0 > 0 14 0 r=0.6 e=0.2 tours=6 brosse
+barre 0 3.2 0 > 0 4 0 r=0.05 r2=0.2 brosse
+PIÈCE crémaillère / rack
+barre 0 13.6 0 > 0 24 0 r=0.75 acier
+anneau 0 14.4 0 r=0.8 e=0.16 axe=y acier fois=16 pas=0,0.42,0
+PIÈCE pignons / pinions
+engrenage -2 17 0 r=1.3 dents=12 ep=0.9 axe=z laiton
+engrenage 2 17 0 r=1.3 dents=12 ep=0.9 axe=z laiton
+PIÈCE leviers / arms
+barre 2 17 0 > 8 9 0 r=0.7 acier miroir=x
+boule 8.4 8.4 0 r=1.3 rouge miroir=x
+PIÈCE poignée / handle
+barre 0 23.6 0 > 0 25 0 r=1 acier
+tour 0 26 0 : 0,-4 0.9,-3.8 1.3,-2 1,0 1.3,2 0.9,3.8 0,4 axe=x rouge lisse
+
+OBJET une harpe | en a harp | 95 cm de large, 180 de haut, 40 de profond | famille : musique
+PIÈCE socle / base
+boite x -44 40 y 0 7 z -18 18 or r=3
+barre -38 0 14 > -38 3 14 r=4 or miroir=xz
+PIÈCE colonne / column
+barre -34 6 0 > -34 166 0 r=5 or
+anneau -34 14 0 r=5.6 e=1.6 axe=y or
+anneau -34 154 0 r=5.6 e=1.6 axe=y or
+PIÈCE couronne / crown
+tour -34 0 0 : 0,166 5,166 8,172 7,178 9,184 4,182 0,186 or lisse
+PIÈCE console / neck
+tube -34 160 0 > -18 166 0 > 0 152 0 > 16 136 0 > 32 138 0 > 44 146 0 e=5 or
+PIÈCE caisse de résonance / soundbox
+barre 34 6 0 > 46 144 0 r=14 r2=6 #A9713A
+PIÈCE table d'harmonie / soundboard
+barre 21 8 0 > 40 142 0 r=3 #E0B878
+PIÈCE cordes / strings
+barre -26 158 0 > 21.4 12 0 r=0.3 rouge
+barre -20 163 0 > 22.4 20 0 r=0.28 ivoire
+barre -14 162 0 > 23.6 28 0 r=0.28 ivoire
+barre -8 158 0 > 24.8 36 0 r=0.26 bleu
+barre -3 153.6 0 > 26 44 0 r=0.26 ivoire
+barre 2 149 0 > 27 52 0 r=0.24 ivoire
+barre 6 144 0 > 28.2 60 0 r=0.24 rouge
+barre 10 140 0 > 29.4 68 0 r=0.22 ivoire
+barre 14 136.6 0 > 30.6 76 0 r=0.22 ivoire
+barre 18 134.4 0 > 31.6 84 0 r=0.2 bleu
+barre 22 134 0 > 32.8 92 0 r=0.2 ivoire
+barre 26 135 0 > 34 100 0 r=0.2 rouge
+barre 30 136 0 > 35.2 108 0 r=0.2 ivoire
+barre 34 137.6 0 > 36.4 116 0 r=0.2 ivoire
+PIÈCE chevilles / tuning pins
+barre -22 164 -7 > -22 164 7 r=0.9 acier
+barre -8 159 -7 > -8 159 7 r=0.9 acier
+barre 4 148 -7 > 4 148 7 r=0.9 acier
+barre 16 136 -7 > 16 136 7 r=0.9 acier
+barre 28 137 -7 > 28 137 7 r=0.9 acier
+PIÈCE pédales / pedals
+barre -20 5 14 > -24 3 26 r=1.2 or fois=4 pas=14,0,0

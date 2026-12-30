@@ -5,7 +5,7 @@ from pathlib import Path
 import numpy as np, soundfile as sf
 from scipy.signal import resample_poly
 ICI = Path(__file__).resolve().parent; R = ICI.parent; sys.path[:0] = [str(R), str(R / "moteur")]
-import atelier, fautes, licence, navigateur, phrase, son, voix as calage, langue as LANG, ecrire_en as EN_  # noqa: E402
+import atelier, fautes, licence, navigateur, objet_neuf as NEUF, phrase, son, voix as calage, langue as LANG, ecrire_en as EN_  # noqa: E402
 PORT = int(os.environ.get("USINE_PORT", 4870)); REGLAGES = Path(os.environ.get("USINE_REGLAGES", ICI / "reglages.json"))      # ne quitte jamais cet ordinateur (hors du dépôt)
 FILMS = atelier.FILMS; OBJETS = {"telephone": (R / "objets/telephone/images", "un téléphone qui affiche un reel, puis s'ouvre en étages : texte, voix, montage, publication, réponse. Vue en plus : \"mur\" = dix téléphones, dix chaînes"), "cafetiere": (R / "films/cafetiere/images", "une cafetière italienne en métal, qui se démonte pièce par pièce")}; ACCENTS = {"telephone": ("#FFC629", "#36E39A", "#7FE3FF")}      # lisibles sur l'objet
 
@@ -132,13 +132,15 @@ def deja_dite(D, i, x):
     except (OSError, ValueError, KeyError): return None
 
 
+REPONDU = {}          # les en-têtes de la dernière réponse : un serveur qui a plusieurs IA y dit laquelle a parlé
 def pense(systeme, demande, **o):
     """Le modèle de langue, mot après mot (toute adresse compatible OpenAI)."""
     g = reglages()
     if g["ia"] == "anthropic": yield from par_anthropic(g, systeme, demande, o); return
     if not g["adresse"]: raise RuntimeError("Choisissez d'abord votre IA (bouton « Mon IA »), ou demandez la vidéo à Claude par le connecteur.")
     d = dict(model=g["modele"], stream=True, messages=[dict(role="system", content=systeme), dict(role="user", content=demande)])
-    r = urllib.request.urlopen(urllib.request.Request(g["adresse"].rstrip("/") + "/chat/completions", json.dumps(d | ({"temperature": o.get("t", .7), "reasoning_effort": "none", "max_tokens": 3500} if not g["cle"] else {})).encode(), {"Content-Type": "application/json", **(g.get("entetes") or {}), **({"Authorization": "Bearer " + g["cle"]} if g["cle"] else {})}), timeout=g.get("patience_s") or 120)
+    r = urllib.request.urlopen(urllib.request.Request(g["adresse"].rstrip("/") + "/chat/completions", json.dumps(d | ({"temperature": o.get("t", .7), "reasoning_effort": o.get("reflexion", "none"), "max_tokens": o.get("long", 3500)} if not g["cle"] else {})).encode(), {"Content-Type": "application/json", **(g.get("entetes") or {}), **({"Authorization": "Bearer " + g["cle"]} if g["cle"] else {})}), timeout=g.get("patience_s") or 120)
+    REPONDU.update(r.headers or {})
     for l in r:
         l = l.decode("utf-8", "replace").strip()
         if l.startswith("data: ") and l != "data: [DONE]":
@@ -225,7 +227,8 @@ def scenes_dans(t):
 OBJETS_JS = "\n".join((R / "moteur" / f).read_text(encoding="utf-8") for f in ("objets3.js", "reserve.js")); EN3D = re.findall(r"^(\w+): \{", OBJETS_JS, re.M)      # les objets 3D fournis
 def pieces(x):
     """Les noms des pièces d'un objet fourni."""
-    s = re.search(rf"^{x}: \{{(.*?)(?=^\w+: \{{|\Z)", OBJETS_JS, re.M | re.S); return list(dict.fromkeys(x[1] for x in re.findall(r"""\bnom"?:\s?(['"])(.+?)\1""", s[1]))) if s else []
+    if x not in EN3D: return (NEUF.donne(x) or (0, []))[1]
+    s = re.search(rf"^{x}: \{{(.*?)(?=^\w+: \{{|\Z)", OBJETS_JS, re.M | re.S); return list(dict.fromkeys([m[1] for m in re.findall(r"""\bnom"?:\s?(['"])(.+?)\1""", s[1])] + [p[0] for p in phrase.O.get(x, {}).get("pieces", ())])) if s else []          # les pétales de la rose sont calculés : leur nom n'est que dans mots3.json
 DEMANDE3 = """LE FILM EST EN 3D. Écris juste après "titre" : "heros": "un objet", celui qui résume le sujet. Objets fournis : """ + ", ".join(x for x in EN3D if x != "cube") + """. S'il en faut un autre, décris-le dans "objets3d", juste après "heros" (format : « Fabriquer un objet qui n'existe pas »), un seul, dix pièces au plus. Au moins six scènes en 3D (detail, voyage, sortie, eclate, assemble, defile, ecroule, essaim, orbite, frappe), une seule `eclate`, un seul `voyage`. Chaque chose nommée par la voix a son objet, sur son mot. Tu peux garder une scène `messages` ou `saisie`."""
 PRECIS = dict(cle="clé de maison", cle_plate="mécanicien, réparer", ballon="foot", glace="cornet", bouteille="vin", terre="la planète", piece="monnaie, prix", micro="parler, podcast", seche="sèche-cheveux, coiffure", ciseaux="coiffeur, coupe", biere="brasserie, pub", pain="boulangerie, farine, levain", crepes="petit-déjeuner, brunch", bouee="natation, plage, piscine", cartes="tarot, jeu, hasard", cigarette="arrêter de fumer, tabac", imprimante_3d="impression 3D", bulle="message, avis", clap="tournage, montage", camera="photo", pinceau="peintre en bâtiment", main="toucher, aider", porte="entrer, la première fois", document="devis, facture, contrat, formulaire", assiette="plat du restaurant", casserole="cuisiner, recette", robinet="plombier, fuite, salle de bain", seau="ménage, nettoyage",
     casque_chantier="maçon, carreleur, couvreur, travaux", immeuble="appartements, bureaux", graphique="ventes, chiffres qui montent", cible="objectif, marketing", boussole="trouver sa voie, conseil", sablier="attendre, le temps qui passe", horloge="heure, horaire", calendrier="rendez-vous, date", canape="meuble, salon, psychologue", lotus="yoga, spa, calme", creme="soin du visage", savon="bain, fait main", medicament="pharmacie", stethoscope="médecin, infirmier, vétérinaire", balance="poids, régime", trophee="gagner, réussir", diplome="études, examen", ordinateur="site internet, informatique, travail de bureau", telephone="smartphone, réseaux sociaux",
@@ -245,16 +248,86 @@ def sans_monnaie(s, sujet=""):
 def nomme(sujet, lg="fr"):
     """L'objet que la personne nomme elle-même, quand l'IA n'a pas choisi à temps : « Mon magasin de vinyles » recevait la chaussure de la boutique voisine (30.12.2026). Le mot précis vient en dernier en français (camion à pizza), en premier en anglais (pizza truck)."""
     nus = lambda s: [m.rstrip("sx") for m in map(Decoupe.nu, re.findall(r"[^\W\d_]{3,}", s)) if m not in ("and", "its", "the", "with")]; M = nus(sujet); L = []
-    for x in EN3D:
+    for x in liste3():
         if x == "piece" and not ARGENT.search(sujet): continue          # une pièce de théâtre n'est pas de la monnaie
         for nom in phrase.O.get(x, {}).get(lg, ()):          # tous ses noms (mots3.json) : « disque », « record »
             N = nus(phrase.ARTICLE.sub("", nom)); r = [M.index(n) for n in N if n in M]
             if N and len(r) == len(N): L.append((max(r) if lg == "fr" else -min(r), len(r), x))
     return max(L)[2] if L else None
+phrase.ajoute(*NEUF.pour_phrases())          # « Construis-moi une trottinette électrique » : les objets écrits en plus de la réserve (objets.txt)
+SANS = ("cube", "eclair", "fleche", "aimant", "guide")          # des signes, pas des sujets
+def noms3(): return {NEUF.seul(n): x for x, o in phrase.O.items() for l in ("fr", "en") for n in o[l]} | {NEUF.seul(n): x["cle"] for x in NEUF.tous() if x["cle"] not in EN3D for n in x["fr"] + x["en"]}
+def liste3(): return [x for x in EN3D if x not in SANS] + [x["cle"] for x in NEUF.tous() if x["cle"] not in EN3D]
+EXPLIQUE = {"coeur": "coeur_humain"}          # « comment marche le cœur » : l'organe, pas le petit cœur rouge
+def mise_objet(h, lg="fr"):
+    """Un film entier sur un objet sans l'IA, quand elle se tait : ses vraies pièces, montées, écartées, puis regardées de près. Rien d'inventé : seulement ce que l'on voit."""
+    if h not in phrase.O: return None
+    en = lg == "en"; O = phrase.O[h]; nom = O[lg][0]; seul = re.sub(r"^(?:une?|des|le|la|les|an?|the) |^l'", "", nom, flags=re.I); bas = lambda t: t["ecrit"].lower(); dire = lambda L: ". ".join(x[0].upper() + x[1:] for x in L) + "."
+    A, E = phrase.mise("assemble", [([h], [])], [h], lg), phrase.mise("eclate", [([h], [])], [h], lg)
+    if A["type"] != "assemble" or E["type"] != "eclate": return None
+    P = [t for t in A["temps"][:-1]][:4]; Q = E["temps"][1:4]; G = [p[0] for p in sorted(O["pieces"], key=lambda p: -p[2])][:2]; sur = lambda t: t["ecrit"].split()[-1].capitalize(); R = [t for t in E["temps"][1:] if t["piece"] not in [q["piece"] for q in Q]][:2] or Q[:2]; n = len(O["pieces"]); mot = seul.split()[0 if not en else -1].upper()
+    S = [dict(type="frappe", dit=f"Here's {nom}. Shall we look inside?" if en else f"Voici {nom}. On regarde comment c'est fait ?", temps=[dict(ecrit=phrase.le(h, lg), piece=G[0]), dict(sur="look" if en else "regarde", ecrit="FROM THE INSIDE" if en else "DE L'INTÉRIEUR")]),
+         dict(type="assemble", dit=dire(bas(t) for t in P), temps=[dict(sur=sur(t), **t) if i else dict(t) for i, t in enumerate(P)]),
+         dict(type="eclate", une_a_une=True, dit=("Now, pull it apart. " if en else "Maintenant, on écarte tout. ") + dire(bas(t) for t in Q), temps=[dict(ecrit="PULL IT APART" if en else "ON ÉCARTE TOUT")] + [dict(sur=sur(t), **t) for t in Q]),
+         dict(type="marche", dit=("Come closer. " if en else "Approchez-vous. ") + dire(bas(t) for t in R), temps=[dict(ecrit="CLOSER" if en else "PLUS PRÈS", piece=R[0]["piece"])] + [dict(sur=sur(t), **t) for t in R]),
+         dict(type="frappe", dit=f"{n} parts, and just one thing." if en else f"{n} pièces, et une seule chose.", temps=[dict(ecrit=f"{n} PARTS" if en else f"{n} PIÈCES"), dict(sur="one" if en else "seule", ecrit="JUST ONE THING" if en else "UNE SEULE CHOSE")]),
+         dict(type="appel", dit=f"Comment {mot}: which part surprised you?" if en else f"Commentez {mot} : quelle pièce vous a surpris ?", temps=[dict(ecrit=mot)])]
+    return dict(accent="#FFC629", heros=h, objets3d=ecrit3(h) or None, scenes=S)
+def objet_du_sujet(sujet, lg="fr", vu=lambda c: None):
+    """dict(h) : l'objet qui montre le sujet. dict(chose, h) : la personne veut voir une chose précise, et on l'a. dict(chose, neuf) : on ne l'a pas, il faut la dessiner ; jamais une autre à la place : « construit moi un moteur 2t » montrait une caméra, un cœur et une bulle (30.12.2026)."""
+    if h := NEUF.directe(sujet, noms3(), lg): h = EXPLIQUE.get(h, h); c = [(phrase.O.get(h, {}).get(l) or [h])[0] for l in ("fr", "en")]; vu(c); return dict(chose=c, h=h)
+    c = None if NEUF.ailleurs(sujet) else NEUF.chose(pense, sujet); vu(c)
+    if not c: return dict(h=choisit_heros(sujet, lg))
+    k = nomme(sujet, lg); entier = k and NEUF.seul(c[0]).split()[0] in NEUF.seul(" ".join(phrase.O.get(k, {}).get("fr", []))).split()          # la phrase est plus précise que la réponse : « le cœur humain » pour « cœur »
+    h = k if entier and k not in EN3D else NEUF.meme(pense, c[0], noms3(), liste3()); h = EXPLIQUE.get(h, h); h = None if NEUF.AUTRE.get(h, set()) & set(NEUF.nu(sujet).split()) else h; return dict(chose=c, h=h) if h else dict(chose=c, neuf=c)
+def pas_de(c): c = NEUF.ARTICLE.sub("", c) if c[:2].lower() not in ("un", "de") else re.sub(r"^(?:une?|des) ", "", c, flags=re.I); return ("d'" if re.match(r"[aeiouyàâéèêëîïôœùû]|h(?:é(?!r)|[oô][rtl]|u[iîm]|i[rp]|y|alt|er|ameç|arm|ab)", c, re.I) else "de ") + c
+SAIT_DESSINER = lambda: True          # l'IA du moment sait-elle dessiner un objet ? (enligne/serveur.py)
+REGARDE = None          # qui regarde un objet dessiné par l'IA et dit s'il se reconnaît : enligne/serveur.py le branche
+def dessine(quel, lg, dit):
+    """L'objet que personne n'a encore dessiné : écrit par l'IA pendant que le texte s'écrit, regardé, puis gardé. Sans personne pour le regarder, il n'est pas montré : bien monté ne veut pas dire reconnaissable (une machine à écrire de l'IA était une boîte noire, 30.12.2026)."""
+    nom, en = quel["neuf"]; g = reglages(); r = None; peut = SAIT_DESSINER(); pourquoi = "personne pour le regarder" if peut else "l'IA du moment ne sait pas dessiner"
+    if peut and (REGARDE or g.get("objet_sans_regard")):
+        dit(e="agent", a="scènes", m=f"dessine {nom}, pièce par pièce" if lg == "fr" else f"draws {en or nom}, part by part")
+        try: r = NEUF.ecrit(pense, nom, quel["plan"], reflexion=g.get("objet_reflexion", "low"), regarde=REGARDE, essais=g.get("objet_essais", 1)); vu = r["vu"]; pourquoi = "" if r["objet"] and (vu and vu["reconnu"] or not vu and not REGARDE and not r["defauts"]) else f"on y voit : {vu['vu']}" if vu else "; ".join(r["defauts"])[:80] or "illisible"
+        except Exception as x: pourquoi = f"{type(x).__name__} {x}"
+    if r and not pourquoi: quel["h"] = NEUF.garde(nom, en, r); phrase.ajoute(*NEUF.pour_phrases())
+    else: NEUF.manque(nom, pourquoi)
+def anglais3(h): return NEUF.anglais(h) or {p: phrase.mot(h, p, "en").lower() for p in pieces(h)} if h in phrase.O else {}          # le nom anglais de ses pièces
+def reste_dessus(s, heros, lg="fr"):
+    """Le film d'une seule chose montre cette chose. Un autre objet n'apparaît que si la voix le nomme ; une pièce que l'objet n'a pas (« cercle », « tige ») devient celle que la phrase dit."""
+    N = pieces(heros); en = anglais3(heros) if lg == "en" else {}; D = NEUF.seul(s.get("dit") or "").split(); D = [NEUF.seul(m) for m in D]; dits = phrase.objets(phrase.plat(s.get("dit") or ""), lg)[0]; T = [t for t in s.get("temps") or [] if isinstance(t, dict)]
+    va = lambda x, M: any(len(m) > 2 and m in M for m in NEUF.seul(x).split()); nommees = [p for p in N if va(p, D) or va(en.get(p, ""), D)]; nommees.sort(key=lambda p: min((D.index(m) for q in (p, en.get(p, "")) for m in NEUF.seul(q).split() if m in D), default=99))
+    for t in [s, *T]:
+        if t.get("objet") and t["objet"] != heros and t["objet"] not in dits: del t["objet"]
+        if isinstance(t.get("autour"), list): t["autour"] = [x for x in t["autour"] if x in dits]
+        if t.get("piece"):
+            P = [p for x in ([t["piece"]] if isinstance(t["piece"], str) else t["piece"]) for p in ([x] if x in N else [q for q in N if va(q, NEUF.seul(x).split())][:1])]
+            if P: t["piece"] = P if len(P) > 1 else P[0]
+            else: del t["piece"]
+    autres = any(t.get("objet") not in (None, heros) for t in T); k = s.get("type")
+    if k in ("defile", "essaim", "orbite") and not autres: k = "detail"
+    if k == "ecroule" and not autres: k = s["type"] = "frappe"
+    if k in ("eclate", "assemble") and len(nommees) > 1 and len({t["piece"] for t in T if isinstance(t.get("piece"), str)} & set(nommees)) < min(len(nommees), 5):          # les pièces de la phrase, chacune à son mot
+        mots = (s.get("dit") or "").split(); sur = lambda p: next((re.sub(r"^\w['’]|[^\w-]", "", m) for m in mots if any(len(a) > 2 and a == b for q in (p, en.get(p, "")) for a in NEUF.seul(q).split() for b in NEUF.seul(re.sub(r"^\w['’]", "", m)).split())), "")
+        M = [dict(sur=sur(p), ecrit=(en.get(p) or p).upper(), piece=p) for p in nommees[:5]]; s["temps"] = [dict(ecrit=T[0].get("ecrit") or "") if T and not T[0].get("piece") else {}] * (k == "eclate") + M
+        if k == "eclate": s["une_a_une"] = True; s["temps"][0] = s["temps"][0] if s["temps"][0].get("ecrit") else dict(ecrit=phrase.le(heros, lg) if heros in phrase.O else "")
+        else: s["temps"][0].pop("sur", 0)
+    if k == "eclate":          # une étiquette montre la pièce qu'elle nomme : « PATTES AGRIPPENT » pointait le toit de la ruche (30.12.2026)
+        ecrit = lambda t: NEUF.seul(" ".join(x for x in ([t.get("ecrit")] if isinstance(t.get("ecrit"), str) else t.get("ecrit") or []) if isinstance(x, str))).split(); bon = lambda t: any(p in nommees or va(p, ecrit(t)) or va(en.get(p, ""), ecrit(t)) for p in ([t["piece"]] if isinstance(t.get("piece"), str) else t.get("piece") or []))
+        V = [t for t in s.get("temps") or [] if isinstance(t, dict)]; B = V[:1] + [t for t in V[1:] if not t.get("ecrit") or bon(t)]
+        if len(B) < len(V):
+            if sum(map(bon, B)) > 1: s["temps"] = B
+            else: k = "detail"
+    if k == "detail": k = s["type"] = "marche"          # de très près, la caméra finissait dans la porte du frigo : ici l'objet reste entier et l'on s'approche (30.12.2026)
+    if k == "marche":          # une pièce par temps, celle que la phrase dit
+        for t in T: t.update(piece=t["piece"][0]) if isinstance(t.get("piece"), list) else None
+        if nommees and not {t.get("piece") for t in T} <= {None, *nommees} or not any(t.get("piece") for t in T):
+            for i, t in enumerate(T): t.pop("piece", 0); t.update(piece=nommees[i]) if i < len(nommees) else None
+    return s
 def choisit_heros(sujet, lg="fr"):
     """L'objet qui montre le sujet, choisi sur toute la phrase. Un mot reconnu ne suffit pas : « commander pour la fête des mères sans COURIR » (une fleuriste) donnait un haltère."""
-    c, q, f = QUEL3[lg]; t = "".join(pense(c, "Objets : " + ", ".join(ALIAS3.get(x, x) + (f" ({PRECIS[x]})" if x in PRECIS else "") for x in EN3D if x not in ("cube", "eclair", "fleche", "aimant", "guide")) + f".\n\n{q} : {sujet}\n\n{f}", t=0))
-    V = {v: k for k, v in ALIAS3.items()}; return next((V.get(x, x) for x in re.findall(r"\w+", t.lower()) if V.get(x, x) in EN3D), None)
+    c, q, f = QUEL3[lg]; t = "".join(pense(c, "Objets : " + ", ".join(ALIAS3.get(x, x) + (f" ({PRECIS[x]})" if x in PRECIS else "") for x in liste3()) + f".\n\n{q} : {sujet}\n\n{f}", t=0))
+    V = {v: k for k, v in ALIAS3.items()}; L = liste3(); return next((V.get(x, x) for x in re.findall(r"\w+", t.lower()) if V.get(x, x) in L), None)
 RECETTES = {x["id"]: x for x in json.loads((R / "moteur/recettes.json").read_text(encoding="utf-8"))}      # des ordres de scènes tirés de vrais reels ; chacun dit sa preuve et ses limites
 EXEMPLES = json.loads((ICI / "exemples.json").read_text(encoding="utf-8"))
 def proches(sujet, lg="fr", recette=None):
@@ -280,7 +353,7 @@ def relit(L, sujet, lg="fr"):
     return [N.get(i, x) for i, x in enumerate(L)]
 def texte_recette(x, lg="fr", offre="", sujet=""):
     """Ce que doit dire chaque scène : une ligne par étape, et des textes réussis avec cette recette : une IA imite bien mieux qu'elle n'obéit."""
-    M = "\n\n".join(f"« {e['sujet']} »\n" + "\n".join(e["texte"]) for _, e in proches(sujet, lg, x["id"])[:2])
+    M = "\n\n".join(x["textes"][lg]) if "textes" in x else "\n\n".join(f"« {e['sujet']} »\n" + "\n".join(e["texte"]) for _, e in proches(sujet, lg, x["id"])[:2])
     fin = "" if offre else "\nRien n'est offert : la dernière ligne est « Commentez MOT : une question facile et amusante », sans rien promettre d'envoyer." if lg == "fr" else "\nNothing is offered: the last line is “Comment WORD: an easy, fun question”, and promises nothing."
     E = x["etapes"]; return f"""
 
@@ -290,8 +363,10 @@ Oublie le nombre de lignes demandé plus haut. Ton texte a exactement {len(E)} l
 def scenes_recette(x, heros=None): return "UNE SCÈNE PAR LIGNE DU TEXTE, dans l'ordre, avec exactement ces types : " + ", ".join(f"{i}. {t}" for i, (t, _) in enumerate(x["etapes"], 1)) + ("." if heros else f". Bons héros pour cette recette : {x['objets']}.") + " Dans `voyage`, un temps par chose nommée, avec sa \"piece\"." + (' La scène `appel` montre le cadeau : "cadeau": "guide".' if x["id"] == "voyage" else "")
 def dedans(rec, quel, lg):
     """La ligne où l'objet s'ouvre nomme ses vraies pièces. Sans elles, un food truck de tacos parlait de sa plaque et de ses tickets, et l'image posait ces mots sur la viande (30.12.2026). L'objet se choisit en une seconde : on l'attend."""
+    if rec["id"] == "objet":
+        nom = quel["chose"][lg == "en"] or quel["chose"][0]; h = quel.get("h"); en = anglais3(h) if h and lg == "en" else {}; return NEUF.fiche(nom, [en.get(p, p) for p in pieces(h)] if h else [p[2] if lg == "en" and p[2] else p[0] for p in quel.get("plan", (0, []))[1]], lg)
     if rec["id"] not in ("dedans", "voyage"): return ""
-    quel["fil"].join(4); N = pieces(quel["h"]) if quel.get("h") else []
+    quel["sait"].wait(4) if "sait" in quel else quel["fil"].join(4); N = pieces(quel["h"]) if quel.get("h") else []
     if len(N) < 3: return ""
     return f"\n\nCE QU'ON VOIT QUAND L'OBJET S'OUVRE : {', '.join(N)}. La phrase où il s'ouvre nomme trois ou quatre de ces choses, avec un mot de tous les jours chacune, et ce qu'elle fait pour ton sujet. Elle ne nomme rien d'autre : le reste ne se verrait pas. Pas de numéro devant les lignes." if lg == "fr" else f"\n\nWHAT SHOWS WHEN THE OBJECT OPENS (named in French): {', '.join(N)}. The sentence where it opens names three or four of these, each with a plain everyday English word, and what it does for your topic. It names nothing else: it would not be on screen. No numbers in front of the lines."
 def choisit_recette(base):
@@ -410,17 +485,29 @@ def creer(d, dit):
     base = f"Sujet : {sujet}\nCe qu'on sait : {d.get('faits') or 'rien de plus'}\nCe qu'on offre à qui répond : {d.get('offre') or '(rien : proposez seulement de répondre)'}" if lg == "fr" else f"Topic: {sujet}\nWhat we know: {d.get('faits') or EN_.SANS_FAIT}\nWhat we offer to those who reply: {d.get('offre') or EN_.SANS_OFFRE}"
     scen = (EN_.SCENARISTE + EN_.SORTIE) if lg == "en" else (ICI / "scenariste.md").read_text(encoding="utf-8") + SORTIE_FR
     t = "\n".join(phrases(sujet)) if sien else ""; u = ""
-    P0 = photos(D); sur = None; rec = d.get("recette") or "auto"; rec = None if sien or P0 or rec == "libre" or (d.get("objet") or "auto") not in ("auto", "3d", *EN3D) else RECETTES.get(rec) or RECETTES[(sur := d.get("exemple") or trouve(sujet, lg))["recette"] if d.get("vite") else choisit_recette(base)]
-    if rec and rec["id"] == "tension" and not d.get("offre") and not d.get("exemple") and d.get("recette") in (None, "", "auto"): rec = RECETTES["pari"]          # « Vous croyez savoir » garde sa réponse pour le message privé. Sans rien à envoyer, il ne reste qu'un faux secret (« le vrai détail : le burger, coupé en deux », 30.12.2026) : le pari, lui, donne la sienne
     if (mise := mise_du_pack(d, sujet, D)):      # une vidéo d'un pack métier arrive avec sa mise en scène : aucune IA à appeler
         dit(e="lignes", L=[s["dit"] for s in mise["scenes"]]); dit(e="agent", a="scènes", m="reprend la mise en scène du pack"); V = Parleur(D, voix, dit, lg); dit(e="film", F=tete_de(D, nom, "", d.get("couleur") or mise["accent"], sujet.split(".")[0][:34], d.get("marque"), None, mise["heros"], mise.get("objets3d"), lg) | dict(mise=True), suites=suites(D), photos=photos(D))
         for n, s in enumerate(mise["scenes"]): V.ajoute(n, s["dit"]); dit(e="scene", i=n, s=s)
         dit(e="compte", n=len(mise["scenes"])); V.fini(); V.Q.put(None); dit(e="fin", s=round(time.time() - t0, 1)); return
-    quel = {}
-    def cherche3():
-        try: quel["h"] = choisit_heros(sujet, lg)
-        except Exception: pass          # l'IA ne répond pas : l'objet du texte le plus proche
-    if d.get("vite") and not d.get("exemple") and not P0 and (d.get("objet") or "auto") in ("auto", "3d"): quel["fil"] = threading.Thread(target=cherche3, daemon=True); quel["fil"].start()          # pendant que le texte s'écrit
+    P0 = photos(D); sur = None; quel = {}
+    if d.get("vite") and not sien and not d.get("exemple") and not P0 and (d.get("objet") or "auto") in ("auto", "3d"):          # l'objet du film se cherche, et se dessine s'il manque, pendant que le texte s'écrit
+        quel.update(vu=threading.Event(), sait=threading.Event())
+        def vu(c): quel["chose"] = c; quel["vu"].set()
+        def cherche3():
+            try:
+                quel.update(objet_du_sujet(sujet, lg, vu))
+                if "neuf" in quel: quel["plan"] = NEUF.pieces_de(pense, quel["neuf"][0])
+            except Exception as x:          # l'IA ne répond pas : la chose que la phrase nomme elle-même
+                print(f"objet du sujet : {type(x).__name__} {str(x)[:120]}", flush=True)
+                if not quel.get("chose") and (c := NEUF.dite(sujet)): quel.update(chose=(c, c), neuf=(c, c))
+            finally: quel["vu"].set(); quel["sait"].set()
+            if "neuf" in quel:          # de quoi se rabattre est prêt avant de dessiner : demandé après, il attendait que l'IA ait fini son dessin (80 s, 30.12.2026)
+                try: quel["famille"] = NEUF.famille(pense, quel["neuf"][0], liste3())
+                except Exception: pass
+            if "neuf" in quel: dessine(quel, lg, dit) if quel.get("plan") and len(quel["plan"][1]) > 3 else NEUF.manque(quel["neuf"][0], "ses pièces ne sont pas arrivées")
+        quel["fil"] = threading.Thread(target=cherche3, daemon=True); quel["fil"].start(); quel["vu"].wait(reglages().get("patience_s") or 20)
+    rec = d.get("recette") or "auto"; rec = NEUF.RECETTE if quel.get("chose") and rec == "auto" else None if sien or P0 or rec == "libre" or (d.get("objet") or "auto") not in ("auto", "3d", *EN3D) else RECETTES.get(rec) or RECETTES[(sur := d.get("exemple") or trouve(sujet, lg))["recette"] if d.get("vite") else choisit_recette(base)]
+    if rec and rec["id"] == "tension" and not d.get("offre") and not d.get("exemple") and d.get("recette") in (None, "", "auto"): rec = RECETTES["pari"]          # « Vous croyez savoir » garde sa réponse pour le message privé. Sans rien à envoyer, il ne reste qu'un faux secret (« le vrai détail : le burger, coupé en deux », 30.12.2026) : le pari, lui, donne la sienne
     if rec: dit(e="agent", a="scènes", m=f"recette : {rec['nom'].lower()}"); base += texte_recette(rec, lg, d.get("offre"), sujet + " " + (sur or {}).get("sujet", "")) + (("\n\nTON SUJET, et rien d'autre : " if lg == "fr" else "\n\nYOUR TOPIC, and nothing else: ") + sujet if d.get("vite") else "") + ("\n" + EN_.RECETTE if lg == "en" else "")
     if rec and "fil" in quel: base += dedans(rec, quel, lg)
     dit(e="agent", a="texte", m="découpe votre texte" if sien else "cherche l'accroche")
@@ -438,8 +525,15 @@ def creer(d, dit):
     dit(e="lignes", L=L); objet = d.get("objet") or "auto"
     P = photos(D); relief = not P and objet in ("auto", "3d", *EN3D); O = {} if P or relief else objets(objet); autres = [n for n in P if n != "produit"]
     ordre = random.choice(ORDRES["photo" if P else "objet" if O else "seul"])
-    if "fil" in quel: quel["fil"].join(20)
+    if "fil" in quel: quel["fil"].join(reglages().get("objet_attente_s", 60) if "neuf" in quel else 20)
+    note = ""
+    if quel.get("chose") and not quel.get("h"):          # pas d'objet, ou pas à temps (il sera là pour le suivant) : un autre de la même famille, sinon aucun ; et on le dit
+        c = quel["chose"][lg == "en"] or quel["chose"][0]
+        if h := quel.get("famille"): quel["h"] = h; n = (phrase.O.get(h, {}).get(lg) or [h])[0]; note = f"Nous n'avons pas encore {pas_de(c)} en 3D : voici {n}." if lg == "fr" else f"We don't have {c} in 3D yet: here is {n}."
+        else: relief, objet, rec = False, "aucun", None; note = f"Nous n'avons pas encore {pas_de(c)} en 3D : cette vidéo l'explique avec des mots." if lg == "fr" else f"We don't have {c} in 3D yet: this video explains it in words."
+        ordre = random.choice(ORDRES["seul"]); dit(e="note", m=note)
     heros = quel.get("h") or ("fil" in quel and nomme(sujet, lg)) or (sur["heros"] if sur and sur.get("sur") else "") if relief else ""
+    O3 = {heros: NEUF.donne(heros)[0]} if heros and heros not in EN3D else {}          # un objet écrit en plus de la réserve voyage avec le film
     demande = f"""{base}
 Marque : {d.get('marque') or 'usine'}
 Couleur d'accent : {d.get('couleur') or 'à toi de choisir, vive, en rapport avec le sujet ; avec le téléphone, une de celles-ci : ' + ', '.join(ACCENTS['telephone'])}
@@ -476,12 +570,12 @@ Rends le JSON sur une seule ligne par scène.{'' if rec else ' Au moins cinq typ
         k = re.search(r'"couvertures"\s*:\s*(\[[^\]]*\])', t[:i]); c = c.group(1).upper() if c else ""; c = d.get("couleur") or (c if c in ACCENTS.get(o, (c,)) else ACCENTS[o][0])
         try: k = json.loads(k.group(1)) if k else None
         except ValueError: k = None
-        return tete_de(D, nom, o, c, ti.group(1) if ti else "", d.get("marque"), k, ((heros or (h.group(1) if h and (h.group(1) in EN3D or h.group(1) in (x3 or {})) else "telephone")) if relief else ""), x3 if relief else None, lg)
+        return tete_de(D, nom, o, c, ti.group(1) if ti else "", d.get("marque"), k, ((heros or (h.group(1) if h and (h.group(1) in EN3D or h.group(1) in (x3 or {})) else "telephone")) if relief else ""), (x3 or {}) | O3 if relief else None, lg) | (dict(note=note) if note else {})
     for x in pense(consigne, demande, t=.6):
         t += x; dit(e="code", d=x)
         if tete is None and '"scenes"' in t: tete = entete(t); dit(e="film", F=tete, suites=suites(D), photos=P)
         S = scenes_dans(t) if "}" in x else []
-        while n < len(S) and coupe.p < len(coupe.W): s = S[n]; s["dit"] = coupe.prend(s.get("dit")); sans_monnaie(s, sujet); V.ajoute(n, s["dit"]); dit(e="scene", i=n, s=s); n += 1      # la voix part dès que la scène existe
+        while n < len(S) and coupe.p < len(coupe.W): s = S[n]; s["dit"] = coupe.prend(s.get("dit")); sans_monnaie(s, sujet); quel.get("chose") and heros and reste_dessus(s, heros, lg); V.ajoute(n, s["dit"]); dit(e="scene", i=n, s=s); n += 1      # la voix part dès que la scène existe
     if tete is None: tete = entete('"scenes"'); dit(e="film", F=tete, suites=suites(D), photos=P)
     while coupe.p < len(coupe.W): x = coupe.prend(""); V.ajoute(n, x); dit(e="scene", i=n, s=dict(type="texte", nom="la suite", dit=x, temps=[{}])); n += 1
     dit(e="compte", n=n); V.fini(); V.Q.put(None); dit(e="fin", s=round(time.time() - t0, 1))
@@ -585,10 +679,15 @@ def pose_objets(f, d):
     return dict(objets=sorted(O), a_corriger=r)
 
 
+def ecrit3(*noms): return {n: NEUF.donne(n)[0] for n in noms if n and n not in EN3D and NEUF.donne(n)}          # les objets écrits en plus de la réserve (objets.txt), à joindre au film
+def decrits(d): O = d.get("objets3d") or {}; return json.loads(O) if isinstance(O, str) else O          # les objets 3D que Claude a dessinés pour ce film
+def heros_de(d, sujet, lg, s={}):
+    """L'objet d'un film qui n'en dit pas : celui de sa scène, celui qu'il décrit lui-même, celui que la phrase nomme. Jamais une caméra venue de nulle part."""
+    return d.get("heros") or s.get("objet") or next((t["objet"] for t in s.get("temps") or [] if isinstance(t, dict) and t.get("objet")), "") or next(iter(decrits(d)), "") or nomme(sujet, lg) or ""
 def tete_seule(D, nom, sujet, s, d, lg):
     """La tête du film d'une animation seule : sans sous-titres ni appel, aux couleurs des extraits que nous montrons si personne n'en a choisi."""
     vus = json.dumps(s, ensure_ascii=False); marque = d.get("marque") or ("Automatic" if '"montre"' in vus else "Parfum" if '"parfum"' in vus else "")          # écrit sur le cadran, sur le flacon
-    F = tete_de(D, nom, "", d.get("couleur") or "", sujet[:60], marque, None, d.get("heros") or s.get("objet") or "camera", d.get("objets3d"), lg)
+    F = tete_de(D, nom, "", d.get("couleur") or "", sujet[:60], marque, None, h := heros_de(d, sujet, lg, s), {**ecrit3(h, *(t.get("objet") for t in s.get("temps") or [] if isinstance(t, dict)), *(s.get("autour") or [])), **decrits(d)}, lg)
     if not d.get("couleur"): F["couleurs"] = dict(accent="#8B6CFF", lueur="#5B3DF5", nuit="#05070D")
     return F | dict(sous_titres=False, musique=d.get("musique") is not False, fin=0)
 
@@ -631,7 +730,7 @@ def pilote(d):
         threading.Thread(target=ferme, daemon=True).start(); return dict(ok=True, **({"conseil": LANG.tr("Une vidéo se termine ; l'usine se ferme toute seule juste après, sauf si on lui demande autre chose entre-temps.", X.langue)} if occupe() else {}))
     if q == "nouveau":
         X.page(); lg = choisit_langue(d, d["sujet"], d.get("titre")); X.langue = lg; nom = nom_brouillon(d["sujet"], lg); D = dossier(nom, d["sujet"], [dict(nom=f"photo{i}" if i else "produit", chemin=c) for i, c in enumerate(d.get("photos") or [])]); (D / "brouillon.json").write_text(json.dumps(dict(sujet=d["sujet"]), ensure_ascii=False), encoding="utf-8"); o = d.get("objet") or ""; o = o if o in objets() and not photos(D) else ""; licence.controle_voix(d.get("voix")); voix = voix_de(lg).choix(d.get("voix"))
-        F = tete_de(D, nom, o, d.get("couleur") or "", d.get("titre") or "", d.get("marque") or "", d.get("couvertures"), d.get("heros") or ("" if o or photos(D) else "camera"), d.get("objets3d"), lg); X.film = dict(nom=nom, D=D, V=Parleur(D, voix, X.dit, lg), n=0, langue=lg); X.dit(e="projet", nom=nom, sujet=d["sujet"], voix=voix, langue=lg); X.dit(e="film", F=F, suites=suites(D), photos=photos(D)); X.dit(e="agent", a="scènes", m="Claude découpe le film")
+        F = tete_de(D, nom, o, d.get("couleur") or "", d.get("titre") or "", d.get("marque") or "", d.get("couvertures"), h := "" if o or photos(D) and not d.get("heros") else heros_de(d, d["sujet"], lg), {**ecrit3(h), **decrits(d)}, lg); X.film = dict(nom=nom, D=D, V=Parleur(D, voix, X.dit, lg), n=0, langue=lg); X.dit(e="projet", nom=nom, sujet=d["sujet"], voix=voix, langue=lg); X.dit(e="film", F=F, suites=suites(D), photos=photos(D)); X.dit(e="agent", a="scènes", m="Claude découpe le film")
         return dict(nom=nom, langue=lg, voix=voix, page=f"http://localhost:{PORT_REEL}", vues=sorted(suites(D)) or (["hero", "macro1", "macro2", "eclate", "fil", "couleurs"] if photos(D) else []), photos=sorted(photos(D)))
     if q == "ouvrir": X.page(); D = FILMS / re.sub(r"[^a-z0-9-]", "", d["nom"]); F = X.demande(e="ouvre", nom=D.name); J = json.loads((D / "film.json").read_text(encoding="utf-8")); lg = LANG.normalise(J.get("langue")); X.langue = lg; X.film = dict(nom=D.name, D=D, V=Parleur(D, J.get("voix") or "conteur", X.dit, lg), n=len(F["scenes"]), langue=lg); return dict(nom=D.name, scenes=F["scenes"])
     if not X.film: raise RuntimeError("Commencez par une nouvelle vidéo, ou ouvrez-en une.")

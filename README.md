@@ -8,7 +8,7 @@ A free skill for Claude. You type one sentence, and a vertical video edits itsel
 
 <p align="center"><i>“Turn a phone into a rose.” “Open a burger, layer by layer.” “Cut the Earth open, down to the core.” “Make tacos orbit a cat.”</i><br><b><a href="https://kibernai.ch/usine/claude-3d-animation-prompts?utm_source=github">12 animations, each with the sentence Claude was given</a></b></p>
 
-**[Try it right now](https://atelier.kibernai.ch/?de=github&lang=en&metier=animation)**, even on a phone: type a sentence like “Take a guitar apart, piece by piece” and it plays right away. No idea? [Tap one of 141 objects](https://kibernai.ch/usine/free-3d-animations?utm_source=github). Or type a topic, and a whole video builds itself in front of you. Nothing to install, no account.
+**[Try it right now](https://atelier.kibernai.ch/?de=github&lang=en&metier=animation)**, even on a phone: type a sentence like “Take a guitar apart, piece by piece” and it plays right away. No idea? [Tap one of 233 objects](https://kibernai.ch/usine/free-3d-animations?utm_source=github). Or type a topic, and a whole video builds itself in front of you. Nothing to install, no account.
 
 **[Watch it in 3 minutes](https://kibernai.ch/usine/en?utm_source=github#comment)**: the install, the sentence, the finished video, and what it won't do.
 

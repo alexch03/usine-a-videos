@@ -8,7 +8,7 @@
 
 <p align="center"><i>« Change un téléphone en rose. » « Ouvre un burger, couche par couche. » « Ouvre la Terre, jusqu'au noyau. » « Mets des tacos en orbite autour d'un chat. »</i><br><b><a href="https://kibernai.ch/usine/motion-design-claude?utm_source=github">12 animations, et la phrase que Claude a reçue pour chacune</a></b></p>
 
-**[Essayez-la tout de suite](https://atelier.kibernai.ch/?de=github&lang=fr&metier=animation)**, même sur un téléphone : vous tapez une phrase comme « Démonte une guitare, pièce par pièce », et l'animation se joue tout de suite. Pas d'idée ? [Touchez un des 141 objets](https://kibernai.ch/usine/animations-3d-gratuites?utm_source=github). Ou vous tapez un sujet, et une vidéo entière se monte sous vos yeux. Rien à installer, aucun compte.
+**[Essayez-la tout de suite](https://atelier.kibernai.ch/?de=github&lang=fr&metier=animation)**, même sur un téléphone : vous tapez une phrase comme « Démonte une guitare, pièce par pièce », et l'animation se joue tout de suite. Pas d'idée ? [Touchez un des 233 objets](https://kibernai.ch/usine/animations-3d-gratuites?utm_source=github). Ou vous tapez un sujet, et une vidéo entière se monte sous vos yeux. Rien à installer, aucun compte.
 
 **[Le tuto en 3 minutes](https://kibernai.ch/usine/?utm_source=github#comment)** : l'installation, la phrase, la vidéo finie, et ce que l'usine ne fait pas.
 
