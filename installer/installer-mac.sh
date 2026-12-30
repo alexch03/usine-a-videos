@@ -28,8 +28,8 @@ V=.venv/bin/python
 [ -x $V ] || .outils/bin/python3 -m venv .venv || rate "La préparation n'a pas marché." "The setup failed."
 $V -m pip install --quiet --disable-pip-version-check -r requirements.txt || rate "Le téléchargement de l'usine n'a pas marché." "The studio could not be downloaded."
 [ "$(uname -s)" = Linux ] && $V -m pip install --quiet --disable-pip-version-check torch --index-url https://download.pytorch.org/whl/cpu          # sous Linux, la version ordinaire pèse 2 Go de plus pour une carte graphique
-if $V -m pip install --quiet --disable-pip-version-check -r requirements-voix.txt; then VOIX=1; else dis "La voix automatique ne s'installe pas sur cet ordinateur (c'est le cas des Mac Intel). Tout le reste marche : enregistrez votre voix, ou laissez la musique." \
-  "The automatic voice cannot be installed on this computer (this is the case on Intel Macs). Everything else works: record your own voice, or keep the music."; fi
+if $V -m pip install --quiet --disable-pip-version-check -r requirements-voix.txt; then VOIX=1; else dis "La voix automatique ne s'installe pas sur cet ordinateur (c'est le cas des Mac Intel). Tout le reste marche : enregistrez votre voix, ou laissez la musique. Pour une vidéo avec la voix, sans rien installer : https://atelier.kibernai.ch" \
+  "The automatic voice cannot be installed on this computer (this is the case on Intel Macs). Everything else works: record your own voice, or keep the music. For a video with the voice, nothing to install: https://atelier.kibernai.ch"; fi
 if [ ! -d "/Applications/Google Chrome.app" ] && [ ! -d "$HOME/Applications/Google Chrome.app" ] && ! command -v google-chrome > /dev/null; then $V -m playwright install chromium > /dev/null || rate "Le navigateur n'a pas pu s'installer." "The browser could not be installed."; fi
 
 etape 3 "Premier essai" "First test"

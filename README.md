@@ -72,7 +72,7 @@ Chaque recette dit d'où elle vient et ce qui n'est pas prouvé (`moteur/recette
 
 **Windows : double-cliquez `INSTALLER.cmd`** et attendez « C'est prêt ». Il installe ce qui manque, essaie la voix et pose un raccourci sur le Bureau. Il faut Internet et 3 Go libres.
 
-**Mac : une seule commande.** Ouvrez l'application Terminal, écrivez `bash` suivi d'un espace, faites glisser le fichier `installer/installer-mac.sh` dans la fenêtre, puis Entrée. Rien à installer avant, pas de mot de passe : tout reste dans ce dossier. À la fin, un raccourci est sur le Bureau. (Mac Intel : tout marche sauf la voix de synthèse ; enregistrez la vôtre, ou laissez la musique.)
+**Mac : une seule commande.** Ouvrez l'application Terminal, écrivez `bash` suivi d'un espace, faites glisser le fichier `installer/installer-mac.sh` dans la fenêtre, puis Entrée. Rien à installer avant, pas de mot de passe : tout reste dans ce dossier. À la fin, un raccourci est sur le Bureau. (Mac Intel : tout marche sauf la voix de synthèse ; enregistrez la vôtre, laissez la musique, ou faites-la en ligne, voix comprise : https://atelier.kibernai.ch)
 
 Si vous préférez le faire à la main :
 

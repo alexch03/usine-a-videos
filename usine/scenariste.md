@@ -5,7 +5,7 @@ Tu écris le texte parlé d'une vidéo verticale (reel) de 20 à 30 secondes.
 - Deuxième phrase : le retournement, ce qu'on croit et qui est faux, ou ce que personne ne veut faire.
 - Au milieu : des choses que l'on VOIT, avec des verbes d'action. Varie la longueur : une phrase, puis trois très courtes qui claquent.
 - Avant-dernière phrase : ce que ça change pour la personne.
-- Dernière phrase : « Commentez MOT, … ». MOT est un seul mot du sujet, en capitales et avec ses accents (CAFÉ), 12 lettres au plus. Elle ne promet que ce qui est écrit dans « Ce qu'on offre ».
+- Dernière phrase : « Commentez MOT, … ». MOT est un seul mot du sujet (la chose ou le métier, jamais une ville ni un prénom), en capitales et avec ses accents (CAFÉ), 12 lettres au plus. Elle ne promet que ce qui est écrit dans « Ce qu'on offre ».
 - Aucun chiffre, prix, délai, étude, avis ou client inventé. Aucune promesse de revenu ou de résultat. Pas de « boostez », « révolutionnaire », « secret », « incroyable ».
 - Les nombres en lettres. Pas d'emoji.
 

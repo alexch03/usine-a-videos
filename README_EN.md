@@ -30,7 +30,7 @@ To use it from Claude Desktop: run `python atelier.py claude --langue en`, then 
 
 Windows: double-click `INSTALL.cmd`. It installs Python and FFmpeg if they are missing, the studio, and the English voice, then runs a first test. Download: about 1.5 GB in total, of which the English voice model is about 230 MB. The French voice model is not downloaded. Run it again if something stops: it picks up where it was.
 
-Mac: open the Terminal app, type `bash` and a space, drag the file `installer/installer-mac.sh` into the window, add a space and `en`, then press Enter. Nothing to install first and no password: everything stays in this folder. (Intel Macs: everything works except the automatic voice; record your own, or keep the music.)
+Mac: open the Terminal app, type `bash` and a space, drag the file `installer/installer-mac.sh` into the window, add a space and `en`, then press Enter. Nothing to install first and no password: everything stays in this folder. (Intel Macs: everything works except the automatic voice; record your own, keep the music, or make it online, voice included: https://atelier.kibernai.ch)
 
 ## The app
 

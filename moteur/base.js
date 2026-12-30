@@ -20,7 +20,7 @@ function couleurs(c = {}) {
   ACCENT_CLAIR = ACCENT; while (clarte(ACCENT_CLAIR) < .3) ACCENT_CLAIR = melange(ACCENT_CLAIR, BLANC, .15);
   SUR_ACCENT = clarte(ACCENT) > .24 ? ENCRE : BLANC;
   LUEUR = C(c.lueur, melange(ACCENT, '#000000', .18));
-  NUIT = C(c.nuit, melange(ACCENT, '#050505', .93)); PAPIER = C(c.papier, '#FBF7EC');
+  NUIT = C(c.nuit, melange(ACCENT, '#050505', .93)); PAPIER = C(c.papier, '#F4F7FB');
 }
 
 // ── dessin
