@@ -31,6 +31,16 @@ def impact(): t = ti(.9); return np.sin(2 * np.pi * np.cumsum(42 + 80 * np.exp(-
 def ding(m, d=.9): t = ti(d); return sum(a * np.sin(2 * np.pi * H(m) * k * t) * np.exp(-t / (.3 / k)) for k, a in ((1, 1), (2, .35), (3.01, .15)))
 def tic(f=1800): t = ti(.03); return (np.sin(2 * np.pi * f * t) + .4 * g.normal(0, 1, len(t))) * np.exp(-t / .005)
 def metal(d=.5): t = ti(d); return sum(np.sin(2 * np.pi * f * t + f) * np.exp(-t * r) for f, r in ((1830, 9), (2710, 13), (4120, 17), (5630, 24))) / 3
+def eau(d=1.5):
+    t = ti(d); y = F(g.normal(0, 1, len(t)), (500, 5200), "band") * (.55 + .45 * F(g.normal(0, 1, len(t)), 9) * 14).clip(.15, 1.5)      # le filet, irrégulier, puis les bulles qui montent
+    for a in np.sort(g.uniform(0, d - .08, int(26 * d))): k = int(a * SR); f = g.uniform(380, 1150); u = ti(g.uniform(.025, .06)); b = np.sin(2 * np.pi * f * (u + 5 * u * u)) * np.exp(-u / .014); y[k:k + len(b)] += 1.5 * b[:len(y) - k]
+    return y * np.minimum(1, t / .05) * np.minimum(1, (d - t) / .25)
+def alarme(): t = ti(.8); return (np.sin(2 * np.pi * 3100 * t) + .25 * np.sin(2 * np.pi * 6200 * t)) * ((t % .27) < .13)      # trois bips d'un détecteur de fumée
+def clac(): t = ti(.2); return 1.3 * np.sin(2 * np.pi * np.cumsum(85 + 120 * np.exp(-t / .012)) / SR) * np.exp(-t / .035) + .5 * sum(np.sin(2 * np.pi * f * t + f) * np.exp(-t * r) for f, r in ((612, 34), (1390, 46), (2270, 60))) + .7 * F(g.normal(0, 1, len(t)), (700, 4200), "band") * np.exp(-t / .009)      # une pièce de voiture qui tape
+def assiette():
+    y = np.zeros(int(.75 * SR))
+    for a, v in ((0, 1), (.13, .45), (.21, .22)): k = int(a * SR); t = ti(.5); b = v * (sum(c * np.sin(2 * np.pi * f * t) * np.exp(-t * r) for f, r, c in ((1240, 9, .6), (2870, 14, .5), (4310, 20, .3))) + .8 * np.sin(2 * np.pi * 330 * t) * np.exp(-t / .02)); y[k:k + len(b)] += b[:len(y) - k]      # tombe sur la porcelaine, rebondit deux fois
+    return y
 def nappe(a, d): t = ti(d); y = sum(np.sin(2 * np.pi * H(m) * k * t * (1 + e)) / k ** 1.8 for m in a[1:] for k in (1, 2, 3) for e in (-.0016, .0016)); return F(y, 1400) * np.minimum(1, t / .5) * np.minimum(1, (d - t) / .5).clip(0, 1) / 6
 
 
@@ -73,6 +83,7 @@ def fabriquer(D, voix, sortie, K):
         elif n == "valide": pose(BR, ding(83, .5), K + t, .17 * v); pose(BR, ding(88, .6), K + t + .09, .17 * v)
         elif n == "alerte": pose(BR, ding(57, .3), K + t, .25 * v); pose(BR, ding(56, .3), K + t + .12, .25 * v)
         elif n in ("ouvre", "ferme"): [pose(BR, metal(.4), K + t + j * .055, .12 * v, (j - 2) * .25) for j in range(5)]
+        elif n in ("eau", "alarme", "clac", "assiette"): pose(BR, dict(eau=eau, alarme=alarme, clac=clac, assiette=assiette)[n](), K + t, dict(eau=.17, alarme=.24, clac=.36, assiette=.32)[n] * v)      # demandés par la fiche ("bruit")
         elif n == "cran": pose(BR, clap(), K + t, .4 * v); pose(BR, impact(), K + t, .6 * v)
     VX = np.zeros(N); EX = np.zeros((N, 2))
     if voix:

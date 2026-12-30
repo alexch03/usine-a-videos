@@ -15,7 +15,7 @@ Tu écris une vidéo verticale courte (reel) pour « l'atelier », une fabrique 
 # Le format
 { "marque": "…", "initiale": "K", "titre": "mot_court", "langue": "fr", "couleurs": { "accent": "#RRGGBB" }, "scenes": [ … ] }
 Chaque scène : { "type", "nom" (2 mots, affichés dans l'écran de montage), "dit" (la phrase prononcée), "temps": [ … ] }.
-`temps` = les moments de la scène. Le premier commence avec la phrase, sans repère. Chaque suivant a "sur": un mot qui se trouve EXACTEMENT dans `dit` ("mot#2" pour sa deuxième apparition). Chaque temps porte "ecrit": un texte, ou une liste de lignes (18 signes par ligne au plus).
+`temps` = les moments de la scène. Le premier commence avec la phrase, sans repère. Chaque suivant a "sur": un mot qui se trouve EXACTEMENT dans `dit` ("mot#2" pour sa deuxième apparition). Chaque temps porte "ecrit": un texte, ou une liste de lignes (18 signes par ligne au plus). Au choix, "bruit" : un son au moment du temps, "clac" (une pièce qui tape), "eau", "alarme", "assiette", "impact", "pose", "tic", "note", "valide", "alerte" ; ou [["clac", 0], ["clac", 0.35]] pour le caler en secondes après le mot.
 Dans `dit`, écris les nombres en lettres (« trois », « dix heures »), pas de sigle imprononçable, pas d'emoji.
 
 # Les scènes en 3D : à prendre d'abord

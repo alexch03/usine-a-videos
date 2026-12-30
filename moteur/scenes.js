@@ -180,12 +180,16 @@ graphique: { geste: 'monte', dessin(t, s) {
   if (s.source) legende((FILM && FILM.langue == 'en' ? 'source: ' : 'source : ') + s.source, 1490, c, s.q[0] + .6, t, 38);
 } },
 saisie: { geste: 'monte', dessin(t, s) {
-  // une seule ligne à remplir : le sujet s'écrit tout seul, le bouton s'enfonce
-  const c = decor(s.fond || 'papier'), u = t - s.q[0], e = ressort(u), x = s.champ || '', n = Math.max(0, Math.floor((u - .25) / (.5 * s.d) * x.length)), appui = u > .82 * s.d;
+  // une case à remplir : le sujet s'écrit tout seul, sur deux lignes s'il est long ; le bouton s'enfonce et se remplit
+  const c = decor(s.fond || 'papier'), e = ressort(t - s.q[0]), [a, b, p] = frappe(s), L = lignes(s.champ || '', 62, 780, 700), h = 146 + 84 * L.length, bas = 785 + h, appui = t > p;
+  let n = Math.max(0, Math.floor((t - a) / (b - a) * L.join(' ').length));
   titre(s.temps[0].ecrit, 420, 170, c, s.q[0], t);
-  carte(540, 900, 920 * e, 230 * e, BLANC, 40); R(80, 785, 920 * e, 230 * e, 40, null, ACCENT, 9);
-  if (e > .8) { const k = T(x.slice(0, n), 130, 922, 62, ENCRE, { w: 700, max: 820 }); if (n < x.length || u % .5 < .25) { ctx.fillStyle = ENCRE; ctx.fillRect(138 + k, 862, 6, 78) } }
-  zoom(540, 1160, ressort(u - .15) * (appui ? .93 : 1), () => { R(80, 1070, 920, 180, 90, appui ? ENCRE : ACCENT); T(s.bouton || (FILM && FILM.langue == 'en' ? 'Create the video' : 'Créer la vidéo'), 540, 1184, 70, appui ? ACCENT_CLAIR : SUR_ACCENT, { w: 800, a: 'center' }) });
+  carte(540, 785 + h / 2, 920 * e, h * e, BLANC, 40); R(80, 785, 920 * e, h * e, 40, null, ACCENT, 9);
+  if (e > .8) for (let i = 0; i < L.length && n >= 0; i++) { const k = T(L[i].slice(0, n), 130, 922 + i * 84, 62, ENCRE, { w: 700, max: 820 }), ici = n < L[i].length || i == L.length - 1; if (ici && (t < b || t % .5 < .25)) { ctx.fillStyle = ENCRE; ctx.fillRect(138 + k, 862 + i * 84, 6, 78) } n -= L[i].length + 1; if (ici) break }
+  zoom(540, bas + 145, ressort(t - s.q[0] - .15) * (appui ? .93 : 1), () => {
+    R(80, bas + 55, 920, 180, 90, appui ? ENCRE : ACCENT);
+    if (appui) { ctx.save(); ctx.beginPath(); ctx.roundRect(80, bas + 55, 920, 180, 90); ctx.clip(); ctx.globalAlpha *= .4; ctx.fillStyle = ACCENT; ctx.fillRect(80, bas + 55, 920 * doux((t - p) / Math.max(.4, s.b - p - .1)), 180); ctx.restore() }
+    T(s.bouton || (FILM && FILM.langue == 'en' ? 'Create the video' : 'Créer la vidéo'), 540, bas + 169, 70, appui ? ACCENT_CLAIR : SUR_ACCENT, { w: 800, a: 'center' }) });
 } },
 script: { geste: 'pop', dessin(t, s) {
   // le texte se pose ligne par ligne
@@ -209,12 +213,14 @@ appel: { geste: 'monte', dessin(t, s) {
   poussiere(t, 1);
 } },
 };
+// « saisie » : quand on commence à taper, quand la phrase est écrite, quand le bouton s'enfonce. Un 2e et un 3e temps (« sur » un mot de la voix) le disent ; sans eux, une part de la scène.
+const frappe = s => { const a = s.q[1] ?? s.q[0] + .25, p = s.q[2] ?? s.q[0] + .82 * s.d; return [a, s.q[1] === undefined ? a + .5 * s.d : Math.max(a + .3, p - .3), p] };
 // les bruits de chaque scène, aux mêmes instants que l'image : [bruit, instant, force]
 const serie = (n, b, t, p, v) => Array.from({ length: n }, (_, i) => [b, t + i * p, v]);
 const BRUITS = {
   contraste: s => [['cran', s.q[1], 1], ['ouvre', s.q[0], 1]], planche: s => serie(12, 'tic', s.q[0] + .12, .055, .7), ambiance: s => serie(5, 'pose', s.q[0] + .1, .11, .7), mouvement: s => serie(4, 'tic', s.q[0] + .15, .2, .6),
   controle: s => [['alerte', s.q[0] + .2 * s.d, 1], ['valide', s.q[0] + .55 * s.d, 1]], dossiers: s => [...serie(s.etages.length, 'pose', s.q[0] + .12, .13, .8), ...(s.q[1] ? serie(6, 'tic', s.q[1] + .2, .1, .6) : [])],
-  saisie: s => [...serie(Math.min(16, (s.champ || '').length), 'tic', s.q[0] + .25, .5 * s.d / Math.max(1, Math.min(16, (s.champ || '').length)), .6), ['valide', s.q[0] + .82 * s.d, 1]], script: s => serie((s.lignes || []).length, 'pose', s.q[0] + .05, .1, .6), onde: s => [['ouvre', s.q[0], .8]],
+  saisie: s => { const [a, b, p] = frappe(s), n = Math.max(1, Math.min(16, (s.champ || '').length)); return [...serie(n, 'tic', a, (b - a) / n, .6), ['valide', p, 1]] }, script: s => serie((s.lignes || []).length, 'pose', s.q[0] + .05, .1, .6), onde: s => [['ouvre', s.q[0], .8]],
   liste: s => s.q.slice(1).map(q => ['pose', q, 1]), chiffre: s => [...serie(14, 'tic', s.q[0] + .05, .07, .5), ['valide', s.q[0] + 1.1, .8]], messages: s => s.q.map(q => ['note', q, .8]), comparaison: s => [['cran', s.q[1], .9]], graphique: s => serie((s.barres || []).length, 'pose', s.q[0] + .25, .14, .8), ecran: s => [['ouvre', s.q[0], .9]],
   couleurs: s => [['ferme', s.q[0] + .35, 1], ...(s.q[1] ? serie(6, 'note', s.q[1] + .1, .09, .85) : [])], appel: s => [...serie((s.mot || '').length + 1, 'tic', s.q[0] + .62, .055, .8), ['valide', s.q[0] + 1.2, 1]],
 };
