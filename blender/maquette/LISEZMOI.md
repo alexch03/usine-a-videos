@@ -35,11 +35,11 @@ python coller.py ma-video.mp4 "r_{p}/vue" "fin-{p}.mp4" coiffeur,garage --ips 16
 ## Les phrases qui ont servi
 **La photo** (elles sont en anglais, l'IA les suit mieux) :
 
-> Turn this rough 3D blockout into a real photograph, a still from a high-budget film shot on 35mm. Keep exactly the same camera, framing, layout and position of every object. The white figure is a real astronaut in a worn white fabric space suit with creases, dirt and stitching, a backpack, a scratched helmet with a gold mirrored visor. He is a hairdresser, holding a hair dryer and a comb. The animal sitting in the barber chair is a real huge male lion with a thick, real, voluminous brown mane, wearing a white barber cape. The room is an old barber shop: aged plaster walls, worn checkered tiles, mirrors with vintage light bulbs. Moody cinematic light, deep shadows, slight haze, film grain, no text, no logo.
+> Turn this rough 3D blockout into a real photograph, a still from a high-budget film shot on 35mm. Keep exactly the same camera, framing, layout and position of every object. The white figure is a real astronaut in a worn white fabric space suit with creases, dirt and stitching, a backpack, a scratched helmet with a gold mirrored visor. He is a hairdresser, holding a hair dryer and a comb. The animal sitting in the barber chair is a real huge male lion with a huge, round, bushy brown mane that fills the whole big brown ball around its head, real fur, calm amber eyes, wearing a white barber cape, its real paws sticking out below. Tufts of cut brown hair on the floor. The room is an old barber shop: aged cream plaster walls, dark red side wall, worn checkered tiles, mirrors with vintage light bulbs, a long shelf of real glass bottles and brushes, a red leather and chrome barber chair. Moody cinematic light, deep shadows, slight haze, film grain, no text, no logo.
 
 **Le film** :
 
-> Cinematic tracking shot, the camera glides steadily to the right. The camera first glides past a worn red brick wall lit by a warm street light, then enters the room, and ends behind another worn red brick wall. Inside an old barber shop with bulb mirrors, a real huge male lion with a thick brown mane sits in a red barber chair wearing a white cape, blinking and slowly turning its head. A real astronaut in a worn white fabric space suit with a gold mirrored visor blow-dries the lion's mane with a hair dryer and combs it, then turns his helmet toward the camera. Tufts of cut hair on the checkered floor. Photorealistic live-action film, 35mm lens, real textures, soft cinematic light, slight haze, film grain, natural smooth motion.
+> Cinematic tracking shot, the camera glides steadily to the right. The camera first glides past a worn red brick wall lit by a warm street light, then enters the room, and ends behind another worn red brick wall. Inside an old barber shop with bulb mirrors, a real huge male lion with a huge, round, bushy brown mane sits in a red barber chair wearing a white cape, blinking and slowly turning its head. A real astronaut in a worn white fabric space suit with a gold mirrored visor blow-dries the lion's mane with a hair dryer and combs it, then turns his helmet toward the camera. Tufts of cut hair on the checkered floor. Photorealistic live-action film, 35mm lens, real textures, soft cinematic light, slight haze, film grain, natural smooth motion.
 
 ## Faire la vôtre avec Claude
 Ouvrez ce dossier dans Claude Code et écrivez :
@@ -48,7 +48,9 @@ Ouvrez ce dossier dans Claude Code et écrivez :
 
 ## Ce qu'on a appris en la faisant
 - Décrivez aussi le mur du début et de la fin. Sans cette phrase, l'IA peint une deuxième pièce sur le mur (on l'a vu en essayant).
+- Dans la phrase de la photo, nommez chaque chose qu'on voit, même par terre et au fond. Ce qui n'est pas nommé reste en plastique, et le film le garde.
 - L'IA prend la maquette au mot. Une fleur en boules donne des ballons : si la photo en garde, repassez-la une deuxième fois en disant ce que chaque boule doit devenir.
+- La photo doit remplir toute la forme de la maquette. Une crinière plus petite que sa boule, et l'IA comble le vide avec n'importe quoi : dites « that fills the whole big brown ball ».
 - La photo et la maquette doivent montrer le même geste. Une pelle tenue droite dans l'une et couchée dans l'autre, et le film hésite.
 - Rien de trop fin : une tige, un manche trop mince disparaissent dans la profondeur.
 - Dites « a real polar bear with thick white fur », pas « a polar bear ». Sinon il reste un peu jouet.

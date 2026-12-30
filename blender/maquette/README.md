@@ -41,7 +41,9 @@ Open this folder in Claude Code and write:
 
 ## What we learned making it
 - Describe the wall at the start and at the end too. Without that sentence, the AI paints a second room on the wall (we saw it while testing).
+- In the photo prompt, name everything you can see, even on the floor and in the background. Whatever is not named stays plastic, and the film keeps it.
 - The AI takes the blockout literally. Flowers made of balls become balloons: if the photo still has some, run it a second time and say what each ball must become.
+- The photo must fill the whole shape of the blockout. If the mane is smaller than its ball, the AI fills the gap with anything: say “that fills the whole big brown ball”.
 - The photo and the blockout must show the same gesture, or the film hesitates.
 - Nothing too thin: a stem or a handle vanishes in the depth.
 - Say “a real polar bear with thick white fur”, not “a polar bear”. Otherwise it stays a bit of a toy.
