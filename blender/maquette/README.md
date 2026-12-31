@@ -1,6 +1,6 @@
 # From 3D blockout to film
 
-A rough blockout made of balls, boxes and free 3D objects, then a video AI repaints every frame on top of it, sound included. The camera, the gestures and the staging come from the blockout; the materials and the light come from the AI. This is the method behind the “3D blockout / The film” video by kibernai.ch.
+A rough blockout made of balls, boxes and free 3D objects, then a video AI repaints every frame on top of it. The camera, the gestures and the staging come from the blockout; the materials and the light come from the AI. This is the method behind the “3D blockout / The film” video by kibernai.ch.
 
 ## What you need
 - **Blender** (free) for the blockout. No special graphics card. Nobody opens Blender by hand: Claude writes the file, one command runs it.
@@ -17,19 +17,19 @@ ffmpeg -framerate 24 -i r_coiffeur/fond/%04d.png -crf 8 -pix_fmt yuv420p coiffeu
 
 python film.py photo r_coiffeur/vue/0060.png coiffeur.png "Turn this rough 3D blockout into a real photograph…"
 python film.py vrai  coiffeur.png coiffeur-vraie.png "Candid 35mm film still from a gritty live-action movie…"
-python film.py film  coiffeur-fond.mp4 film-coiffeur.mp4 "integrated_multimodal_description: [Shot 1]…" --cle 60 coiffeur-vraie.png --cle 0 brique.jpg --cle 123 brique.jpg
+python film.py film  coiffeur-fond.mp4 film-coiffeur.mp4 "Gritty live-action 35mm film footage…" --modele coiffeur-vraie.png --image 60 --cle 0 brique.jpg --cle 123 brique.jpg
 ```
 
 1. **The colour blockout** (`vue`): what you show, and what gives the photo.
 2. **The depth** (`fond`): near is white, far is black. This is what the AI follows.
 3. **One photo, in two passes**: ONE frame of the blockout becomes a real photograph. `photo` keeps the staging to the pixel, but it still smells of computer graphics. `vrai` repaints it halfway (0.45) and brings the dirt, the mess and the light of a real place. Pick the frame where everybody is visible, and look at it closely: the whole film will look like it.
-4. **The film**: 124 frames, 5 seconds at 24 per second, with the sound of the scene. `--cle` gives a frame number and the photo that takes its place: the AI keeps it and paints the others around it. `brique.jpg` is a photo of a wall: the same at the start and at the end of every room, so the join never shows.
-5. **The finish**, if you want it larger: `python film.py finir film-coiffeur.mp4 fin-coiffeur.mp4`. A third larger and sharper, the sound stays; in exchange, fabric and skin get a little smoother. Any larger and a 16 GB card runs out of memory. Our video does without it.
+4. **The film**: 124 frames, 5 seconds at 24 per second, silent (the model is Wan 2.2, free to use anywhere, selling included: Apache 2.0 licence). `--modele` gives the photo the whole film must look like, and `--image` the number of the frame it comes from: the film gets the photo's colours back. `--cle` puts a picture at an exact frame. `brique.jpg` is a photo of a wall: the same at the start and at the end of every room, so the join never shows.
+5. **The finish**: `python film.py finir film-coiffeur.mp4 fin-coiffeur.mp4`. From 832 to 1408 pixels wide, with real detail. Any larger and a 16 GB card runs out of memory.
 
 Once you have two rooms or more, a single tracking shot goes through all of them, and the video loops. The words are painted on the walls:
 
 ```
-python coller.py my-video.mp4 "r_{p}/vue" "film-{p}.mp4" coiffeur,garage --ips 24 --mur-haut platre.jpg --mur-bas brique.jpg --murs "Nobody|filmed this.//An AI|repainted it." --texte-haut "The 3D blockout" --texte-bas "The film"
+python coller.py my-video.mp4 "r_{p}/vue" "fin-{p}.mp4" coiffeur,garage --ips 24 --mur-haut platre.jpg --mur-bas brique.jpg --murs "Nobody|filmed this.//An AI|repainted it." --texte-haut "The 3D blockout" --texte-bas "The film"
 ```
 
 ## Without writing a line of code
@@ -41,12 +41,12 @@ blender -b --factory-startup --python pieces.py -- idees/dentiste.json r_dentist
 python idee.py phrases idees/dentiste.json
 ```
 
-The last line writes the `photo`, `vrai` and `film` prompts for that room, ready for steps 3 and 4. 38 animals, on four legs or standing like a person; the list is at the top of `idee.py`. We filmed the crocodile and the gorilla; the giraffe and the zebra are only drawn.
+The last line writes the `photo`, `vrai` and `film` prompts for that room, ready for steps 3 and 4. 38 animals, on four legs or standing like a person; the list is at the top of `idee.py`.
 
-**The sound**, once the rooms are joined: each film's noises in their place, your voice on the walls, your music underneath.
+**The sound**, once the rooms are joined: your voice on the walls, your music underneath. If you add noises to your films, they land in their place.
 
 ```
-python son.py my-video.mp4 final.mp4 --films film-coiffeur.mp4,film-garage.mp4 --voix wall1.wav,wall2.wav --musique my-music.mp3
+python son.py my-video.mp4 final.mp4 --films fin-coiffeur.mp4,fin-garage.mp4 --voix wall1.wav,wall2.wav --musique my-music.mp3
 ```
 
 Leave out `--musique` for Instagram, which adds its own.
@@ -64,7 +64,7 @@ Open this folder in Claude Code and write:
 - The AI takes the blockout literally. Flowers made of balls become balloons: if the photo still has some, run it a second time and say what each ball must become.
 - The photo must fill the whole shape of the blockout. If the mane is smaller than its ball, the AI fills the gap with anything: say “that fills the whole big brown ball”.
 - The photo and the blockout must show the same gesture, or the film hesitates.
-- Whatever the photo invents stays in the film. Our garage got a table the blockout never had: we had it removed from the photo, and named in the film prompt what comes later in the shot (a broom, a blue drum).
+- The photo always invents a little. Placed as it is in the middle of the film (`--cle 64 photo.png`), it made a pile of sacks the blockout never had pop in and out. Used as a model (`--modele`), the film follows the blockout and nothing jumps.
 - `vrai` above 0.5 changes the set: at 0.6, an extra armchair showed up.
 - The AI puts a US flag on the astronaut whenever it can. A patch of your own, placed in the blockout and named in the prompt, fixes it almost every time.
 - Nothing too thin: a stem or a handle vanishes in the depth.

@@ -1,4 +1,4 @@
-"""Le son : les bruits de chaque film à sa place, la voix sur les murs, votre musique dessous si vous en donnez une.
+"""Le son : la voix sur les murs, les bruits de chaque film à sa place s'il en a, votre musique dessous si vous en donnez une.
    son.py <muet.mp4> <sortie.mp4> --films a.mp4,b.mp4,… [--voix un.wav,deux.wav,…] [--musique fichier.mp3] [--des 4.83] [--depart 72]
    Une voix par mur, dans l'ordre ; un nom vide laisse le mur muet. Sans --musique : pour Instagram, qui ajoute la sienne (deux musiques à la fois, ça jure)."""
 import subprocess as sp, sys, numpy as np
@@ -13,7 +13,9 @@ def pose(y, x, t, k, a=.012, b=.06):
         s = int(u * SR); g, e = max(0, s), min(n, s + len(x))
         if e > g: y[g:e] += x[g - s:e - s]
 rms = lambda x: float(np.sqrt((x ** 2).mean())) + 1e-9; amb, voix, mus = (np.zeros((n, 2), np.float32) for _ in range(3)); m = opt("--musique", "")
-for i, f in enumerate(opt("--films", "").split(",")): x = lit(f); pose(amb, x, PAS * i - DEC - DEB, min(4, .05 / rms(x)), .5, .5)
+muets = lambda f: not sp.run(["ffprobe", "-v", "error", "-select_streams", "a", "-show_entries", "stream=index", "-of", "csv=p=0", f], capture_output=True, text=True).stdout.strip()
+for i, f in enumerate(opt("--films", "").split(",")):
+    if f and not muets(f): x = lit(f); pose(amb, x, PAS * i - DEC - DEB, min(4, .05 / rms(x)), .5, .5)
 for i, f in enumerate(opt("--voix", "").split(",")):
     if f: x = lit(f); pose(voix, x, PAS * i + max(.3, (PAS - len(x) / SR) * .12), .13 / rms(x[np.abs(x).max(1) > .02]))
 if m:
