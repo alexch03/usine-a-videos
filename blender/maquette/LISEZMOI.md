@@ -76,6 +76,7 @@ Ouvrez ce dossier dans Claude Code et écrivez :
 - L'IA prend la maquette au mot. Une fleur en boules donne des ballons : si la photo en garde, repassez-la une deuxième fois en disant ce que chaque boule doit devenir.
 - La photo doit remplir toute la forme de la maquette. Une crinière plus petite que sa boule, et l'IA comble le vide avec n'importe quoi : dites « that fills the whole big brown ball ».
 - La photo et la maquette doivent montrer le même geste. Une pelle tenue droite dans l'une et couchée dans l'autre, et le film hésite.
+- Une profondeur trop nette se voit : là où la cape coupait la crinière, l'IA traçait un trait à travers le lion. `film.py` l'adoucit d'abord, et `--force 0.9` laisse un peu de liberté : le poil, les plumes et le tissu deviennent vrais.
 - La photo invente toujours un peu. Posée telle quelle au milieu du film (`--cle 64 photo.png`), elle a fait apparaître puis disparaître d'un coup une pile de sacs que la maquette n'avait pas. En modèle (`--modele`), le film suit la maquette et rien ne saute.
 - `vrai` au-delà de 0.5 change le décor : à 0.6, un fauteuil de plus est apparu.
 - L'IA met un drapeau américain sur l'astronaute dès qu'elle peut. Un écusson à vous, posé dans la maquette et nommé dans la phrase, règle ça presque à chaque fois.

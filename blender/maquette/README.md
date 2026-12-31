@@ -64,6 +64,7 @@ Open this folder in Claude Code and write:
 - The AI takes the blockout literally. Flowers made of balls become balloons: if the photo still has some, run it a second time and say what each ball must become.
 - The photo must fill the whole shape of the blockout. If the mane is smaller than its ball, the AI fills the gap with anything: say “that fills the whole big brown ball”.
 - The photo and the blockout must show the same gesture, or the film hesitates.
+- A depth map that is too sharp shows: where the cape cut the mane, the AI drew a line across the lion. `film.py` softens it first, and `--force 0.9` leaves some freedom: fur, feathers and cloth turn real.
 - The photo always invents a little. Placed as it is in the middle of the film (`--cle 64 photo.png`), it made a pile of sacks the blockout never had pop in and out. Used as a model (`--modele`), the film follows the blockout and nothing jumps.
 - `vrai` above 0.5 changes the set: at 0.6, an extra armchair showed up.
 - The AI puts a US flag on the astronaut whenever it can. A patch of your own, placed in the blockout and named in the prompt, fixes it almost every time.

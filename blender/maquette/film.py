@@ -3,7 +3,7 @@
    python film.py modeles                                          ce qu'il faut télécharger, et où le ranger
    python film.py photo  <image de la maquette> <photo.png> "ce qu'on doit voir" [--graine 11]           la mise en place exacte, en vraie matière
    python film.py vrai   <photo.png> <vraie.png> "la même scène, décrite comme une photo" [--part 0.45]  la lumière, la saleté, le désordre d'un vrai lieu
-   python film.py film   <profondeur.mp4> <film.mp4> "ce qui se passe" --modele <vraie.png> --image <son n°> [--cle 0 <mur.jpg> --cle 123 <mur.jpg>] [--graine 21] [--force 1.0]
+   python film.py film   <profondeur.mp4> <film.mp4> "ce qui se passe" --modele <vraie.png> --image <son n°> [--cle 0 <mur.jpg> --cle 123 <mur.jpg>] [--graine 21] [--force 0.9]
    python film.py finir  <film.mp4> <grand.mp4>                     presque deux fois plus grand (1408 × 1056) et plus net
 
    ComfyUI ailleurs que sur cet ordinateur : COMFYUI=http://adresse:8188"""
@@ -41,9 +41,9 @@ def photo(image, texte, graine):
 def vrai(image, texte, part, graine, w=1344, h=1008):          # au-delà de 0.5, l'IA change le décor et ajoute des meubles que la maquette n'a pas
     return {"u": N("UNETLoader", unet_name=nom("vrai", 0), weight_dtype="default"), "d": N("ModelSamplingAuraFlow", model=["u", 0], shift=3.0), "c": N("CLIPLoader", clip_name=nom("vrai", 1), type="lumina2", device="default"), "v": N("VAELoader", vae_name=nom("vrai", 2)), "i": N("LoadImage", image=image), "r": N("ImageScale", image=["i", 0], upscale_method="lanczos", width=w, height=h, crop="center"), "e": N("VAEEncode", pixels=["r", 0], vae=["v", 0]),
         "p": N("CLIPTextEncode", clip=["c", 0], text=texte), "x": N("ConditioningZeroOut", conditioning=["p", 0]), "k": N("KSampler", model=["d", 0], positive=["p", 0], negative=["x", 0], latent_image=["e", 0], seed=graine, steps=10, cfg=1.0, sampler_name="euler", scheduler="simple", denoise=part), "o": N("VAEDecode", samples=["k", 0], vae=["v", 0]), "s": N("SaveImage", images=["o", 0], filename_prefix="maquette/vraie")}
-def film(guide, modele, image, cles, texte, graine, force=1.0, n=124, w=832, h=624):          # n : les images de la maquette, 24 par seconde. Wan compte 4 par 4, plus une : on lui en donne 125, la dernière est jetée
+def film(guide, modele, image, cles, texte, graine, force=0.9, n=124, w=832, h=624):          # la profondeur est adoucie (ImageBlur) : nette, l'IA suit le bord des formes de la maquette, et un trait traverse la crinière du lion. n : les images de la maquette, 24 par seconde. Wan compte 4 par 4, plus une : on lui en donne 125, la dernière est jetée
     non = "blurry, low quality, jpeg artifacts, oversaturated, still image, grey flat shading, wireframe, 3d render, 3d placeholder shapes, plastic, toy, cartoon, subtitles, text, watermark, logo, deformed, extra limbs"
-    m = (n + 2) // 4 * 4 + 1; g = {"5": N("CLIPLoader", clip_name=nom("film", 4), type="wan", device="default"), "6": N("VAELoader", vae_name=nom("film", 5)), "7": N("CLIPTextEncode", clip=["5", 0], text=texte), "8": N("CLIPTextEncode", clip=["5", 0], text=non), "9": N("LoadVideo", file=guide), "gv": N("GetVideoComponents", video=["9", 0]), "g": N("ImageScale", image=["gv", 0], upscale_method="bilinear", width=w, height=h, crop="disabled"),
+    m = (n + 2) // 4 * 4 + 1; g = {"5": N("CLIPLoader", clip_name=nom("film", 4), type="wan", device="default"), "6": N("VAELoader", vae_name=nom("film", 5)), "7": N("CLIPTextEncode", clip=["5", 0], text=texte), "8": N("CLIPTextEncode", clip=["5", 0], text=non), "9": N("LoadVideo", file=guide), "gv": N("GetVideoComponents", video=["9", 0]), "g0": N("ImageScale", image=["gv", 0], upscale_method="bilinear", width=w, height=h, crop="disabled"), "g": N("ImageBlur", image=["g0", 0], blur_radius=17, sigma=5.7),
          "m1": N("SolidMask", value=1.0, width=w, height=h), "m0": N("SolidMask", value=0.0, width=w, height=h), "n1": N("MaskToImage", mask=["m1", 0]), "n0": N("MaskToImage", mask=["m0", 0])}
     vite = VITE in demande("/object_info/ModelAttentionBackend").decode()          # un calcul plus rapide, dans les ComfyUI récents
     for q, (p, l) in (("h", (0, 2)), ("b", (1, 3))): g |= {q + "1": N("UNETLoader", unet_name=nom("film", p), weight_dtype="default"), q + "2": N("LoraLoaderModelOnly", model=[q + "1", 0], lora_name=nom("film", l), strength_model=1.0), q + "4": N("ModelAttentionBackend", model=[q + "2", 0], attention=VITE), q + "3": N("ModelSamplingSD3", model=[q + ("4" if vite else "2"), 0], shift=5.0)}
@@ -71,6 +71,6 @@ def finir(f):
 if A[:1] == ["modeles"]: [print(f"\n{e} :\n" + "\n".join(f"  ComfyUI/models/{d}/   {u}" for d, u in L)) for e, L in MODELES.items()]
 elif A[:1] == ["photo"] and len(A) > 3: fais(photo(envoie(A[1]), A[3], opt("--graine", 11)), A[2])
 elif A[:1] == ["vrai"] and len(A) > 3: fais(vrai(envoie(A[1]), A[3], opt("--part", 0.45), opt("--graine", 5)), A[2])
-elif A[:1] == ["film"] and len(A) > 3 and "--modele" in A: fais(film(envoie(A[1]), envoie(opt("--modele", "")), opt("--image", 62), [(int(A[i + 1]), envoie(A[i + 2])) for i, a in enumerate(A) if a == "--cle"], A[3], opt("--graine", 21), opt("--force", 1.0)), A[2])
+elif A[:1] == ["film"] and len(A) > 3 and "--modele" in A: fais(film(envoie(A[1]), envoie(opt("--modele", "")), opt("--image", 62), [(int(A[i + 1]), envoie(A[i + 2])) for i, a in enumerate(A) if a == "--cle"], A[3], opt("--graine", 21), opt("--force", 0.9)), A[2])
 elif A[:1] == ["finir"] and len(A) > 2: fais(finir(envoie(A[1])), A[2])
 else: print(__doc__)
