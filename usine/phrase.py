@@ -105,7 +105,7 @@ def mise(geste, V, L, lg):
     for g in M[1:]:          # deux pièces à la même hauteur : la plus grande garde son étiquette, les deux se touchaient
         if L[-1]["e"] - g["e"] > trop: L.append(g)
         elif g["t"] > L[-1]["t"]: L[-1] = g
-    return dict(type="eclate", objet=o, une_a_une=True, temps=[dict(ecrit=le(o, lg))] + [dict(ecrit=g["m"], piece=g["n"][0]) for g in (L if len(L) > 1 else M)])
+    return dict(type="eclate", objet=o, une_a_une=True, entier=False, temps=[dict(ecrit=le(o, lg))] + [dict(ecrit=g["m"], piece=g["n"][0]) for g in (L if len(L) > 1 else M)])
 
 
 EXEMPLES = dict(fr=["Ouvre un burger, couche par couche", "Construis-moi une petite maison", "Change un chat en dinosaure", "Démonte une guitare, pièce par pièce", "Mets des sushis en orbite autour d'un robot", "Fais-moi entrer dans cette montre", "Change un téléphone en rose", "Construis-moi la tour Eiffel", "Ouvre la Terre, jusqu'au noyau", "Démonte un vélo", "Change une pièce d'or en fusée", "Ouvre un tacos, couche par couche"],

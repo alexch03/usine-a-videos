@@ -1,0 +1,2 @@
+Objets 3D de Poly Haven (https://polyhaven.com), domaine public (CC0). Les images de matière sont réduites à 32 points : la maquette n'en garde que la couleur moyenne.
+3D objects from Poly Haven (https://polyhaven.com), public domain (CC0). Textures are shrunk to 32 px: the blockout only uses their average colour.

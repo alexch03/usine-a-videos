@@ -1,10 +1,10 @@
 # Une maquette 3D devient un film
 
-Une maquette grossière en boules et en boîtes, puis une IA vidéo repeint chaque image par-dessus. La caméra, les gestes et les places viennent de la maquette ; les matières et la lumière viennent de l'IA. C'est la méthode de la vidéo « La maquette 3D / Le film » de kibernai.ch.
+Une maquette grossière en boules, en boîtes et en objets 3D libres, puis une IA vidéo repeint chaque image par-dessus, avec le son. La caméra, les gestes et les places viennent de la maquette ; les matières et la lumière viennent de l'IA. C'est la méthode de la vidéo « La maquette 3D / Le film » de kibernai.ch.
 
 ## Ce qu'il faut
 - **Blender** (gratuit) pour la maquette. Aucune carte graphique spéciale. Personne n'ouvre Blender à la main : Claude écrit le fichier, une commande le lance.
-- **ComfyUI** (gratuit) et une **carte graphique de 16 Go** pour le film. Les modèles sont gratuits, environ 80 Go à télécharger une fois : `python film.py modeles` donne la liste et l'endroit où les ranger. Ce qui ne tient pas dans la carte va dans la mémoire de l'ordinateur : le nôtre a 128 Go, nous n'avons pas essayé avec moins. Un ComfyUI loué en ligne convient aussi : mettez son adresse dans `COMFYUI`.
+- **ComfyUI** (gratuit) et une **carte graphique de 16 Go** pour le film. Les modèles sont gratuits, environ 100 Go à télécharger une fois : `python film.py modeles` donne la liste et l'endroit où les ranger. Ce qui ne tient pas dans la carte va dans la mémoire de l'ordinateur : le nôtre a 128 Go, nous n'avons pas essayé avec moins. Un ComfyUI loué en ligne convient aussi : mettez son adresse dans `COMFYUI`.
 - **Python**, avec `pip install pillow numpy`, et **ffmpeg** pour coller les pièces.
 
 ## Les cinq gestes
@@ -13,33 +13,39 @@ Dans ce dossier. `blender` est le chemin de votre Blender 5.
 ```
 blender -b --factory-startup --python pieces.py -- coiffeur r_coiffeur/vue vue toutes
 blender -b --factory-startup --python pieces.py -- coiffeur r_coiffeur/fond fond toutes
-ffmpeg -framerate 16 -i r_coiffeur/fond/%04d.png -crf 10 -pix_fmt yuv420p coiffeur-fond.mp4
+ffmpeg -framerate 24 -i r_coiffeur/fond/%04d.png -crf 8 -pix_fmt yuv420p coiffeur-fond.mp4
 
-python film.py photo r_coiffeur/vue/0046.png coiffeur.png "Turn this rough 3D blockout into a real photograph…"
-python film.py film  coiffeur-fond.mp4 coiffeur.png film-coiffeur.mp4 "Cinematic tracking shot…" --cle 46
-python film.py finir film-coiffeur.mp4 fin-coiffeur.mp4
+python film.py photo r_coiffeur/vue/0060.png coiffeur.png "Turn this rough 3D blockout into a real photograph…"
+python film.py vrai  coiffeur.png coiffeur-vraie.png "Candid 35mm film still from a gritty live-action movie…"
+python film.py film  coiffeur-fond.mp4 film-coiffeur.mp4 "integrated_multimodal_description: [Shot 1]…" --cle 60 coiffeur-vraie.png --cle 0 brique.jpg --cle 123 brique.jpg
 ```
 
 1. **La maquette en couleurs** (`vue`) : ce qu'on montre, et ce qui donne la photo.
 2. **La profondeur** (`fond`) : proche en blanc, loin en noir. C'est elle que l'IA suit.
-3. **Une photo** : UNE image de la maquette devient une vraie photo. Prenez celle où l'on voit tout le monde. Regardez-la bien : tout le film lui ressemblera.
-4. **Le film** : 81 images, 5 secondes. `--cle` est le numéro de l'image devenue photo : l'IA la garde et peint les 80 autres autour.
-5. **La finition** : deux fois plus grand, avec de vrais détails.
+3. **Une photo, en deux passes** : UNE image de la maquette devient une vraie photo. `photo` garde la mise en place au millimètre, mais ça sent encore l'image de synthèse. `vrai` repasse dessus à moitié (0.45) et amène la saleté, le désordre et la lumière d'un vrai lieu. Prenez l'image où l'on voit tout le monde, et regardez-la bien : tout le film lui ressemblera.
+4. **Le film** : 124 images, 5 secondes à 24 par seconde, avec le bruit de la scène. `--cle` donne le numéro d'une image et la photo qui prend sa place : l'IA la garde et peint les autres autour. `brique.jpg` est une photo de mur : la même au début et à la fin de chaque pièce, pour que le raccord ne se voie pas.
+5. **La finition**, si vous voulez plus grand : `python film.py finir film-coiffeur.mp4 fin-coiffeur.mp4`. Un tiers plus grand et plus net, le son reste ; en échange, le tissu et la peau sont un peu lissés. Au-delà, une carte de 16 Go n'a plus assez de mémoire. Notre vidéo s'en passe.
 
 Quand vous avez deux pièces ou plus, un seul travelling les traverse toutes, et la vidéo tourne en boucle. Les mots sont peints sur les murs :
 
 ```
-python coller.py ma-video.mp4 "r_{p}/vue" "fin-{p}.mp4" coiffeur,garage --ips 16 --mur-haut platre.jpg --mur-bas brique.jpg --murs "Personne n’a|filmé ça.//Une IA l’a|repeinte." --texte-haut "La maquette 3D" --texte-bas "Le film"
+python coller.py ma-video.mp4 "r_{p}/vue" "film-{p}.mp4" coiffeur,garage --ips 24 --mur-haut platre.jpg --mur-bas brique.jpg --murs "Personne n’a|filmé ça.//Une IA l’a|repeinte." --texte-haut "La maquette 3D" --texte-bas "Le film"
 ```
 
 ## Les phrases qui ont servi
 **La photo** (elles sont en anglais, l'IA les suit mieux) :
 
-> Turn this rough 3D blockout into a real photograph, a still from a high-budget film shot on 35mm. Keep exactly the same camera, framing, layout and position of every object. The white figure is a real astronaut in a worn white fabric space suit with creases, dirt and stitching, a backpack, a scratched helmet with a gold mirrored visor. He is a hairdresser, holding a hair dryer and a comb. The animal sitting in the barber chair is a real huge male lion with a huge, round, bushy brown mane that fills the whole big brown ball around its head, real fur, calm amber eyes, wearing a white barber cape, its real paws sticking out below. Tufts of cut brown hair on the floor. The room is an old barber shop: aged cream plaster walls, dark red side wall, worn checkered tiles, mirrors with vintage light bulbs, a long shelf of real glass bottles and brushes, a red leather and chrome barber chair. Moody cinematic light, deep shadows, slight haze, film grain, no text, no logo.
+> Turn this rough 3D blockout into a real photograph, a still from a live-action film shot on 35mm. Keep exactly the same camera, framing, layout, pose and position of every object. The white figure is a real astronaut in a used white fabric space suit with creases, dirt and stitching, a backpack, a scratched helmet with a gold mirrored visor. The only marking on the suit is one small plain round yellow patch on the sleeve; there is no flag anywhere, no logo, no text. The creature in the red leather and chrome barber chair is a real huge male lion with a thick brown mane that fills the whole big brown shape around its head, wearing a white cotton cape, his two real furry paws below. The astronaut blow-dries the mane with a hair dryer. Old barber shop: plaster walls, mirrors with warm bulbs, bottles, checkered floor, brown tufts of cut hair.
 
-**Le film** :
+**La vraie photo** :
 
-> Cinematic tracking shot, the camera glides steadily to the right. The camera first glides past a worn red brick wall lit by a warm street light, then enters the room, and ends behind another worn red brick wall. Inside an old barber shop with bulb mirrors, a real huge male lion with a huge, round, bushy brown mane sits in a red barber chair wearing a white cape, blinking and slowly turning its head. A real astronaut in a worn white fabric space suit with a gold mirrored visor blow-dries the lion's mane with a hair dryer and combs it, then turns his helmet toward the camera. Tufts of cut hair on the checkered floor. Photorealistic live-action film, 35mm lens, real textures, soft cinematic light, slight haze, film grain, natural smooth motion.
+> Candid 35mm film still from a gritty live-action movie, Kodak Vision3 500T. Inside a cramped old neighbourhood barber shop at night: a real adult male lion with a thick, slightly tangled brown mane sits in a red leather and chrome barber chair, a creased white cotton cape over his body, his big paws on the footrest. Beside him an astronaut blow-dries the mane. Peeling cream plaster with water stains, mismatched warm bulbs around smudged mirrors, crowded shelf of old bottles, combs, towels, a radio, cables, a calendar, worn scuffed checkered linoleum, brown tufts of cut lion hair on the floor. The astronaut wears a dirty, heavily used white fabric space suit with one small plain round yellow patch on the sleeve, stained knees, scuffed backpack, scratched helmet with a gold mirrored visor reflecting the room. Available light, soft falloff, muted natural colours, lifted shadows, slight haze, imperfect focus, film grain.
+
+**Le film**, dans la forme que ce modèle attend (la scène, puis les bruits, puis la musique) :
+
+> integrated_multimodal_description: [Shot 1] Gritty live-action 35mm film footage, Kodak Vision3 500T, one single continuous smooth sideways tracking shot, the camera glides steadily to the right at eye level at a constant speed. The shot starts on a worn red brick wall, passes its edge into the room, crosses the whole room, and ends behind another worn red brick wall. Inside a cramped old neighbourhood barber shop at night: red leather and chrome barber chairs, mirrors framed with warm bulbs, bottles, peeling cream plaster, worn checkered floor with tufts of cut brown hair. A real adult male lion with a thick tangled brown mane sits in a barber chair under a creased white cotton cape, blinks slowly and turns his head a little. Beside him the astronaut blow-dries the mane with a black hair dryer, the hair waves in the hot air. The astronaut wears a dirty, heavily used white fabric space suit with one small plain round yellow patch on the sleeve, a scuffed backpack and a scratched helmet with a gold mirrored visor reflecting the room. Available practical light, natural colours, soft falloff, visible detail in the shadows, real fur, skin and fabric texture, slight haze, fine film grain. overall_soundscape: A hair dryer blowing, a low lion purr, quiet room tone, no speech. non_diegetic_music: N/A
+
+Les phrases des cinq pièces sont dans [phrases.json](phrases.json).
 
 ## Faire la vôtre avec Claude
 Ouvrez ce dossier dans Claude Code et écrivez :
@@ -52,8 +58,11 @@ Ouvrez ce dossier dans Claude Code et écrivez :
 - L'IA prend la maquette au mot. Une fleur en boules donne des ballons : si la photo en garde, repassez-la une deuxième fois en disant ce que chaque boule doit devenir.
 - La photo doit remplir toute la forme de la maquette. Une crinière plus petite que sa boule, et l'IA comble le vide avec n'importe quoi : dites « that fills the whole big brown ball ».
 - La photo et la maquette doivent montrer le même geste. Une pelle tenue droite dans l'une et couchée dans l'autre, et le film hésite.
+- Ce que la photo invente reste dans le film. Notre garage a reçu une table que la maquette n'avait pas : on l'a fait enlever de la photo, et on a nommé dans la phrase du film ce qui arrive plus loin (un balai, un baril bleu).
+- `vrai` au-delà de 0.5 change le décor : à 0.6, un fauteuil de plus est apparu.
+- L'IA met un drapeau américain sur l'astronaute dès qu'elle peut. Un écusson à vous, posé dans la maquette et nommé dans la phrase, règle ça presque à chaque fois.
 - Rien de trop fin : une tige, un manche trop mince disparaissent dans la profondeur.
 - Dites « a real polar bear with thick white fur », pas « a polar bear ». Sinon il reste un peu jouet.
 - Le mur plein écran entre deux pièces cache le raccord : chaque pièce se calcule seule.
 
-Temps mesurés sur une carte de 16 Go : maquette 2 minutes, photo 1 à 2 minutes, film 1 min 40, finition 2 minutes.
+Temps mesurés sur une carte de 16 Go : `photo` et `vrai` moins d'une minute à deux, le film 4 min 20.

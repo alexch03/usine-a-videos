@@ -126,7 +126,7 @@ photo: { geste: 'calme', dessin(t, s) {
   // votre photo ou votre séquence filmée, plein cadre, qui avance doucement
   const i = quel(t, s), p = s.temps[i], n = p.image || s.temps[0].image, u = t - (p.image ? s.q[i] : s.q[0]);
   plein(n, u, i);
-  voileBas(p.place == 'haut' ? 0 : 1);
+  ctx.save(); if (PLAN.accroche) ctx.globalAlpha *= lent((t - PLAN.accroche + .16) / .16); voileBas(p.place == 'haut' ? 0 : 1); ctx.restore();          // sous l'accroche, son propre voile suffit : les deux ensemble noyaient le bas de l'image, le carton où trônait le chat (31.12.2026)
   s.temps.forEach((x, j) => j == i && titre(x.ecrit, x.place == 'haut' ? 260 : 1290 - hauteur(x.ecrit, 170) + 100, 170, BLANC, s.q[j] - .04, t));
 } },
 liste: { geste: 'ressort', dessin(t, s) {
