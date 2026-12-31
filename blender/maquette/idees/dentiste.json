@@ -1,0 +1,116 @@
+{
+ "idee": "un crocodile chez le dentiste",
+ "nom": "dentiste",
+ "salle": {
+  "mur": "#9CC7BF",
+  "cotes": "#6E8F8A",
+  "sol": [
+   "#EFEBDF",
+   "#8FB3AE"
+  ],
+  "plafond": "#C9CFCB",
+  "lampe": "suspension",
+  "lampe_couleur": "#E9E4D6"
+ },
+ "betes": [
+  {
+   "espece": "crocodile",
+   "x": 2.55,
+   "y": 1.55,
+   "z": 0.62,
+   "tourne": 80,
+   "taille": 1.0,
+   "geste": "gueule"
+  }
+ ],
+ "heros": {
+  "x": 4.5,
+  "y": 1.75,
+  "tourne": -70,
+  "geste": "frotte",
+  "tient": {
+   "forme": "boite",
+   "l": 0.07,
+   "p": 0.07,
+   "h": 0.75,
+   "couleur": "#F2D24B"
+  }
+ },
+ "meubles": [
+  {
+   "forme": "lit",
+   "x": 2.6,
+   "y": 1.55,
+   "l": 2.5,
+   "p": 0.75,
+   "h": 0.5,
+   "couleur": "#5FA8A0",
+   "quoi": "a long mint green leather dentist chair with a chrome base",
+   "tourne": 180
+  },
+  {
+   "forme": "lampadaire",
+   "x": 3.45,
+   "y": 2.35,
+   "h": 2.0,
+   "couleur": "#E9E4D6",
+   "quoi": "a round chrome surgical lamp on a stand"
+  },
+  {
+   "forme": "comptoir",
+   "x": 1.7,
+   "y": 3.9,
+   "l": 2.6,
+   "p": 0.55,
+   "h": 0.9,
+   "couleur": "#E9E4D6",
+   "dessus": "#C9CDD0",
+   "quoi": "a white enamel cabinet with steel trays"
+  },
+  {
+   "forme": "bouteilles",
+   "x": 1.7,
+   "y": 3.85,
+   "z": 0.93,
+   "l": 2.0,
+   "quoi": "glass jars and mouthwash bottles"
+  },
+  {
+   "forme": "machine",
+   "x": 5.75,
+   "y": 3.0,
+   "l": 0.7,
+   "p": 0.6,
+   "h": 1.3,
+   "couleur": "#C9CDD0",
+   "quoi": "an old dental drill machine with dials"
+  },
+  {
+   "forme": "tableau",
+   "x": 3.3,
+   "y": 4.3,
+   "z": 1.8,
+   "l": 1.1,
+   "h": 0.8,
+   "couleur": "#F4F1EA",
+   "quoi": "a framed teeth poster"
+  },
+  {
+   "forme": "objet",
+   "nom": "metal_stool_01",
+   "x": 1.0,
+   "y": 1.7,
+   "h": 0.6,
+   "couleur": "#C9CDD0",
+   "quoi": "a small steel stool"
+  }
+ ],
+ "en": {
+  "lieu": "a cramped old dentist surgery",
+  "decor": "mint green tiled walls with water stains, a checkered floor, white enamel lamps",
+  "bete": "a real adult crocodile with wet scaly dark green skin, its long jaws wide open showing all its real teeth, lying on the dentist chair",
+  "bouge": "breathes, slowly turns its head and opens its jaws wider",
+  "heros": "the astronaut scrubs the teeth of the crocodile with a giant yellow toothbrush, white foam drips from the jaws",
+  "son": "A brush scrubbing teeth, foam bubbling, a low crocodile growl, a small dental drill far away"
+ }
+}

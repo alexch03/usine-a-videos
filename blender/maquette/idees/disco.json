@@ -1,0 +1,136 @@
+{
+ "idee": "un gorille DJ en boîte de nuit",
+ "nom": "disco",
+ "salle": {
+  "mur": "#2B1E3D",
+  "cotes": "#4A3550",
+  "sol": [
+   "#5B2E6E",
+   "#1F6F8B"
+  ],
+  "plafond": "#15111C",
+  "poutres": "#0F0C14",
+  "lampe": "suspension",
+  "lampe_couleur": "#D81E5B"
+ },
+ "betes": [
+  {
+   "espece": "gorille",
+   "x": 2.5,
+   "y": 2.35,
+   "z": 0.55,
+   "tourne": 10,
+   "taille": 1.0,
+   "geste": "joue"
+  }
+ ],
+ "heros": {
+  "x": 4.7,
+  "y": 1.5,
+  "tourne": -40,
+  "geste": "joue",
+  "tient": {}
+ },
+ "meubles": [
+  {
+   "forme": "comptoir",
+   "x": 2.5,
+   "y": 1.45,
+   "l": 2.0,
+   "p": 0.6,
+   "h": 0.95,
+   "couleur": "#22262A",
+   "dessus": "#3A3D40",
+   "quoi": "a black DJ booth"
+  },
+  {
+   "forme": "tube",
+   "x": 2.0,
+   "y": 1.45,
+   "z": 0.98,
+   "l": 0.44,
+   "h": 0.05,
+   "couleur": "#C9CDD0",
+   "quoi": "two silver vinyl turntables"
+  },
+  {
+   "forme": "tube",
+   "x": 3.0,
+   "y": 1.45,
+   "z": 0.98,
+   "l": 0.44,
+   "h": 0.05,
+   "couleur": "#C9CDD0"
+  },
+  {
+   "forme": "boite",
+   "x": 2.5,
+   "y": 1.45,
+   "z": 0.98,
+   "l": 0.4,
+   "p": 0.4,
+   "h": 0.1,
+   "couleur": "#5A6470",
+   "quoi": "a DJ mixer with small lit buttons"
+  },
+  {
+   "forme": "caisses",
+   "x": 1.0,
+   "y": 3.3,
+   "couleur": "#22262A",
+   "quoi": "stacked black loudspeakers"
+  },
+  {
+   "forme": "caisses",
+   "x": 4.3,
+   "y": 3.7,
+   "couleur": "#22262A"
+  },
+  {
+   "forme": "boule",
+   "x": 3.5,
+   "y": 2.2,
+   "z": 2.05,
+   "l": 0.5,
+   "h": 0.5,
+   "couleur": "#DDE6EE",
+   "quoi": "a mirror disco ball"
+  },
+  {
+   "forme": "ecran",
+   "x": 2.5,
+   "y": 4.25,
+   "z": 1.8,
+   "l": 2.2,
+   "h": 1.0,
+   "couleur": "#D81E5B",
+   "quoi": "a wall of pink neon light"
+  },
+  {
+   "forme": "bouteilles",
+   "x": 5.8,
+   "y": 3.3,
+   "z": 1.0,
+   "l": 0.9,
+   "quoi": "bar bottles"
+  },
+  {
+   "forme": "comptoir",
+   "x": 5.8,
+   "y": 3.3,
+   "l": 1.0,
+   "p": 0.5,
+   "h": 0.95,
+   "couleur": "#6B4A2E",
+   "quoi": "a small wooden bar"
+  }
+ ],
+ "en": {
+  "lieu": "a cramped old basement nightclub",
+  "decor": "dark violet brick walls, sticky colour tiled dance floor, pink and blue light beams in light smoke",
+  "bete": "a real adult silverback gorilla with thick black fur and a grey leathery face, sitting behind the DJ booth",
+  "bouge": "nods its head to the beat and moves its big hands on the turntables",
+  "heros": "the astronaut dances in front of the booth with both arms up",
+  "son": "A muffled deep club beat, a gorilla grunting, a crowd murmur, vinyl scratching"
+ }
+}

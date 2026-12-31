@@ -1,0 +1,24 @@
+{
+ "idee": "un zèbre coach de sport",
+ "nom": "gym",
+ "salle": {"mur": "#E8E2D4", "cotes": "#2F6F73", "sol": ["#4A4E52", "#3E4246"], "plafond": "#D9D6CC", "lampe": "neon"},
+ "betes": [{"espece": "zebre", "x": 2.4, "y": 2.0, "tourne": 25, "taille": 1.0, "pose": "droit_debout", "geste": "leve"}],
+ "heros": {"x": 4.5, "y": 1.6, "tourne": -45, "geste": "porte", "tient": {"forme": "tube", "l": 0.1, "h": 0.7, "couleur": "#22262A"}},
+ "meubles": [
+  {"forme": "tapis", "x": 2.4, "y": 1.9, "l": 1.6, "p": 1.0, "couleur": "#D8A21E", "quoi": "a yellow exercise mat"},
+  {"forme": "tapis", "x": 4.5, "y": 1.6, "l": 1.4, "p": 0.9, "couleur": "#C7432B", "quoi": "a red exercise mat"},
+  {"forme": "etagere", "x": 1.0, "y": 4.1, "l": 1.4, "p": 0.35, "h": 1.5, "couleur": "#3A3D40", "quoi": "a steel rack full of dumbbells"},
+  {"forme": "ecran", "x": 3.3, "y": 4.28, "z": 1.5, "l": 2.4, "h": 1.3, "couleur": "#BFD3D8", "quoi": "a large wall mirror"},
+  {"forme": "boule", "x": 5.6, "y": 3.2, "z": 0.35, "l": 0.7, "h": 0.7, "couleur": "#2F8FB0", "quoi": "a big blue gym ball"},
+  {"forme": "caisses", "x": 3.0, "y": 3.6, "couleur": "#8A6A45", "quoi": "wooden jump boxes"},
+  {"forme": "plante", "x": 6.0, "y": 4.0, "h": 1.2, "quoi": "a tall green plant"}
+ ],
+ "en": {
+  "lieu": "a small neighbourhood gym",
+  "decor": "cream walls with teal sides, dark rubber floor, cool neon tubes, a wall mirror",
+  "bete": "a real zebra standing upright on its hind legs like a person, short striped fur, black muzzle, both front legs raised above its head",
+  "bouge": "stretches both raised front legs up, then bends slowly to one side",
+  "heros": "the astronaut lifts a short black barbell with both hands and copies the zebra",
+  "son": "A metal weight set down, a zebra snorting, sneakers squeaking, a whistle"
+ }
+}

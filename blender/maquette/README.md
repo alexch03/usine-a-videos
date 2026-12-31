@@ -32,12 +32,31 @@ Once you have two rooms or more, a single tracking shot goes through all of them
 python coller.py my-video.mp4 "r_{p}/vue" "film-{p}.mp4" coiffeur,garage --ips 24 --mur-haut platre.jpg --mur-bas brique.jpg --murs "Nobody|filmed this.//An AI|repainted it." --texte-haut "The 3D blockout" --texte-bas "The film"
 ```
 
+## Without writing a line of code
+A room can also be a small file: which animal, where, what gesture, what furniture. `idees/` has four (a crocodile at the dentist, a gorilla DJ, a giraffe at the library, a zebra fitness coach). Give the file instead of the room's name:
+
+```
+blender -b --factory-startup --python pieces.py -- idees/dentiste.json r_dentiste/vue vue toutes
+blender -b --factory-startup --python pieces.py -- idees/dentiste.json r_dentiste/fond fond toutes
+python idee.py phrases idees/dentiste.json
+```
+
+The last line writes the `photo`, `vrai` and `film` prompts for that room, ready for steps 3 and 4. 38 animals, on four legs or standing like a person; the list is at the top of `idee.py`. We filmed the crocodile and the gorilla; the giraffe and the zebra are only drawn.
+
+**The sound**, once the rooms are joined: each film's noises in their place, your voice on the walls, your music underneath.
+
+```
+python son.py my-video.mp4 final.mp4 --films film-coiffeur.mp4,film-garage.mp4 --voix wall1.wav,wall2.wav --musique my-music.mp3
+```
+
+Leave out `--musique` for Instagram, which adds its own.
+
 The exact prompts for the five rooms are in [phrases.json](phrases.json), in English.
 
 ## Make yours with Claude
 Open this folder in Claude Code and write:
 
-> Read README.md and pieces.py. Add a room: a bakery at night, a fox serves croissants to the astronaut. Render four frames and look at them before showing me.
+> Read README.md, idee.py and idees/. Write idees/bakery.json: a bakery at night, a fox serves croissants to the astronaut. Render four frames and look at them before showing me.
 
 ## What we learned making it
 - Describe the wall at the start and at the end too. Without that sentence, the AI paints a second room on the wall (we saw it while testing).

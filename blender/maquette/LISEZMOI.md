@@ -32,6 +32,25 @@ Quand vous avez deux pièces ou plus, un seul travelling les traverse toutes, et
 python coller.py ma-video.mp4 "r_{p}/vue" "film-{p}.mp4" coiffeur,garage --ips 24 --mur-haut platre.jpg --mur-bas brique.jpg --murs "Personne n’a|filmé ça.//Une IA l’a|repeinte." --texte-haut "La maquette 3D" --texte-bas "Le film"
 ```
 
+## Sans écrire une ligne de code
+Une pièce peut aussi être un petit fichier : quel animal, où, quel geste, quels meubles. `idees/` en a quatre (un crocodile chez le dentiste, un gorille DJ, une girafe à la bibliothèque, un zèbre coach de sport). Donnez le fichier à la place du nom de la pièce :
+
+```
+blender -b --factory-startup --python pieces.py -- idees/dentiste.json r_dentiste/vue vue toutes
+blender -b --factory-startup --python pieces.py -- idees/dentiste.json r_dentiste/fond fond toutes
+python idee.py phrases idees/dentiste.json
+```
+
+La dernière ligne écrit les phrases `photo`, `vrai` et `film` de cette pièce, prêtes pour les gestes 3 et 4. 38 animaux, sur leurs quatre pattes ou debout comme une personne ; la liste est en haut de `idee.py`. Nous avons filmé le crocodile et le gorille ; la girafe et le zèbre ne sont que dessinés.
+
+**Le son**, une fois les pièces collées : les bruits de chaque film à leur place, votre voix sur les murs, votre musique dessous.
+
+```
+python son.py ma-video.mp4 finale.mp4 --films film-coiffeur.mp4,film-garage.mp4 --voix mur1.wav,mur2.wav --musique ma-musique.mp3
+```
+
+Sans `--musique` pour Instagram, qui ajoute la sienne.
+
 ## Les phrases qui ont servi
 **La photo** (elles sont en anglais, l'IA les suit mieux) :
 
@@ -50,7 +69,7 @@ Les phrases des cinq pièces sont dans [phrases.json](phrases.json).
 ## Faire la vôtre avec Claude
 Ouvrez ce dossier dans Claude Code et écrivez :
 
-> Lis LISEZMOI.md et pieces.py. Ajoute une pièce : une boulangerie de nuit, un renard sert des croissants à l'astronaute. Rends quatre images et regarde-les avant de me les montrer.
+> Lis LISEZMOI.md, idee.py et idees/. Écris idees/boulangerie.json : une boulangerie de nuit, un renard sert des croissants à l'astronaute. Rends quatre images et regarde-les avant de me les montrer.
 
 ## Ce qu'on a appris en la faisant
 - Décrivez aussi le mur du début et de la fin. Sans cette phrase, l'IA peint une deuxième pièce sur le mur (on l'a vu en essayant).

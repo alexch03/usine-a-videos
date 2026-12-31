@@ -1,5 +1,5 @@
 """Cinq pièces en maquette 3D, une caméra qui glisse, un gros mur entre deux pièces. Deux passes : « vue » (ce qu'on montre) et « fond » (la profondeur, que suit l'IA).
-   blender -b --factory-startup --python pieces.py -- <pièce : coiffeur|fleuriste|pizzeria|garage|montage> <dossier> <vue|fond> [images : 0,40 | toutes | demi]"""
+   blender -b --factory-startup --python pieces.py -- <pièce : coiffeur|fleuriste|pizzeria|garage|montage, ou votre fichier idees/….json (voir idee.py)> <dossier> <vue|fond> [images : 0,40 | toutes | demi]"""
 import bpy, math, random, sys, os
 QUI, D, PASSE, SEL = (sys.argv[sys.argv.index("--") + 1:] + ["toutes"])[:4]; os.makedirs(D, exist_ok=True); IPS, N, L, H = [int(v) for v in os.environ.get("CADRE", "24,124,1024,768").split(",")]; PI = math.pi
 bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene; R = random.Random(7); U = R.uniform; M, FORMES = {}, {}; F = lambda s: 1 + s * IPS
@@ -137,7 +137,8 @@ def montage():
     o = pivot((3.55, 2.15, 0)); tube((0, 0, .3), .04, .5, "#C9CDD0", o); [boite((math.cos(a) * .17, math.sin(a) * .17, .06), (.36, .05, .05), "#C9CDD0", o, rot=(0, 0, a)) for a in [k * 2 * PI / 5 for k in range(5)]]; boite((0, 0, .5), (.6, .56, .1), "#22262A", o, bis=.04)
     A = astronaute((3.55, 2.15, 0), PI - .35, True); bras(A, "d", [(s, (-.85, 0, -.1 + (.05 if i % 2 else 0)), (-.75 + (.1 if i % 2 else 0), 0, 0)) for i, s in enumerate((0, .4, .8, 1.2, 1.6, 2, 2.4, 2.8, 3.2, 5))]); bras(A, "g", [(s, (-.85, 0, .1), (-.75 + (.1 if i % 2 else 0), 0, 0)) for i, s in enumerate((0, .3, .7, 1.1, 1.5, 1.9, 2.3, 2.7, 3.2, 5))]); anime(A["corps"], "rotation_euler", [(0, (0, 0, PI - .35)), (2.3, (0, 0, PI - .35)), (3.5, (0, 0, PI - 1.9)), (5, (0, 0, PI - 2.1))]); anime(A["tete"], "rotation_euler", [(0, (.1, 0, 0)), (2.3, (.1, 0, 0)), (3.5, (0, 0, -.5)), (5, (0, 0, -.45))])
     pingouin(1.35, 1.2, 0, .5); pingouin(1.95, 1.65, 0, 2.6, .92, .2); pingouin(2.55, 1.0, 0, .1, 1.05, .1); pingouin(5.0, 1.25, 0, -.5, 1, .15); pingouin(5.65, 1.7, 0, -.9, .9, .05); pingouin(2.0, 3.05, .78, .4, .75, .1)
-globals()[QUI]()
+if QUI.endswith(".json"): sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import idee, json; idee.dessine(json.load(open(QUI, encoding="utf-8")), globals())          # votre pièce à vous, décrite dans un fichier
+else: globals()[QUI]()
 cam = bpy.data.cameras.new("c"); cam.lens = 30; cam.sensor_width = 32; C = bpy.data.objects.new("c", cam); sc.collection.objects.link(C); sc.camera = C; C.rotation_euler = (math.radians(88.5), 0, 0)
 for f, x in ((1, -MUR / 2), (N, LA + MUR / 2)): C.location = (x, -2.6, 1.32); C.keyframe_insert("location", frame=f)
 def courbes(a): return a.fcurves if hasattr(a, "fcurves") else [f for l in a.layers for s in l.strips for b in s.channelbags for f in b.fcurves]

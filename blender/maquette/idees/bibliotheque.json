@@ -1,0 +1,110 @@
+{
+ "idee": "une girafe à la bibliothèque",
+ "nom": "bibliotheque",
+ "salle": {
+  "mur": "#4B3A2C",
+  "cotes": "#5E4632",
+  "sol": [
+   "#8A623C",
+   "#7A5230"
+  ],
+  "plafond": "#C8B79C",
+  "lampe": "suspension",
+  "lampe_couleur": "#1E6B57"
+ },
+ "betes": [
+  {
+   "espece": "girafe",
+   "x": 2.5,
+   "y": 2.0,
+   "tourne": 62,
+   "taille": 0.95,
+   "geste": "regarde"
+  }
+ ],
+ "heros": {
+  "x": 4.6,
+  "y": 1.65,
+  "tourne": -55,
+  "geste": "brandit",
+  "tient": {
+   "forme": "boite",
+   "l": 0.3,
+   "p": 0.07,
+   "h": 0.38,
+   "couleur": "#B3202C"
+  }
+ },
+ "meubles": [
+  {
+   "forme": "etagere",
+   "x": 0.95,
+   "y": 4.1,
+   "l": 1.5,
+   "p": 0.35,
+   "h": 2.6,
+   "couleur": "#5A3A28",
+   "quoi": "tall oak shelves packed with old leather books"
+  },
+  {
+   "forme": "etagere",
+   "x": 2.65,
+   "y": 4.1,
+   "l": 1.5,
+   "p": 0.35,
+   "h": 2.6,
+   "couleur": "#5A3A28"
+  },
+  {
+   "forme": "etagere",
+   "x": 4.35,
+   "y": 4.1,
+   "l": 1.5,
+   "p": 0.35,
+   "h": 2.6,
+   "couleur": "#5A3A28"
+  },
+  {
+   "forme": "table",
+   "x": 3.9,
+   "y": 2.9,
+   "l": 1.6,
+   "p": 0.8,
+   "h": 0.75,
+   "couleur": "#6B4A2E",
+   "quoi": "a worn reading table"
+  },
+  {
+   "forme": "caisses",
+   "x": 5.9,
+   "y": 2.9,
+   "couleur": "#7A1F2B",
+   "quoi": "piles of old books"
+  },
+  {
+   "forme": "lampadaire",
+   "x": 5.75,
+   "y": 1.9,
+   "h": 1.6,
+   "couleur": "#2E7D4F",
+   "quoi": "a green brass floor lamp"
+  },
+  {
+   "forme": "tapis",
+   "x": 3.2,
+   "y": 1.5,
+   "l": 3.6,
+   "p": 1.4,
+   "couleur": "#7A1F2B",
+   "quoi": "a worn red persian rug"
+  }
+ ],
+ "en": {
+  "lieu": "a cramped old library",
+  "decor": "dark oak panels, dust floating in the lamp light, a creaky parquet floor",
+  "bete": "a real young giraffe with brown patches, a long neck and dark eyelashes",
+  "bouge": "lowers its long neck, blinks and sniffs the book",
+  "heros": "the astronaut holds an open old red book up to the giraffe",
+  "son": "Pages turning, a giraffe breathing softly, a creaking wooden floor, a clock ticking"
+ }
+}
