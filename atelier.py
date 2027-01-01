@@ -879,7 +879,7 @@ def outil(a):
 
 def paquet(a):
     """Le fichier à livrer à un client : le programme, sans nos essais ni nos films."""
-    f = Path(a.sortie or ICI.parent / "usine-a-videos.zip"); dehors = ("vente", "enligne", "essais", "gratuit", "regles", "usine/voix_qwen.py", "blender/portable.py", "outils", ".gitignore", ".github")
+    f = Path(a.sortie or ICI.parent / "usine-a-videos.zip"); dehors = ("vente", "enligne", "essais", "gratuit", "regles", "usine/voix_qwen.py", "blender/portable.py", "blender/macro/macro.py", "blender/macro/portrait.py", "blender/macro/habillage.py", "blender/macro/tout.sh", "blender/macro/sujet-femme.json", "blender/macro/sujet-heros.json", "blender/macro/sujet-chien.json", "outils", ".gitignore", ".github")
     subprocess.run(["git", "archive", "--format=zip", "--prefix=usine-a-videos/", "-o", str(f), "HEAD", "--", ".", *[f":(exclude){x}" for x in dehors]], cwd=ICI, check=True); print(f"✓ {f}  {f.stat().st_size / 1e6:.0f} Mo")
 
 
