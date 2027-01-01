@@ -1,7 +1,7 @@
 "use strict";
 // Outils de dessin et couleurs. Tout ce qui est dessiné dépend du temps t : même instant, même image.
 let FILM, PLAN, ctx, DUR = 0, CONS = 5.6;
-let ACCENT, ACCENT_CLAIR, SUR_ACCENT, NUIT, PAPIER, LUEUR, FOND = 'nuit', REG = { x: 540, y: 960, s: 1, o: 1 };
+let ACCENT, ACCENT_CLAIR, SUR_ACCENT, NUIT, PAPIER, LUEUR, HALO, FOND = 'nuit', REG = { x: 540, y: 960, s: 1, o: 1 };
 const BLANC = '#FFFFFF', ENCRE = '#120D06', ROUGE = '#FF3B2F', VERT = '#27D07C';
 const cl = u => u < 0 ? 0 : u > 1 ? 1 : u, pas = (t, a, b) => cl((t - a) / (b - a)), lerp = (a, b, u) => a + (b - a) * u;
 const lent = u => { u = cl(u); return u * u * (3 - 2 * u) }, vite = u => 1 - (1 - cl(u)) ** 3;
@@ -19,8 +19,10 @@ function couleurs(c = {}) {
   ACCENT = C(c.accent, '#FFC629').toUpperCase();
   ACCENT_CLAIR = ACCENT; while (clarte(ACCENT_CLAIR) < .3) ACCENT_CLAIR = melange(ACCENT_CLAIR, BLANC, .15);
   SUR_ACCENT = clarte(ACCENT) > .24 ? ENCRE : BLANC;
-  LUEUR = C(c.lueur, melange(ACCENT, '#000000', .18));
-  NUIT = C(c.nuit, melange(ACCENT, '#050505', .93)); PAPIER = C(c.papier, '#F4F7FB');
+  // le jaune mélangé à la nuit vire au brun et à l'orange : sa nuit et son halo (la lumière derrière les objets) sont bleus
+  const [r, v, b] = rvb(ACCENT), jaune = r > 200 && v > 130 && b < 120;
+  LUEUR = C(c.lueur, jaune ? '#2456FF' : melange(ACCENT, '#000000', .18)); HALO = C(c.lueur, jaune ? LUEUR : ACCENT);
+  NUIT = C(c.nuit, jaune ? '#05070D' : melange(ACCENT, '#050505', .93)); PAPIER = C(c.papier, '#F4F7FB');
 }
 
 // ── dessin
