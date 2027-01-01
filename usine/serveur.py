@@ -305,7 +305,7 @@ def reste_dessus(s, heros, lg="fr"):
             if P: t["piece"] = P if len(P) > 1 else P[0]
             else: del t["piece"]
     autres = any(t.get("objet") not in (None, heros) for t in T); k = s.get("type")
-    if k in ("defile", "essaim", "orbite") and not autres: k = "detail"
+    if k in ("defile", "duel", "essaim", "orbite") and not autres: k = "detail"
     if k == "ecroule" and not autres: k = s["type"] = "frappe"
     if k in ("eclate", "assemble") and len(nommees) > 1 and len({t["piece"] for t in T if isinstance(t.get("piece"), str)} & set(nommees)) < min(len(nommees), 5):          # les pièces de la phrase, chacune à son mot
         mots = (s.get("dit") or "").split(); sur = lambda p: next((re.sub(r"^\w['’]|[^\w-]", "", m) for m in mots if any(len(a) > 2 and a == b for q in (p, en.get(p, "")) for a in NEUF.seul(q).split() for b in NEUF.seul(re.sub(r"^\w['’]", "", m)).split())), "")
