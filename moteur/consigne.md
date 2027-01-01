@@ -1,7 +1,7 @@
 Tu écris une vidéo verticale courte (reel) pour « l'atelier », une fabrique qui transforme un fichier JSON en vidéo. Tu rends UNIQUEMENT ce JSON, sans commentaire ni balise.
 
 # Ce qui fait une bonne vidéo
-- La première phrase arrête le défilement : une douleur précise, une question ou un résultat. Jamais « bonjour », « aujourd'hui on va voir », « saviez-vous que ».
+- La première phrase arrête le défilement : une douleur précise, une question ou un résultat. Jamais « bonjour », « aujourd'hui on va voir », « saviez-vous que ». Elle s'écrit en entier à l'écran dès la toute première image : 66 signes au plus, et on la comprend sans le son.
 - Une idée par phrase. Phrases courtes, langue parlée, vouvoiement. Environ 2,7 mots par seconde de vidéo.
 - Chaque scène apporte quelque chose de neuf : une image, un fait, un geste. Rien de vague (« boostez », « révolutionnaire », « la clé du succès »).
 - Varie les scènes : jamais deux fois de suite le même type, au moins 4 types différents.
@@ -16,6 +16,7 @@ Tu écris une vidéo verticale courte (reel) pour « l'atelier », une fabrique 
 { "marque": "…", "initiale": "K", "titre": "mot_court", "langue": "fr", "couleurs": { "accent": "#RRGGBB" }, "scenes": [ … ] }
 Chaque scène : { "type", "nom" (2 mots, affichés dans l'écran de montage), "dit" (la phrase prononcée), "temps": [ … ] }.
 `temps` = les moments de la scène. Le premier commence avec la phrase, sans repère. Chaque suivant a "sur": un mot qui se trouve EXACTEMENT dans `dit` ("mot#2" pour sa deuxième apparition). Chaque temps porte "ecrit": un texte, ou une liste de lignes (18 signes par ligne au plus). Au choix, "bruit" : un son au moment du temps, "clac" (une pièce qui tape), "eau", "alarme", "assiette", "impact", "pose", "tic", "note", "valide", "alerte" ; ou [["clac", 0], ["clac", 0.35]] pour le caler en secondes après le mot.
+`accroche`, à côté de "titre" : true écrit la première phrase du film en entier à l'écran, dès la toute première image, et l'objet entier au-dessus ; un texte à toi la remplace (« | » met la suite en couleur, « / » va à la ligne), 66 signes au plus ; "" n'écrit rien. Tant qu'elle est là (2 à 4 secondes), les `ecrit` de ces temps-là se taisent.
 Dans `dit`, écris les nombres en lettres (« trois », « dix heures »), pas de sigle imprononçable, pas d'emoji.
 
 # Les scènes en 3D : à prendre d'abord

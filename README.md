@@ -48,6 +48,7 @@ To use it from Claude Desktop: run `python atelier.py claude --langue en`, then 
 - **A camera that goes inside the object**, takes it apart and closes it again, on the word the voice is saying.
 - **Your own photos** instead of the objects: cut out, placed, animated.
 - **A 3D blockout that becomes a film**: Claude writes the scene in Blender, a video AI repaints it. Files, settings and prompts in [blender/maquette](blender/maquette) (the film needs a 16 GB graphics card).
+- **The whole idea on the very first frame**: your first sentence, written in full, with the whole object above it. On our own reels, 37 people in 100 leave before 3 seconds with it, 57 without (3 reels, 575 views).
 - **Everything can be edited in the page**: the sentence (the voice says it again), the words on screen, the color, the order of the scenes.
 - **A real English voice** that runs on your computer (Pocket TTS, by Kyutai, model under CC BY 4.0): no graphics card, no account, no API key.
 - **Videos are made on your computer.** All that leaves it is what you give the AI you chose: your text, and your photos if you show it any. It never posts or sends anything: you do.

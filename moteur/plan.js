@@ -25,6 +25,23 @@ function erreurs(F) {
 // le mot exact d'abord ; sinon celui qui commence pareil : « Regardez » vaut pour « Regardez-la », « vidéo » pour « vidéos »
 function rang(M, sur) { const [m, n] = String(sur).replace(/’/g, "'").split('#'), c = simple(m), t = f => { let k = +(n || 1); return M.findIndex(x => f(x) && !--k) }, r = t(x => x == c || x.split("'").pop() == c); return r < 0 && c.length > 3 ? t(x => x.split("'").pop().startsWith(c)) : r }
 
+// « accroche » : l'idée entière, à l'écran dès la toute première image. true : la première phrase du film, comme la voix la dit ; un texte : le vôtre, où « | » met la suite en couleur et « / » va à la ligne.
+// Sans ces signes, les lignes se coupent toutes seules : de longueurs voisines, jamais sur un petit mot. Au-delà de 66 signes, on ne lit plus d'un coup d'œil : seules les premières phrases qui tiennent restent. Rend [ [ligne, en couleur ?], … ].
+const ECRIVENT = ['messages', 'liste', 'comparaison', 'citation', 'chiffre', 'graphique', 'saisie', 'texte'], PETITS = { fr: "au aux c'est ce d'un d'une de des du en et il je la le les ma mon ne qu qu'il qu'on que sa se son sur ta ton un une vos votre à", en: "a an and for her his i in is it it's its my of on or our the to we you your" };
+function enLignes(p, lg) {
+  const M = p.split(/(?<!«) (?![?!:;»])/), n = Math.min(M.length, Math.ceil(p.length / 16)), vise = p.length / n, vu = {}, petit = m => PETITS[lg == 'en' ? 'en' : 'fr'].split(' ').includes(m.toLowerCase().replace(/’/g, "'"));
+  const va = (i, r) => { const c = i + '|' + r; if (vu[c]) return vu[c]; let B; for (let j = r == 1 ? M.length : i + 1; j <= M.length - r + 1; j++) { const l = M.slice(i, j).join(' '), s = r == 1 ? { x: 0, L: [] } : va(j, r - 1), x = s.x + (l.length - vise) ** 2 + (r > 1 && petit(M[j - 1]) ? 40 : 0) + (l.length < 5 ? 40 : 0); if (!B || x < B.x) B = { x, L: [l, ...s.L] } } return vu[c] = B };
+  return va(0, n).L;
+}
+function accrocheDe(F) {
+  const barre = /(?<!\d)\/|\/(?!\d)/;          // « 24/7 » n'est pas un retour à la ligne
+  const s = (F.scenes || [])[0] || {}, seule = F.accroche === true; if (!F.accroche || seule && [...ECRIVENT, 'contraste', 'controle', 'script', 'onde', 'dossiers', 'ecran', 'appel'].includes(s.type)) return [];          // ces scènes écrivent déjà elles-mêmes
+  if (!seule && (barre.test(F.accroche) || /\|/.test(F.accroche))) return String(F.accroche).split('|').flatMap((x, i) => x.split(barre).map(l => [l.trim(), i > 0])).filter(l => l[0]);
+  const P = String(seule ? s.dit || '' : F.accroche).replace(/[ \n\t]+/g, ' ').trim().split(/(?<=[.!?…»”]) (?=[A-ZÀ-ÝŒ«“0-9])/).filter(Boolean); let n = P.length; while (seule && n && P.slice(0, n).join(' ').length > 66) n--;
+  if (!n || n < P.length && P.slice(0, n).join(' ').length < 16) return []; const L = P.slice(0, n).map(p => enLignes(p, F.langue));
+  return n > 1 ? L.flatMap((x, i) => x.map(l => [l, i > 0])) : L[0].map((l, i) => [l, L[0].length > 1 && i >= L[0].length >> 1]);
+}
+
 // le dernier texte d'une scène reste au moins 0,8 s à l'écran : s'il tombe sur le dernier mot, la phrase d'après attend un peu (rend les secondes à ajouter ; même règle dans atelier.py)
 function respire(s, v) { const p = (s.temps || []).at(-1), k = p && p.ecrit && p.sur ? rang(mots(s.dit || '').map(simple), p.sur) : -1; return k < 0 || !v.mots[k] ? 0 : Math.min(.45, Math.max(0, .8 - (v.duree + .11 - v.mots[k][1]))) }
 
@@ -37,9 +54,9 @@ function faitPlan(F, voix) {
   const E = [], add = (p, t, a, b, n, k) => E.push({ p, t, a: +a.toFixed(3), b: +b.toFixed(3), n, ...k }); S.forEach((s, i) => add(0, 'scènes', s.a, s.b, `${String(i + 1).padStart(2, '0')} ${s.nom}`));
   S.forEach((s, i) => s.temps.forEach((p, j) => { if (PLEINES.includes(s.type) || !PRODUIT.includes(s.type) && !existe(an(s).split(':')[0])) { const b = s.q[j + 1] ?? s.b, e = [].concat(p.ecrit || [])[0]; add(1, 'images', s.q[j], b, p.image || s.type, { i: '#' + i }); if (e) add(3, 'texte', s.q[j], Math.min(b, s.q[j] + .62), e); return } const im = p.image || (s.type == 'planche' ? 'macro2' : s.type == 'couleurs' && j ? 'couleurs:' + j * 2 : an(s)), b = s.q[j + 1] ?? s.b; add(1, macro(im) || /^(fil|eclate)/.test(im) ? 'caméra' : 'images', s.q[j], b, im.replace(':', ' '), { i: im }); const e = [].concat(p.ecrit || [])[0]; if (e) add(3, 'texte', s.q[j], Math.min(b, s.q[j] + .62), e) }));
   const P = []; for (const s of S) { let k = s.W[0]; if (k == s.W[1]) continue; for (let i = k + 1; i < s.W[1]; i++)if (W[i][1] - W[i - 1][2] > .12) { P.push([k, i]); k = i } P.push([k, s.W[1]]) } for (const [a, b] of P) add(2, 'voix', W[a][1], W[b - 1][2], W.slice(a, b).map(w => w[0]).join(' '));
-  const G = [...new Set(S.flatMap(s => s.q))].sort((a, b) => a - b), tient = F.accroche ? Math.min(4.2, dur, ...S.flatMap(s => s.q.filter((a, j) => a >= 2.2 && (!j || [].concat(s.temps[j].ecrit || []).length)))) : 0;
+  const G = [...new Set(S.flatMap(s => s.q))].sort((a, b) => a - b), phrase = accrocheDe(F), lue = Math.max(2.2, phrase.map(l => l[0]).join(' ').length / 18), tient = phrase.length ? Math.min(4.2, dur, ...S.flatMap(s => s.q.filter((a, j) => a >= lue && (!j || [].concat(s.temps[j].ecrit || []).length)))) : 0;          // le temps de la lire : 18 signes par seconde
   // l'accroche porte l'idée entière : le petit titre du même instant se tait (les bulles, les listes et les chiffres, eux, sont le sujet de leur scène)
-  if (tient) for (const s of S) if (s.a < tient && !['messages', 'liste', 'comparaison', 'citation', 'chiffre', 'graphique', 'saisie', 'texte'].includes(s.type)) s.temps = s.temps.map((p, j) => s.q[j] < tient - .05 ? { ...p, ecrit: undefined } : p);
+  if (tient) for (const s of S) if (s.a < tient && !ECRIVENT.includes(s.type)) s.temps = s.temps.map((p, j) => s.q[j] < tient - .05 ? { ...p, ecrit: undefined } : p);
   G.forEach((a, i) => add(4, 'mouvement', a, G[i + 1] ?? dur, S.filter(s => s.a <= a + 1e-6).pop().geste));
   const B = []; if (F.bruits !== false) for (const a of G) B.push(['impact', a, .6], ['souffle', Math.max(0, a - .3), .6]); if (F.bruits !== false) for (const s of S) B.push(...(BRUITS[s.type] ? BRUITS[s.type](s) : []));
   // un bruit demandé par la fiche, au moment du temps : "clac", ["clac", .35], ou [["clac", 0], ["clac", .35]] (secondes après le mot, puis la force)
@@ -47,12 +64,12 @@ function faitPlan(F, voix) {
   if (F.bruits !== false) for (const s of S) s.temps.forEach((p, j) => sons(p.bruit).forEach(([n, a = 0, v = 1]) => B.push([n, Math.max(0, s.q[j] + a), v])));
   if (!F.souffle) B.splice(0, B.length, ...B.filter(b => b[0] != 'souffle'));      // le souffle (« whoosh ») agace à force : "souffle": true dans film.json le remet
   B.sort((a, b) => a[1] - b[1]); for (const [g, t] of B) if (t < dur) add(5, 'son', t, t + .1, g);
-  E.sort((a, b) => a.a - b.a || a.p - b.p).forEach((e, k) => e.k = k); return { W, P, S, E, B, G, musique: F.musique !== false, fond: F.musique_fichier, volume_fond: F.volume_musique, extraits: S.filter(s => s.son).map(s => ({ fichier: s.son, a: s.a, b: s.b, de: s.de || 0, volume: s.volume })), DUR: dur, CONS: F.ouverture ? +Math.max(F.construction ?? 0, voix && voix.ouverture ? voix.ouverture.duree + .15 : .4 + mots(F.ouverture).length * .37).toFixed(2) : F.construction ?? 5.6, ouverture: !!(voix && voix.ouverture), env: voix && voix.env || null, forts: S.filter(s => ['contraste', 'couleurs', 'appel'].includes(s.type)).map(s => s.q[1] ?? s.a), voix: !!(voix && voix.mots), accroche: tient };
+  E.sort((a, b) => a.a - b.a || a.p - b.p).forEach((e, k) => e.k = k); return { W, P, S, E, B, G, musique: F.musique !== false, fond: F.musique_fichier, volume_fond: F.volume_musique, extraits: S.filter(s => s.son).map(s => ({ fichier: s.son, a: s.a, b: s.b, de: s.de || 0, volume: s.volume })), DUR: dur, CONS: F.ouverture ? +Math.max(F.construction ?? 0, voix && voix.ouverture ? voix.ouverture.duree + .15 : .4 + mots(F.ouverture).length * .37).toFixed(2) : F.construction ?? 5.6, ouverture: !!(voix && voix.ouverture), env: voix && voix.env || null, forts: S.filter(s => ['contraste', 'couleurs', 'appel'].includes(s.type)).map(s => s.q[1] ?? s.a), voix: !!(voix && voix.mots), accroche: tient, phrase };
 }
 
 // ce qui n'empêche pas de fabriquer, mais qu'il faut regarder
 function avisFilm(F) {
-  const A = []; if (F.accroche && String(F.accroche).replace(/[|/]/g, ' ').length > 62) A.push(`accroche : ${String(F.accroche).length} signes ; au-delà de 60, elle ne se lit pas avant que le pouce parte`); F.scenes.forEach((s, i) => {
+  const A = [], a = accrocheDe(F).map(l => l[0]).join(' ').length; if (a > 66) A.push(`accroche : ${a} signes ; au-delà de 66, elle ne se lit pas avant que le pouce parte`); F.scenes.forEach((s, i) => {
     const o = `scène ${i + 1} (${s.nom || s.type})`, T = s.temps || [{ ecrit: s.ecrit }]; if (s.type == 'appel') A.push(...avisMot(s).map(x => `${o} : ${x}`)); if ((s.type == 'chiffre' && (/%/.test(s.unite) || s.valeur >= 100) || s.type == 'graphique') && !s.source) A.push(`${o} : un chiffre sans « source » ; dites d'où il vient, ou enlevez-le`);
     if (['texte', 'photo', 'contraste', 'citation'].includes(s.type) && mots(s.dit).length / T.length > 9) A.push(`${o} : ${mots(s.dit).length} mots pour ${T.length > 1 ? T.length + ' images' : 'une seule image'}, l'écran reste figé ; ajoutez un temps ou coupez la phrase`);
     if (typeof LARGES == 'object' && LARGES.includes(s.type)) return; T.forEach((p, j) => { const petit = s.type == 'messages' ? 70 : s.type == 'citation' ? 24 : s.type == 'liste' && j ? 26 : 18, L = s.type == 'messages' || s.type == 'liste' && j ? [[].concat(p.ecrit || '').join(' ')] : [].concat(p.ecrit || []); for (const e of L) if (e.length > petit) A.push(`${o} : « ${e} » est long (${e.length} signes, ${petit} au plus) ; raccourcissez ou coupez en deux lignes`) });

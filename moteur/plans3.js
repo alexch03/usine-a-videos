@@ -84,6 +84,11 @@ function ouvreAuMot3(s, o, t, ferme, part = d => d > -.06 ? claque((d + .06) * .
   for (const i of haut) Q[i] = q = Q[i] ?? q; const f = Q.map(q => (part(t - q) * .84 + .16 * cl((t - q) / Math.max(1, s.b - q))) * (1 - ferme));
   haut.forEach((i, k) => { const h = haut[k - 1]; if (k && E[i] < 0 && E[h] < 0) f[i] = Math.max(f[i], f[h] * E[h] / E[i]) }); return i => f[i];          // une pièce qui descend pousse celles d'en dessous : le steak s'enfonçait dans le pain du bas (30.12.2026)
 }
+// Sous l'accroche, l'objet entier, au-dessus de la phrase (ou en dessous), qui tourne et s'approche doucement : filmé de tout près dès la première image, un cadeau, un carton ou un livre n'était qu'un mur de couleur, et un mot géant cachait le bas de l'objet (01.01.2027). Rend vrai si c'est fait.
+function sousAccroche3(t, s, u) {
+  if (!seAccroche(t)) return false; const o = objet3(obj3(s, quel(t, s))), A = placeAccroche(), oeil = [.3 * Math.sin(u * .6), .35, 8.6], pose = (z = 1, x = 0, y = 0) => regle3(o, { t, s: z, x, y, rx: .1, ry: -.42 + u * .24 });
+  camera3(...oeil, { vy: .1, t, choc: coup(t, s) * .5 }); pose(...tient3(o, pose, { oeil, vise: [0, .1, 0], x: 540, l: 400 + u * 14, haut: A.haut ? A.y + A.h + 60 : 170 - u * 12, bas: A.haut ? 1560 : A.y - 50 })); return true;
+}
 // ce que montre l'arbre à l'instant t : « cycle » sur un temps, [angle de départ, angle d'arrivée] ; sans lui, la machine continue sur sa lancée
 function angle3(s, t) { let d = null, v = 0, q = s.a; s.temps.forEach((p, i) => { if (t < s.q[i] && i) return; const c = p.cycle, f = finT(s, i); if (c) { const u = cl((t - s.q[i]) / Math.max(.2, f - s.q[i])); d = c[0] + (c[1] - c[0]) * (c[2] ? acc(u) : u); v = (c[1] - c[0]) / Math.max(.2, f - s.q[i]) } else if (d !== null) d += v * (t - s.q[i]) }); return d }
 Object.assign(SCENES, {
@@ -95,6 +100,7 @@ marche: scene3('calme', (t, s, u, c) => {
 }),
 // l'objet de très près, un détail par mot
 detail: scene3('calme', (t, s, u, c) => {
+  if (sousAccroche3(t, s, u)) return;
   const i = quel(t, s), v = sec(t, s, i), o = regle3(objet3(obj3(s, i)), { t, ry: .1 + i * .5 + v * .16, rx: i % 2 ? -.12 : .1 }), n = o.P.length, k = s.temps[i].piece ? Math.max(0, o.P.findIndex(p => p.userData.nom == s.temps[i].piece)) : Math.floor((i * .37 + .72) * n) % n, P = centre3(o, k), g = i % 2 ? -1 : 1;
   camera3(P.x + g * (1.1 - v * .28), P.y + .35 - v * .12, P.z + 3.1 - v * .22, { vx: P.x * .8, vy: P.y * .8 - .1, vz: P.z * .6, fov: 32, t, ouv: .05, choc: coup(t, s), roulis: g * .07 }); D3.fx.vig = .7;
   const G = dit3(s.temps[i], i, v, finT(s, i) - t, c, { taille: .62, mode: 'leve' }); if (G) { D3.cam.position.set(D3.vue.x, D3.vue.y, D3.vue.z); D3.cam.up.set(0, 1, 0); D3.cam.lookAt(...D3.vue.v); D3.cam.updateMatrixWorld(); colle3(G, s, v, 0, -.2, -2.05); D3.vue.net = 2.4; D3.vue.ouv = .008; }   // un titre à l'écran : lui et l'objet restent nets, seul le fond s'adoucit
@@ -147,6 +153,7 @@ eclate: { geste: 'ressort', trois: true, dessin(t, s) {
 } },
 // un mot géant frappe devant l'objet, qui recule sous le choc
 frappe: scene3('pop', (t, s, u, c) => {
+  if (sousAccroche3(t, s, u)) return;
   // un titre de deux lignes monte plus haut : l'objet lui laisse la place, et un objet haut et profond (le cadeau) rapetisse un peu
   const i = quel(t, s), v = sec(t, s, i), K = coup(t, s), o = objet3(obj3(s, i)), deux = [].concat((s.temps[i] || {}).ecrit || '').length > 1, gros = deux ? Math.min(1, 1.36 / (o.dim.y * o.z / 2 * (1 + o.dim.z * o.z * .085))) : 1;
   regle3(o, { t, y: (deux && !seize9() ? .66 : .55) + (1 - gros) * 1.6, z: -.6 - K * 1.1, ry: -.35 + (i % 2 ? .7 : 0) + v * .42, rx: K * .5, s: 1.12 * gros }); camera3((i % 2 ? .5 : -.5) * (1 - v * .3), .15, 9 - Math.min(1.8, v * 1.1), { t, large: .86, choc: K, roulis: (i % 2 ? 1 : -1) * .035 }); s.temps.forEach((p, j) => dit3(p, j, sec(t, s, j), finT(s, j) - t, D3.nuit ? (j % 2 ? 'blanc' : 'clair') : c, { ...(L => L.length > 2 ? { taille: .88, y: -.78 } : L.length > 1 ? { taille: 1.18, y: -1.04 } : String(L[0] || '').length < 6 ? { taille: 1.05, y: -1.0 } : { taille: 1.18, y: -1.0 })([].concat(p.ecrit || '')), mode: 'frappe' }));

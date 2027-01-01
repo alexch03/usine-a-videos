@@ -56,6 +56,7 @@ Ce dossier est la version **Lite** : toute l'usine, gratuite, autant de vidéos 
 - **Une caméra qui entre dans l'objet**, le démonte, le referme, sur le mot que dit la voix.
 - **Vos photos** à la place des objets : détourées, posées, animées.
 - **Une maquette 3D qui devient un film** : Claude écrit la scène dans Blender, une IA vidéo la repeint. Les fichiers, les réglages et les phrases sont dans [blender/maquette](blender/maquette/LISEZMOI.md) (pour le film, il faut une carte graphique de 16 Go).
+- **L'idée entière dès la toute première image** : votre première phrase, écrite en entier, et l'objet en entier au-dessus. Sur nos propres reels, 37 personnes sur 100 partent avant 3 secondes avec elle, 57 sans elle (3 reels, 575 vues).
 - **Tout se modifie dans la page** : la phrase (la voix la redit), le texte à l'écran, la couleur, l'ordre des scènes.
 - **Les vidéos se fabriquent sur votre ordinateur.** Seul part ce que vous donnez à l'IA que vous avez choisie : votre texte, et vos photos si vous lui en montrez. Pas de compte, pas de pistage. Elle ne publie et n'envoie rien : c'est vous qui publiez.
 

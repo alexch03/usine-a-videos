@@ -412,7 +412,7 @@ Avant de rendre, vérifie en silence : chaque « sur » est dans sa phrase, la p
     for tour in range(4):
         try:
             F = json_dans(rep)
-            F.setdefault("marque", a.marque or "atelier")
+            F.setdefault("marque", a.marque or "atelier"); F.setdefault("accroche", True)
             if a.couleur:
                 F["couleurs"] = {**F.get("couleurs", {}), "accent": a.couleur}
             (d / "film.json").write_text(ecrire_film(F), encoding="utf-8")

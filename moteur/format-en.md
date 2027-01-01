@@ -2,6 +2,7 @@
 { "marque": "...", "initiale": "K", "titre": "short_word", "langue": "en", "couleurs": { "accent": "#RRGGBB" }, "scenes": [ ... ] }
 Each scene: { "type", "nom" (2 plain English words, shown in the editing screen), "dit" (the spoken sentence), "temps": [ ... ] }.
 `temps` = the beats of the scene. The first starts with the sentence, with no anchor. Each following one has "sur": a word that appears EXACTLY in `dit` ("word#2" for its second occurrence). Every beat carries "ecrit": a text, or a list of lines (18 characters per line at most). Optional "bruit": a sound on that beat, "clac" (a part knocking), "eau" (water), "alarme" (smoke alarm), "assiette" (dropped on a plate), "impact", "pose", "tic", "note", "valide", "alerte"; or [["clac", 0], ["clac", 0.35]] to time it in seconds after the word.
+`accroche` (the hook), next to "titre": true writes the first sentence of the film in full on screen, from the very first frame, with the whole object above it; your own text replaces it ("|" puts the rest in color, "/" starts a new line), 66 characters at most; "" writes nothing. While it is there (2 to 4 seconds), the `ecrit` of those beats stay silent.
 In `dit`, write numbers as words ("three", "ten o'clock"), no unpronounceable acronym, no emoji.
 
 # 3D scenes: take these first

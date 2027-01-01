@@ -8,8 +8,20 @@ const PLANCHE = ['hero', 'macro2', 'eclate:60', 'fil', 'macro1', 'couleurs:3', '
 const scenefond = (s, x, y, a) => s.fond && s.fond != 'nuit' ? decor(s.fond) : (nuit(x, y, a), BLANC);
 // un titre au-dessus d'une image : sur deux lignes, il rapetisse et monte, il ne passe pas dessous
 const entete = (e, y, sz, c, t0, t) => { const n = [].concat(e || []).length, z = n > 1 ? sz * .74 : sz; titre(e, y - (n - 1) * z * 1.04, z, c, t0, t) };
+// Sous l'accroche, le produit entier, au-dessus de la phrase (ou en dessous), qui s'approche doucement : elle en cachait le bas, et une carte ou une planche s'ouvrait sur un écran vide (01.01.2027). La même règle que pour un objet en 3D (sousAccroche3, moteur/plans3.js). Rend vrai si c'est fait.
+const CADRES = new WeakMap;          // les bords de l'objet dans son image, cherchés une fois
+function cadreDe(m) {
+  let b = CADRES.get(m); if (b) return b; const g = toile(108, 192).getContext('2d', { willReadFrequently: true }); g.drawImage(m, 0, 0, 108, 192); const d = g.getImageData(0, 0, 108, 192).data; let x0 = 108, y0 = 192, x1 = -1, y1 = -1;
+  for (let i = 0; i < 108 * 192; i++) if (d[i * 4 + 3] > 24) { const x = i % 108, y = i / 108 | 0; x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y) } CADRES.set(m, b = x1 < 0 ? [180, 490, 900, 1470] : [x0 * 10, y0 * 10, x1 * 10 + 10, y1 * 10 + 10]); return b;
+}
+function sousAccroche(t, s) {
+  if (!seAccroche(t)) return false; const u = t - s.a, n = existe('hero') ? 'hero' : an(s).split(':')[0], tourne = !!SUITES[n], k = tourne ? 36 : 14, A = placeAccroche(), haut = A.haut ? A.y + A.h + 60 : 190 - u * 12, bas = A.haut ? 1540 : A.y - 60, c = scenefond(s, 540, (haut + bas) / 2, .8), m = vue(n, k);
+  if (m) { const [x0, y0, x1, y1] = cadreDe(m), z = Math.min(1.6, (800 + u * 28) / (x1 - x0), (bas - haut) / (y1 - y0)); objet(n, k + u * (tourne ? 14 : 30), 540 - ((x0 + x1) / 2 - 540) * z, (haut + bas) / 2 - ((y0 + y1) / 2 - 960) * z, z) }
+  if (c == BLANC) poussiere(t, .6); return true;
+}
 const SCENES = {
 gros_plan: { geste: 'pop', dessin(t, s) {
+  if (sousAccroche(t, s)) return;
   // on montre l'objet d'abord, en très gros plan
   const i = quel(t, s), p = s.temps[i], u = t - s.q[i], bas = p.place == 'bas';
   const c = scenefond(s, 540, 1300, .7), ombre = c == BLANC ? detache : f => f();
@@ -28,6 +40,7 @@ contraste: { geste: 'ressort', dessin(t, s) {
   if (c == BLANC) poussiere(t, 1);
 } },
 carte: { geste: 'monte', dessin(t, s) {
+  if (sousAccroche(t, s)) return;
   papier();
   const e = ressort(t - s.q[0]);
   carte(540, 800, 720 * e, 900 * e, NUIT, 46);
@@ -39,6 +52,7 @@ carte: { geste: 'monte', dessin(t, s) {
   titre(s.temps[0].ecrit, 1400, 120, ENCRE, s.q[0] + .15, t);
 } },
 planche: { geste: 'pop', dessin(t, s) {
+  if (sousAccroche(t, s)) return;
   nuit(540, 1000, .6);
   entete(s.temps[0].ecrit, 330, 176, BLANC, s.q[0], t);
   const L = s.images || PLANCHE;
@@ -48,6 +62,7 @@ planche: { geste: 'pop', dessin(t, s) {
   }
 } },
 ambiance: { geste: 'monte', dessin(t, s) {
+  if (sousAccroche(t, s)) return;
   papier();
   entete(s.temps[0].ecrit, [].concat(s.temps[0].ecrit || []).length > 1 ? 380 : 260, 140, ENCRE, s.q[0], t);
   const e = i => ressort(t - s.q[0] - .1 - i * .11);
@@ -61,6 +76,7 @@ ambiance: { geste: 'monte', dessin(t, s) {
   decoupe(540, 1190, 880 * e(4), 260 * e(4), 34, () => objet('macro2', 29, 560, 1200, .95));
 } },
 mouvement: { geste: 'ressort', dessin(t, s) {
+  if (sousAccroche(t, s)) return;
   // le croquis devient l'objet
   nuit(540, 1000, .7);
   const u = t - s.q[0], k = pas(u, .5 * s.d, .7 * s.d);
@@ -96,6 +112,7 @@ dossiers: { geste: 'calme', dessin(t, s) {
   poussiere(t, .8);
 } },
 suite: { geste: 'pop', dessin(t, s) {
+  if (sousAccroche(t, s)) return;
   // plusieurs produits, le même décor
   const c = scenefond(s, 540, 1000, .8), ombre = c == BLANC ? detache : f => f(), i = quel(t, s), p = s.temps[i];
   objet(p.image || 'hero', (t - s.q[i]) * 30, 540, 1010, p.taille || 1.08);
@@ -103,6 +120,7 @@ suite: { geste: 'pop', dessin(t, s) {
   if (c == BLANC) poussiere(t, 1);
 } },
 couleurs: { geste: 'ressort', dessin(t, s) {
+  if (sousAccroche(t, s)) return;
   const i = quel(t, s);
   if (!i) {
     nuit(540, 1000, .9);
